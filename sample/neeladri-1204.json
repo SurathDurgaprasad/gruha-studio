@@ -1,0 +1,41 @@
+{
+  "listing_type": "Sale",
+  "property_type": "Apartment",
+  "project_name": "Neeladri Residency, Tower B",
+  "locality": "Kondapur",
+  "city": "Hyderabad",
+  "price_inr": 14200000,
+  "price_note": "Negotiable",
+  "bhk": 3,
+  "bathrooms": 3,
+  "balconies": 2,
+  "carpet_sqft": 1340,
+  "super_builtup_sqft": 1820,
+  "floor": 12,
+  "total_floors": 18,
+  "facing": "East",
+  "furnishing": "Semi-furnished with wardrobes in all bedrooms",
+  "parking": "2 covered car parks",
+  "possession": "Ready to move",
+  "age_years": 4,
+  "maintenance_inr": null,
+  "rera": "Not applicable",
+  "amenities": ["Clubhouse", "Swimming pool", "Gym", "Children's play area", "24x7 security", "Power backup for lifts and common areas"],
+  "highlights": [
+    "Corner flat with cross ventilation",
+    "Living room opens to a 9 ft wide balcony",
+    "Modular kitchen with chimney and hob",
+    "Owner kept the flat in very good condition"
+  ],
+  "nearby": [],
+  "photos": [
+    {"file": "exterior.jpg", "caption": "Tower B, 12th floor marked"},
+    {"file": "living-room.jpg", "caption": "Living room with balcony access"},
+    {"file": "kitchen.jpg", "caption": "Modular kitchen"},
+    {"file": "master-bedroom.jpg", "caption": "Master bedroom with wardrobe"},
+    {"file": "balcony.jpg", "caption": "9 ft wide balcony"},
+    {"file": "floor-plan.jpg", "caption": "Floor plan, illustrative"}
+  ],
+  "agent": {"name": "Ravi Kumar", "phone": "+91 98765 43210", "whatsapp": "+91 98765 43210", "agency": "Sample Realty", "email": "ravi@samplerealty.example"},
+  "listing_url": "https://example.com/listings/neeladri-1204"
+}

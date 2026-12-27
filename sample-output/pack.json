@@ -1,0 +1,626 @@
+{
+  "headline": {
+    "text": "3 BHK apartment for sale in Kondapur, Hyderabad",
+    "facts": [
+      "bhk",
+      "property_type",
+      "listing_type",
+      "locality",
+      "city"
+    ]
+  },
+  "subhead": {
+    "text": "Neeladri Residency, Tower B, 12th floor of 18, East facing",
+    "facts": [
+      "project_name",
+      "floor",
+      "total_floors",
+      "facing"
+    ]
+  },
+  "key_facts": [
+    {
+      "label": "Price",
+      "text": "₹1.42 Cr (Negotiable)",
+      "facts": [
+        "price_inr",
+        "price_note"
+      ]
+    },
+    {
+      "label": "Carpet area",
+      "text": "1,340 sq ft",
+      "facts": [
+        "carpet_sqft"
+      ]
+    },
+    {
+      "label": "Super built-up",
+      "text": "1,820 sq ft",
+      "facts": [
+        "super_builtup_sqft"
+      ]
+    },
+    {
+      "label": "Bedrooms",
+      "text": "3 BHK",
+      "facts": [
+        "bhk"
+      ]
+    },
+    {
+      "label": "Bathrooms",
+      "text": "3",
+      "facts": [
+        "bathrooms"
+      ]
+    },
+    {
+      "label": "Floor",
+      "text": "12th of 18",
+      "facts": [
+        "floor",
+        "total_floors"
+      ]
+    },
+    {
+      "label": "Facing",
+      "text": "East",
+      "facts": [
+        "facing"
+      ]
+    },
+    {
+      "label": "Parking",
+      "text": "2 covered car parks",
+      "facts": [
+        "parking"
+      ]
+    },
+    {
+      "label": "Possession",
+      "text": "Ready to move",
+      "facts": [
+        "possession"
+      ]
+    },
+    {
+      "label": "Furnishing",
+      "text": "Semi-furnished with wardrobes in all bedrooms",
+      "facts": [
+        "furnishing"
+      ]
+    }
+  ],
+  "description": [
+    {
+      "text": "3 BHK apartment in Neeladri Residency, Tower B, Kondapur, Hyderabad, for sale at ₹1.42 Cr (Negotiable).",
+      "facts": [
+        "bhk",
+        "property_type",
+        "project_name",
+        "locality",
+        "city",
+        "listing_type",
+        "price_inr",
+        "price_note"
+      ]
+    },
+    {
+      "text": "It has 1,340 sq ft of carpet area (1,820 sq ft super built-up), 3 bathrooms and 2 balconies.",
+      "facts": [
+        "super_builtup_sqft",
+        "carpet_sqft",
+        "bathrooms",
+        "balconies"
+      ]
+    },
+    {
+      "text": "The home is on the 12th floor of 18 and is East facing.",
+      "facts": [
+        "floor",
+        "total_floors",
+        "facing"
+      ]
+    },
+    {
+      "text": "Semi-furnished with wardrobes in all bedrooms, parking: 2 covered car parks, possession: Ready to move and building age: 4 years.",
+      "facts": [
+        "furnishing",
+        "parking",
+        "possession",
+        "age_years"
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "text": "Corner flat with cross ventilation",
+      "facts": [
+        "highlights"
+      ]
+    },
+    {
+      "text": "Living room opens to a 9 ft wide balcony",
+      "facts": [
+        "highlights"
+      ]
+    },
+    {
+      "text": "Modular kitchen with chimney and hob",
+      "facts": [
+        "highlights"
+      ]
+    },
+    {
+      "text": "Owner kept the flat in very good condition",
+      "facts": [
+        "highlights"
+      ]
+    }
+  ],
+  "amenities": [
+    {
+      "text": "Clubhouse",
+      "facts": [
+        "amenities"
+      ]
+    },
+    {
+      "text": "Swimming pool",
+      "facts": [
+        "amenities"
+      ]
+    },
+    {
+      "text": "Gym",
+      "facts": [
+        "amenities"
+      ]
+    },
+    {
+      "text": "Children's play area",
+      "facts": [
+        "amenities"
+      ]
+    },
+    {
+      "text": "24x7 security",
+      "facts": [
+        "amenities"
+      ]
+    },
+    {
+      "text": "Power backup for lifts and common areas",
+      "facts": [
+        "amenities"
+      ]
+    }
+  ],
+  "nearby": [],
+  "social": {
+    "instagram": {
+      "caption": [
+        {
+          "text": "3 BHK apartment for sale in Kondapur, Hyderabad.",
+          "facts": [
+            "bhk",
+            "property_type",
+            "listing_type",
+            "locality",
+            "city"
+          ]
+        },
+        {
+          "text": "₹1.42 Cr (Negotiable)",
+          "facts": [
+            "price_inr",
+            "price_note"
+          ]
+        },
+        {
+          "text": "Corner flat with cross ventilation",
+          "facts": [
+            "highlights"
+          ]
+        },
+        {
+          "text": "Living room opens to a 9 ft wide balcony",
+          "facts": [
+            "highlights"
+          ]
+        },
+        {
+          "text": "Modular kitchen with chimney and hob",
+          "facts": [
+            "highlights"
+          ]
+        },
+        {
+          "text": "Message Ravi Kumar on WhatsApp at +91 98765 43210 to fix a site visit.",
+          "facts": [
+            "agent.name",
+            "agent.whatsapp"
+          ]
+        }
+      ],
+      "hashtags": {
+        "text": "#Hyderabad #Kondapur #HyderabadRealEstate #3BHK #ApartmentForSale #NeeladriResidencyTowerB",
+        "facts": [
+          "city",
+          "locality",
+          "bhk",
+          "property_type",
+          "listing_type",
+          "project_name"
+        ]
+      }
+    },
+    "facebook": {
+      "caption": [
+        {
+          "text": "3 BHK apartment in Neeladri Residency, Tower B, Kondapur, Hyderabad, for sale at ₹1.42 Cr (Negotiable).",
+          "facts": [
+            "bhk",
+            "property_type",
+            "project_name",
+            "locality",
+            "city",
+            "listing_type",
+            "price_inr",
+            "price_note"
+          ]
+        },
+        {
+          "text": "It has 1,340 sq ft of carpet area (1,820 sq ft super built-up), 3 bathrooms and 2 balconies.",
+          "facts": [
+            "super_builtup_sqft",
+            "carpet_sqft",
+            "bathrooms",
+            "balconies"
+          ]
+        },
+        {
+          "text": "The home is on the 12th floor of 18 and is East facing.",
+          "facts": [
+            "floor",
+            "total_floors",
+            "facing"
+          ]
+        },
+        {
+          "text": "What stands out:",
+          "facts": []
+        },
+        {
+          "text": "Corner flat with cross ventilation",
+          "facts": [
+            "highlights"
+          ]
+        },
+        {
+          "text": "Living room opens to a 9 ft wide balcony",
+          "facts": [
+            "highlights"
+          ]
+        },
+        {
+          "text": "Modular kitchen with chimney and hob",
+          "facts": [
+            "highlights"
+          ]
+        },
+        {
+          "text": "Call or WhatsApp Ravi Kumar on +91 98765 43210, Sample Realty.",
+          "facts": [
+            "agent.name",
+            "agent.phone",
+            "agent.whatsapp",
+            "agent.agency"
+          ]
+        }
+      ]
+    },
+    "linkedin": {
+      "caption": [
+        {
+          "text": "Listing from Sample Realty: 3 BHK apartment for sale in Kondapur, Hyderabad.",
+          "facts": [
+            "agent.agency",
+            "agent.name",
+            "bhk",
+            "property_type",
+            "listing_type",
+            "locality",
+            "city"
+          ]
+        },
+        {
+          "text": "It has 1,340 sq ft of carpet area (1,820 sq ft super built-up), 3 bathrooms and 2 balconies.",
+          "facts": [
+            "super_builtup_sqft",
+            "carpet_sqft",
+            "bathrooms",
+            "balconies"
+          ]
+        },
+        {
+          "text": "The home is on the 12th floor of 18 and is East facing.",
+          "facts": [
+            "floor",
+            "total_floors",
+            "facing"
+          ]
+        },
+        {
+          "text": "Call or WhatsApp Ravi Kumar on +91 98765 43210, Sample Realty.",
+          "facts": [
+            "agent.name",
+            "agent.phone",
+            "agent.whatsapp",
+            "agent.agency"
+          ]
+        }
+      ]
+    }
+  },
+  "whatsapp": {
+    "short": [
+      {
+        "text": "*3 BHK apartment for sale in Kondapur, Hyderabad*",
+        "facts": [
+          "bhk",
+          "property_type",
+          "listing_type",
+          "locality",
+          "city"
+        ]
+      },
+      {
+        "text": "Neeladri Residency, Tower B, 12th floor of 18, East facing",
+        "facts": [
+          "project_name",
+          "floor",
+          "total_floors",
+          "facing"
+        ]
+      },
+      {
+        "text": "Price: ₹1.42 Cr (Negotiable)",
+        "facts": [
+          "price_inr",
+          "price_note"
+        ]
+      },
+      {
+        "text": "Carpet area: 1,340 sq ft",
+        "facts": [
+          "carpet_sqft"
+        ]
+      },
+      {
+        "text": "Parking: 2 covered car parks",
+        "facts": [
+          "parking"
+        ]
+      },
+      {
+        "text": "Possession: Ready to move",
+        "facts": [
+          "possession"
+        ]
+      },
+      {
+        "text": "Corner flat with cross ventilation",
+        "facts": [
+          "highlights"
+        ]
+      },
+      {
+        "text": "Living room opens to a 9 ft wide balcony",
+        "facts": [
+          "highlights"
+        ]
+      },
+      {
+        "text": "Modular kitchen with chimney and hob",
+        "facts": [
+          "highlights"
+        ]
+      },
+      {
+        "text": "Call or WhatsApp Ravi Kumar on +91 98765 43210, Sample Realty.",
+        "facts": [
+          "agent.name",
+          "agent.phone",
+          "agent.whatsapp",
+          "agent.agency"
+        ]
+      }
+    ],
+    "broadcast": [
+      {
+        "text": "Hello! Sharing a 3 BHK apartment for sale in Kondapur, Hyderabad at ₹1.42 Cr.",
+        "facts": [
+          "bhk",
+          "property_type",
+          "listing_type",
+          "locality",
+          "city",
+          "price_inr"
+        ]
+      },
+      {
+        "text": "1,340 sq ft carpet",
+        "facts": [
+          "carpet_sqft"
+        ]
+      },
+      {
+        "text": "Corner flat with cross ventilation",
+        "facts": [
+          "highlights"
+        ]
+      },
+      {
+        "text": "Living room opens to a 9 ft wide balcony",
+        "facts": [
+          "highlights"
+        ]
+      },
+      {
+        "text": "Message Ravi Kumar on WhatsApp at +91 98765 43210 to fix a site visit.",
+        "facts": [
+          "agent.name",
+          "agent.whatsapp"
+        ]
+      }
+    ]
+  },
+  "reel": [
+    {
+      "timing": "0-3s",
+      "photo": "exterior.jpg",
+      "on_screen": {
+        "text": "3 BHK apartment for sale in Kondapur, Hyderabad",
+        "facts": [
+          "bhk",
+          "property_type",
+          "listing_type",
+          "locality",
+          "city"
+        ]
+      },
+      "voiceover": {
+        "text": "Take a look at this 3 BHK apartment for sale in Kondapur, Hyderabad.",
+        "facts": [
+          "bhk",
+          "property_type",
+          "listing_type",
+          "locality",
+          "city"
+        ]
+      }
+    },
+    {
+      "timing": "3-6s",
+      "photo": "living-room.jpg",
+      "on_screen": {
+        "text": "₹1.42 Cr (Negotiable)",
+        "facts": [
+          "price_inr",
+          "price_note"
+        ]
+      },
+      "voiceover": {
+        "text": "Listed at ₹1.42 Cr, negotiable.",
+        "facts": [
+          "price_inr",
+          "price_note"
+        ]
+      }
+    },
+    {
+      "timing": "6-9s",
+      "photo": "kitchen.jpg",
+      "on_screen": {
+        "text": "Modular kitchen",
+        "facts": [
+          "photos"
+        ]
+      },
+      "voiceover": {
+        "text": "Modular kitchen.",
+        "facts": [
+          "photos"
+        ]
+      }
+    },
+    {
+      "timing": "9-12s",
+      "photo": "master-bedroom.jpg",
+      "on_screen": {
+        "text": "Master bedroom with wardrobe",
+        "facts": [
+          "photos"
+        ]
+      },
+      "voiceover": {
+        "text": "Master bedroom with wardrobe.",
+        "facts": [
+          "photos"
+        ]
+      }
+    },
+    {
+      "timing": "12-15s",
+      "photo": "balcony.jpg",
+      "on_screen": {
+        "text": "9 ft wide balcony",
+        "facts": [
+          "photos"
+        ]
+      },
+      "voiceover": {
+        "text": "9 ft wide balcony.",
+        "facts": [
+          "photos"
+        ]
+      }
+    },
+    {
+      "timing": "15-17s",
+      "photo": "floor-plan.jpg",
+      "on_screen": {
+        "text": "1,340 sq ft carpet",
+        "facts": [
+          "carpet_sqft"
+        ]
+      },
+      "voiceover": {
+        "text": "1,340 sq ft carpet area.",
+        "facts": [
+          "carpet_sqft"
+        ]
+      }
+    },
+    {
+      "timing": "17-20s",
+      "photo": "",
+      "on_screen": {
+        "text": "WhatsApp +91 98765 43210",
+        "facts": [
+          "agent.whatsapp",
+          "agent.phone"
+        ]
+      },
+      "voiceover": {
+        "text": "Message Ravi Kumar on WhatsApp at +91 98765 43210 to fix a site visit.",
+        "facts": [
+          "agent.name",
+          "agent.whatsapp"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "writer": "template",
+    "facts_fingerprint": "10638c2944a48815",
+    "rejected_lines": [],
+    "issues": {
+      "required": [],
+      "publish": [],
+      "recommended": [
+        {
+          "field": "nearby",
+          "label": "Nearby places, with distances"
+        },
+        {
+          "field": "maintenance_inr",
+          "label": "Monthly maintenance (₹)"
+        }
+      ],
+      "errors": []
+    }
+  }
+}

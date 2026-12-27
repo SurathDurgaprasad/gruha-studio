@@ -1,0 +1,21 @@
+{
+  "approved_by": "Ravi Kumar (sample agent)",
+  "approved_at": "2026-12-26T17:36:26+00:00",
+  "facts_fingerprint": "10638c2944a48815",
+  "files": [
+    "listing/index.html",
+    "brochure.pdf",
+    "instagram.txt",
+    "facebook.txt",
+    "linkedin.txt",
+    "whatsapp-message.txt",
+    "whatsapp-broadcast.txt",
+    "reel-script.txt",
+    "reel-1080x1920.mp4"
+  ],
+  "held_back_lines": [],
+  "warnings": [
+    "Nearby places, with distances",
+    "Monthly maintenance (₹)"
+  ]
+}

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gruha Studio: property marketing packs</title>
+<meta name="claude:search" content="A demo of an AI real estate marketing studio for Indian agents and builders. You enter one property's facts and photos and see a listing page, brochure, social captions, WhatsApp messages and a reel script, each line traced back to the fact it came from, with an approval step before publishing. Teal and bougainvillea pink, serif headings, a phone-shaped reel in the opening screen, pricing plans below. Also known as a listing generator or property brochure maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1719);--ink:light-dark(#15232a,#e6eeed);--muted:light-dark(#53636a,#a3b3b4);
+--teal:#0f5257;--teal2:light-dark(#0c4448,#0a3a3e);--mint:#bfe0da;--sand:light-dark(#efe5d4,#1c2829);--rose:#d6336c;--rose-ink:light-dark(#b0244f,#f06e98);
+--line:light-dark(#d9e2e1,#2b3b3c);--src:light-dark(#fde3ec,#4a1f2e);--panel:light-dark(#f6f9f8,#132124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.2vw,40px)}h3{font-size:22px}
+p{margin:0 0 12px}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button,select,input,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;
+ background:var(--rose);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f4b8cc;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#eaf4f2}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:"Young Serif",serif;font-weight:400;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+.hero{background:var(--teal);color:#eaf4f2;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:48px 0}
+.hero p{font-size:18px;color:var(--mint);max-width:56ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
+.outs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.outs li{padding:6px 12px;border-radius:999px;background:var(--teal2);font-size:14px;font-weight:600}
+.phone{justify-self:center;width:min(300px,70vw);aspect-ratio:9/16;border-radius:34px 34px 0 0;background:#0a1416;padding:12px 12px 0;
+ box-shadow:0 -10px 60px rgba(0,0,0,.25);align-self:end}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:24px 24px 0 0;display:block;background:#0f5257}
+section{padding-block:64px}
+.lead{max-width:62ch;color:var(--muted);font-size:17px}
+/* studio */
+#try{background:var(--sand)}
+.studio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:28px;align-items:start}
+.card{background:var(--bg);border-radius:14px;padding:20px}
+form fieldset{border:0;padding:0;margin:0 0 18px}
+form legend{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--teal);}
+:root[data-theme=dark] form legend{color:var(--mint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) form legend{color:var(--mint)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.grid .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);border-radius:8px;transition:background .15s}
+label.src{background:var(--src);box-shadow:0 0 0 6px var(--src)}
+input,select,textarea{font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+.miss{color:var(--rose-ink)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.photos figure{margin:0}.photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block}
+.photos input{min-height:36px;padding:4px 6px;font-size:13px;margin-top:4px}
+.out{position:sticky;top:76px}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rose);display:inline-block;margin-right:6px}
+.dot.ok{background:#2e8b57}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;background:none;padding:10px 12px;min-height:44px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--rose)}
+.pane{min-height:420px;max-height:70vh;overflow:auto}
+.ln{border-radius:4px;cursor:default}
+.ln:hover,.ln:focus{background:var(--src);outline:none}
+.msg{white-space:normal;background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px}
+.msg .ln{display:block}
+.wa{background:light-dark(#e7f6ee,#16302a)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 16px;font-size:13px;color:var(--muted)}
+.tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-weight:600}
+.lp{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lp .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--teal);color:#eaf4f2}
+.lp img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+.lp .t{padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.lp .t h3{font-size:24px}.lp .pr{font-weight:700;font-size:28px}
+.lp .body{padding:16px 18px}.lp table{width:100%;border-collapse:collapse;font-size:14px}
+.lp td{padding:6px 0;border-bottom:1px solid var(--line)}.lp td:first-child{color:var(--muted);width:40%}
+.reel li{margin-bottom:10px}.reel small{color:var(--muted);display:block}
+.issues ul{margin:6px 0 0;padding-left:18px}.issues li{margin:2px 0}
+.approve{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.approve label{flex:1 1 180px}
+.check{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.check .res{margin-top:8px;font-size:15px}
+/* sample pack */
+.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:16px;margin-top:28px;align-items:end}
+.pack figure{margin:0}.pack img,.pack video{width:100%;display:block;border-radius:6px;box-shadow:0 2px 14px rgba(15,82,87,.15)}
+.pack figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:28px;counter-reset:s;list-style:none;padding:0}
+.steps li{background:var(--panel);padding:18px 16px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-family:"Young Serif",serif;font-size:34px;color:var(--rose-ink);line-height:1;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}
+.steps li:first-child{border-radius:12px 0 0 12px}.steps li:last-child{border-radius:0 12px 12px 0}
+/* pricing */
+#pricing{background:var(--teal);color:#eaf4f2}
+#pricing .lead{color:var(--mint)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.plan{background:var(--teal2);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan.main{background:#fff;color:#15232a}
+.plan .amt{font-weight:700;font-size:40px;line-height:1}.plan .amt small{font-size:16px;font-weight:600}
+.plan ul{margin:0;padding-left:18px;flex:1}.plan li{margin:4px 0}
+.plan.main .tag{align-self:flex-start;background:var(--rose);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.fine{font-size:13px;color:var(--mint);margin-top:18px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.hero .wrap,.studio{grid-template-columns:minmax(0,1fr)}.out{position:static}.pack{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li:first-child,.steps li:last-child{border-radius:10px}.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.grid,.photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp .top{grid-template-columns:minmax(0,1fr)}.pane{max-height:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Gruha Studio</b><a href="#try">Try it</a><a href="#pack">Sample pack</a><a href="#how">How copy stays true</a><a href="#pricing">Pricing</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>One property's facts in. A full marketing pack out.</h1>
+    <p style="margin-top:18px">For agents and builders in Hyderabad: type the flat's details once, add photos, and get a listing page, an A4 brochure, social posts, WhatsApp messages and a reel. Every sentence comes from what you entered, and nothing goes out until you approve it.</p>
+    <ul class="outs"><li>Listing page</li><li>A4 brochure PDF</li><li>Instagram, Facebook, LinkedIn</li><li>WhatsApp message and broadcast</li><li>20-second reel</li></ul>
+    <div class="acts"><a class="btn" href="#try">Try it with the sample flat</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+  </div>
+  <div class="phone"><video src="sample/reel.mp4" autoplay muted loop playsinline aria-label="Sample reel made from the property's photos and facts"></video></div>
+</div></header>
+
+<section id="try"><div class="wrap">
+  <h2>Try the studio</h2>
+  <p class="lead" style="margin-top:12px">The form holds a sample flat. Change any fact and the pack rewrites itself. Point at a sentence on the right to see which facts it came from. Clear the RERA field to see publishing blocked.</p>
+  <div class="studio">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset><legend>The property</legend><div class="grid">
+        <label data-k="listing_type">Sale or rent<select id="listing_type"><option>Sale</option><option>Rent</option></select></label>
+        <label data-k="property_type">Property type<select id="property_type"><option>Apartment</option><option>Villa</option><option>Independent house</option><option>Plot</option><option>Commercial office</option></select></label>
+        <label data-k="project_name" class="full">Project or building<input id="project_name"></label>
+        <label data-k="locality">Locality<input id="locality"></label>
+        <label data-k="city">City<input id="city"></label>
+        <label data-k="price_inr">Price in ₹ (or rent a month)<input id="price_inr" inputmode="numeric"></label>
+        <label data-k="price_note">Price note<input id="price_note" placeholder="Negotiable"></label>
+        <label data-k="bhk">Bedrooms (BHK)<input id="bhk" inputmode="numeric"></label>
+        <label data-k="bathrooms">Bathrooms<input id="bathrooms" inputmode="numeric"></label>
+        <label data-k="balconies">Balconies<input id="balconies" inputmode="numeric"></label>
+        <label data-k="carpet_sqft">Carpet area (sq ft)<input id="carpet_sqft" inputmode="numeric"></label>
+        <label data-k="super_builtup_sqft">Super built-up (sq ft)<input id="super_builtup_sqft" inputmode="numeric"></label>
+        <label data-k="plot_sqyd">Plot area (sq yd)<input id="plot_sqyd" inputmode="numeric"></label>
+        <label data-k="floor">Floor<input id="floor" inputmode="numeric"></label>
+        <label data-k="total_floors">Total floors<input id="total_floors" inputmode="numeric"></label>
+        <label data-k="facing">Facing<select id="facing"><option value="">Not given</option><option>East</option><option>West</option><option>North</option><option>South</option><option>North-East</option><option>North-West</option><option>South-East</option><option>South-West</option></select></label>
+        <label data-k="possession">Possession<input id="possession" placeholder="Ready to move"></label>
+        <label data-k="parking">Parking<input id="parking"></label>
+        <label data-k="age_years">Building age (years)<input id="age_years" inputmode="numeric"></label>
+        <label data-k="furnishing" class="full">Furnishing<input id="furnishing"></label>
+        <label data-k="maintenance_inr">Maintenance a month (₹)<input id="maintenance_inr" inputmode="numeric"></label>
+        <label data-k="rera">RERA number, or Not applicable<input id="rera"></label>
+      </div></fieldset>
+      <fieldset><legend>In your own words, one per line</legend><div class="grid">
+        <label data-k="highlights" class="full">What stands out<textarea id="highlights"></textarea></label>
+        <label data-k="amenities" class="full">Amenities in the project<textarea id="amenities"></textarea></label>
+        <label data-k="nearby" class="full">Nearby places, with distances<textarea id="nearby" placeholder="Metro station, 1.2 km"></textarea></label>
+      </div></fieldset>
+      <fieldset><legend>Photos</legend>
+        <label data-k="photos">Add photos (they stay in your browser)<input id="photo_files" type="file" accept="image/*" multiple></label>
+        <div class="photos" id="photos" style="margin-top:10px"></div>
+      </fieldset>
+      <fieldset><legend>Agent</legend><div class="grid">
+        <label data-k="agent.name">Name<input id="agent_name"></label>
+        <label data-k="agent.phone">Phone<input id="agent_phone" inputmode="tel"></label>
+        <label data-k="agent.whatsapp">WhatsApp<input id="agent_whatsapp" inputmode="tel"></label>
+        <label data-k="agent.agency">Agency<input id="agent_agency"></label>
+      </div></fieldset>
+      <button type="button" class="btn ghost" id="reset">Reset to the sample flat</button>
+    </form>
+
+    <div class="card out">
+      <div class="status" id="status"></div>
+      <div class="issues" id="issues"></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="pane" id="pane" role="tabpanel" tabindex="0"></div>
+      <div class="approve">
+        <label>Approved by<input id="approver" placeholder="Your name"></label>
+        <label id="code_wrap" hidden>Studio access code<input id="studio_code" type="password" autocomplete="off"></label>
+        <button type="button" class="btn" id="approve">Approve pack</button>
+        <button type="button" class="btn ghost" id="publish" disabled title="Publishing is switched off in this demo">Publish</button>
+      </div>
+      <div class="check">
+        <label>Test the facts check: type a sentence you might want in the ad<input id="probe" value="Gated community, 5 minutes from the metro"></label>
+        <div class="res" id="probe_res" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pack"><div class="wrap">
+  <h2>The sample pack, as published</h2>
+  <p class="lead" style="margin-top:12px">Made by the studio from the sample flat above, after approval: a three-page A4 brochure with WhatsApp and listing QR codes, and a vertical reel for Instagram and WhatsApp Status. The voice-over lines are in the reel script for the agent to record.</p>
+  <div class="pack">
+    <figure><img src="sample/brochure-1.jpg" alt="Brochure cover: exterior photo, headline, price and four key facts"><figcaption>Brochure, cover</figcaption></figure>
+    <figure><img src="sample/brochure-2.jpg" alt="Brochure page two: about the home, details table, highlights and amenities"><figcaption>Details and amenities</figcaption></figure>
+    <figure><img src="sample/brochure-3.jpg" alt="Brochure page three: photos and a contact band with QR codes"><figcaption>Photos and contact</figcaption></figure>
+    <figure><video src="sample/reel.mp4" controls muted playsinline preload="metadata"></video><figcaption>Reel, 1080 by 1920</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How the copy stays true</h2>
+  <p class="lead" style="margin-top:12px">A wrong RERA number, a made-up amenity or an old price in an ad costs an agent far more than the ad earns. So the studio writes in five steps.</p>
+  <ol class="steps">
+    <li><b>Facts first</b>The agent fills the form. Missing facts are flagged, and a RERA number (or Not applicable) is needed before anything is published.</li>
+    <li><b>Draft</b>The writer turns the facts into copy. With an AI key connected, Claude writes warmer copy in the same shape.</li>
+    <li><b>Facts check</b>Every line is checked. A number, approval, amenity or place that isn't in the facts is dropped and shown to the agent.</li>
+    <li><b>Approve</b>A named person approves the pack. Change any fact and the approval resets.</li>
+    <li><b>Publish</b>Only then are the listing page, brochure, posts, WhatsApp text and reel produced.</li>
+  </ol>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="lead" style="margin-top:12px">Start with one listing. Move to monthly when you're listing every week.</p>
+  <div class="plans">
+    <div class="plan"><h3>One listing</h3><div class="amt">₹799</div><ul><li>One property pack</li><li>Listing page for 90 days</li><li>Brochure, posts, WhatsApp text and reel</li><li>Two rounds of changes</li></ul><a class="btn ghost" href="#try">Try the sample</a></div>
+    <div class="plan main"><span class="tag">For working agents</span><h3>Agent</h3><div class="amt">₹2,999 <small>a month</small></div><ul><li>Up to 10 property packs a month</li><li>Listing pages stay live while you're subscribed</li><li>Your logo and colours on every brochure</li><li>Price changes republished the same day</li></ul><a class="btn" href="#try">Try the sample</a></div>
+    <div class="plan"><h3>Builder project</h3><div class="amt">₹9,999 <small>a month</small></div><ul><li>One project with up to 6 flat types</li><li>Project brochure plus one pack per flat type</li><li>RERA details checked on every page</li><li>A team of up to 5 people approving</li></ul><a class="btn ghost" href="#try">Try the sample</a></div>
+  </div>
+  <p class="fine">These are proposed launch prices before GST, not live offers. Nothing can be bought on this page.</p>
+</div></section>
+
+<footer><div class="wrap">This is a demo. The flat, the project, the agent, the phone number and the photos are made up, and the photos are drawings. Nothing you type here leaves your browser.</div></footer>
+
+<script src="writer.js"></script>
+<script>
+{
+const SAMPLE = {"listing_type": "Sale", "property_type": "Apartment", "project_name": "Neeladri Residency, Tower B", "locality": "Kondapur", "city": "Hyderabad", "price_inr": 14200000, "price_note": "Negotiable", "bhk": 3, "bathrooms": 3, "balconies": 2, "carpet_sqft": 1340, "super_builtup_sqft": 1820, "floor": 12, "total_floors": 18, "facing": "East", "furnishing": "Semi-furnished with wardrobes in all bedrooms", "parking": "2 covered car parks", "possession": "Ready to move", "age_years": 4, "maintenance_inr": null, "rera": "Not applicable", "amenities": ["Clubhouse", "Swimming pool", "Gym", "Children's play area", "24x7 security", "Power backup for lifts and common areas"], "highlights": ["Corner flat with cross ventilation", "Living room opens to a 9 ft wide balcony", "Modular kitchen with chimney and hob", "Owner kept the flat in very good condition"], "nearby": [], "photos": [{"file": "exterior.jpg", "caption": "Tower B, 12th floor marked", "src": "photos/exterior.jpg"}, {"file": "living-room.jpg", "caption": "Living room with balcony access", "src": "photos/living-room.jpg"}, {"file": "kitchen.jpg", "caption": "Modular kitchen", "src": "photos/kitchen.jpg"}, {"file": "master-bedroom.jpg", "caption": "Master bedroom with wardrobe", "src": "photos/master-bedroom.jpg"}, {"file": "balcony.jpg", "caption": "9 ft wide balcony", "src": "photos/balcony.jpg"}, {"file": "floor-plan.jpg", "caption": "Floor plan, illustrative", "src": "photos/floor-plan.jpg"}], "agent": {"name": "Ravi Kumar", "phone": "+91 98765 43210", "whatsapp": "+91 98765 43210", "agency": "Sample Realty", "email": "ravi@samplerealty.example"}, "listing_url": "https://example.com/listings/neeladri-1204"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NUMS = ["price_inr","bhk","bathrooms","balconies","carpet_sqft","super_builtup_sqft","plot_sqyd","floor","total_floors","age_years","maintenance_inr"];
+const TEXT = ["listing_type","property_type","project_name","locality","city","price_note","facing","furnishing","parking","possession","rera"];
+const LISTS = ["highlights","amenities","nearby"];
+const AGENT = ["name","phone","whatsapp","agency"];
+let photos = [], approval = null, tab = "listing", pack = null, facts = null;
+
+function fill(f) {
+  for (const k of TEXT) $(k).value = f[k] ?? "";
+  for (const k of NUMS) $(k).value = f[k] == null ? "" : f[k];
+  for (const k of LISTS) $(k).value = (f[k] || []).join("\n");
+  for (const k of AGENT) $("agent_" + k).value = f.agent[k] || "";
+  photos = (f.photos || []).map(p => ({ ...p }));
+}
+function read() {
+  const f = { agent: { email: "" }, listing_url: "" };
+  for (const k of TEXT) f[k] = $(k).value.trim();
+  for (const k of NUMS) { const v = $(k).value.replace(/[,\s₹]/g, ""); f[k] = v === "" || isNaN(+v) ? null : Math.trunc(+v); }
+  for (const k of LISTS) f[k] = $(k).value.split("\n").map(s => s.trim()).filter(Boolean);
+  for (const k of AGENT) f.agent[k] = $("agent_" + k).value.trim();
+  f.photos = photos.map(p => ({ file: p.file, caption: p.caption }));
+  return f;
+}
+const line = l => l ? `<span class="ln" tabindex="0" data-f="${esc(l.facts.join(" "))}">${esc(l.text)}</span>` : "";
+const lines = (ls, sep = "<br>") => ls.filter(Boolean).map(line).join(sep);
+const src = file => (photos.find(p => p.file === file) || {}).src || "";
+
+const TABS = {
+  listing: ["Listing page", () => {
+    const price = pack.key_facts.find(k => k.label === "Price");
+    const ph = photos[0];
+    return `<div class="lp"><div class="top">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.caption)}">` : "<div></div>"}
+      <div class="t"><h3>${line(pack.headline)}</h3>${pack.subhead ? `<div style="color:var(--mint)">${line(pack.subhead)}</div>` : ""}
+      ${price ? `<div class="pr">${line(price)}</div>` : ""}</div></div>
+      <div class="body"><p>${lines(pack.description, " ")}</p>
+      ${pack.highlights.length ? `<h3 style="font-size:18px;margin:14px 0 6px">What the owner points out</h3><ul>${pack.highlights.map(l => `<li>${line(l)}</li>`).join("")}</ul>` : ""}
+      <table>${pack.key_facts.map(k => `<tr><td>${esc(k.label)}</td><td>${line(k)}</td></tr>`).join("")}</table></div></div>`;
+  }],
+  instagram: ["Instagram", () => msg(pack.social.instagram.caption.concat([pack.social.instagram.hashtags]))],
+  facebook: ["Facebook", () => msg(pack.social.facebook.caption)],
+  linkedin: ["LinkedIn", () => msg(pack.social.linkedin.caption)],
+  whatsapp: ["WhatsApp", () => msg(pack.whatsapp.short, "wa", "WhatsApp message") + msg(pack.whatsapp.broadcast, "wa", "Broadcast")],
+  reel: ["Reel script", () => `<ol class="reel">${pack.reel.map(s => `<li><small>${esc(s.timing)}, ${esc(s.photo ? (photos.find(p => p.file === s.photo) || {}).caption || s.photo : "end card")}</small>
+      On screen: ${line(s.on_screen)}<br>Voice-over: ${line(s.voiceover)}</li>`).join("")}</ol>`],
+};
+let copies = {};
+function msg(ls, cls = "", title = "") {
+  const id = "c" + Object.keys(copies).length;
+  copies[id] = ls.filter(Boolean).map(l => l.text).join("\n");
+  return `<div class="tools"><span>${esc(title)}</span><button type="button" data-copy="${id}">Copy</button></div><div class="msg ${cls}">${lines(ls, "")}</div>`;
+}
+function renderTabs() {
+  $("tabs").innerHTML = Object.entries(TABS).map(([k, [name]]) =>
+    `<button type="button" role="tab" id="t-${k}" aria-selected="${k === tab}" data-tab="${k}">${name}</button>`).join("");
+}
+function render() {
+  facts = read();
+  const issues = RES.checkFacts(facts);
+  const fp = JSON.stringify(facts);
+  if (approval && approval.fp !== fp) approval = null;
+  document.querySelectorAll("label[data-k]").forEach(l => l.classList.toggle("miss",
+    [...issues.required, ...issues.publish, ...issues.errors].some(m => m.field === l.dataset.k)));
+  const blocking = issues.required.length || issues.errors.length;
+  const pub = issues.publish.length;
+  let st;
+  if (blocking) st = `<span><span class="dot"></span>Can't draft yet</span>`;
+  else if (approval) st = `<span><span class="dot ok"></span>Approved by ${esc(approval.by)}. In the studio, Publish now produces the files.</span>`;
+  else if (pub) st = `<span><span class="dot"></span>Draft ready. Add the RERA field before it can be approved.</span>`;
+  else st = `<span><span class="dot"></span>Draft ready for review. Not approved yet.</span>`;
+  $("status").innerHTML = st;
+  const grp = (t, a) => a.length ? `<div><b>${t}</b><ul>${a.map(m => `<li>${esc(m.label)}</li>`).join("")}</ul></div>` : "";
+  $("issues").innerHTML = grp("Fix these", issues.errors) + grp("Needed to draft", issues.required)
+    + grp("Needed before approval", issues.publish) + grp("Worth adding", issues.recommended);
+  $("approve").disabled = !!(blocking || pub || approval);
+  $("publish").disabled = !(window.RES_API && approval);
+  copies = {};
+  if (blocking) { pack = null; $("pane").innerHTML = `<p class="lead">Fill the fields marked in pink and the draft appears here.</p>`; }
+  else { pack = RES.write(facts); $("pane").innerHTML = TABS[tab][1](); }
+  probe();
+  try { localStorage.setItem("gruha-demo", JSON.stringify({ facts, tab })); } catch (e) {}
+}
+function probe() {
+  const t = $("probe").value.trim();
+  if (!t) { $("probe_res").textContent = ""; return; }
+  const p = RES.checkLine(t, facts);
+  $("probe_res").innerHTML = p.length
+    ? `<span class="miss">Held back: ${esc(p.join("; "))}.</span> Add it to the facts first if it's true.`
+    : `Allowed: every claim in this sentence is in the facts.`;
+}
+function renderPhotos() {
+  $("photos").innerHTML = photos.map((p, i) => `<figure><img src="${esc(p.src)}" alt=""><input data-i="${i}" value="${esc(p.caption)}" aria-label="Caption for photo ${i + 1}"></figure>`).join("");
+}
+function highlight(el, on) {
+  const keys = (el.dataset.f || "").split(" ");
+  document.querySelectorAll("label[data-k]").forEach(l => l.classList.toggle("src", on && keys.includes(l.dataset.k)));
+}
+
+$("f").addEventListener("input", e => {
+  if (e.target.dataset.i != null) photos[+e.target.dataset.i].caption = e.target.value;
+  if (e.target.id !== "photo_files") render();
+});
+$("photo_files").addEventListener("change", e => {
+  const files = [...e.target.files].filter(f => f.type.startsWith("image/"));
+  if (!files.length) return;
+  photos = files.map(f => ({ file: f.name.replace(/[^A-Za-z0-9._-]/g, "-"), caption: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "), src: URL.createObjectURL(f), blob: f }));
+  renderPhotos(); render();
+});
+$("reset").addEventListener("click", () => { fill(SAMPLE); approval = null; renderPhotos(); render(); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab; renderTabs(); render(); });
+$("tabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const ks = Object.keys(TABS); tab = ks[(ks.indexOf(tab) + (e.key === "ArrowRight" ? 1 : ks.length - 1)) % ks.length];
+  renderTabs(); render(); $("t-" + tab).focus();
+});
+$("pane").addEventListener("mouseover", e => { const l = e.target.closest(".ln"); if (l) highlight(l, true); });
+$("pane").addEventListener("mouseout", e => { const l = e.target.closest(".ln"); if (l) highlight(l, false); });
+$("pane").addEventListener("focusin", e => { const l = e.target.closest(".ln"); if (l) highlight(l, true); });
+$("pane").addEventListener("focusout", e => { const l = e.target.closest(".ln"); if (l) highlight(l, false); });
+$("pane").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(copies[b.dataset.copy]); b.textContent = "Copied"; }
+  catch (err) { b.textContent = "Select the text to copy"; }
+  setTimeout(() => (b.textContent = "Copy"), 1800);
+});
+$("probe").addEventListener("input", probe);
+$("approve").addEventListener("click", () => {
+  const by = $("approver").value.trim();
+  if (!by) { $("approver").focus(); $("status").innerHTML = `<span><span class="dot"></span>Type the name of the person approving.</span>`; return; }
+  approval = { by, fp: JSON.stringify(read()) }; render();
+});
+
+$("publish").addEventListener("click", async () => {
+  if (!window.RES_API || !approval) return;
+  const b = $("publish"); b.disabled = true; b.textContent = "Publishing";
+  const toData = p => p.blob ? new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(p.blob); })
+    : fetch(p.src).then(x => x.blob()).then(bl => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(bl); }));
+  try {
+    const images = {}; for (const p of photos) images[p.file] = await toData(p);
+    const headers = { "Content-Type": "application/json" };
+    if (window.RES_NEED_CODE) headers["X-Studio-Code"] = $("studio_code").value;
+    const res = await fetch("/api/publish", { method: "POST", headers,
+      body: JSON.stringify({ facts: read(), approved_by: approval.by, images }) });
+    const out = await res.json();
+    $("status").innerHTML = res.ok
+      ? `<span><span class="dot ok"></span>Published: ${out.files.map(f => `<a href="${esc(out.base + f)}" target="_blank">${esc(f)}</a>`).join(", ")}</span>`
+      : `<span><span class="dot"></span>${esc(out.error || "Publishing failed")}</span>`;
+  } catch (e) { $("status").innerHTML = `<span><span class="dot"></span>Publishing failed: ${esc(e.message)}</span>`; }
+  b.textContent = "Publish"; b.disabled = false;
+});
+
+function start(saved) {
+  if (window.RES_NEED_CODE) $("code_wrap").hidden = false;
+  fill(SAMPLE);
+  const s = saved && saved.facts ? saved : (() => { try { return JSON.parse(localStorage.getItem("gruha-demo")); } catch (e) { return null; } })();
+  if (s && s.facts) { fill({ ...s.facts, photos: SAMPLE.photos }); if (s.tab in TABS) tab = s.tab; }
+  photos = SAMPLE.photos.map(p => ({ ...p }));
+  renderPhotos(); renderTabs(); render();
+  window.claude?.hot?.snapshot?.(() => ({ facts: read(), tab }));
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+0-3s  [exterior.jpg]
+  On screen: 3 BHK apartment for sale in Kondapur, Hyderabad
+  Voice-over: Take a look at this 3 BHK apartment for sale in Kondapur, Hyderabad.
+3-6s  [living-room.jpg]
+  On screen: ₹1.42 Cr (Negotiable)
+  Voice-over: Listed at ₹1.42 Cr, negotiable.
+6-9s  [kitchen.jpg]
+  On screen: Modular kitchen
+  Voice-over: Modular kitchen.
+9-12s  [master-bedroom.jpg]
+  On screen: Master bedroom with wardrobe
+  Voice-over: Master bedroom with wardrobe.
+12-15s  [balcony.jpg]
+  On screen: 9 ft wide balcony
+  Voice-over: 9 ft wide balcony.
+15-17s  [floor-plan.jpg]
+  On screen: 1,340 sq ft carpet
+  Voice-over: 1,340 sq ft carpet area.
+17-20s  [end card]
+  On screen: WhatsApp +91 98765 43210
+  Voice-over: Message Ravi Kumar on WhatsApp at +91 98765 43210 to fix a site visit.
