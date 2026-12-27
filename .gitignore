@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local outputs (examples/ is committed on purpose)
+out/
+/output/
+
+# Node / Remotion
+reel/node_modules/
+reel/out/
+reel/dist/
+
+# Secrets: never commit real keys
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+output/
+*.pyc
+test-results/
+playwright-report/
+.wrangler/

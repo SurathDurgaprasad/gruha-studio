@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ f.bhk }} BHK at {{ f.project }}, {{ f.locality }} (sample listing)</title>
+<style>
+  :root {
+    --ink: #1d3b3f;      /* deep monsoon teal: text, tower */
+    --plaster: #e8ece7;  /* cool lime-wash wall */
+    --paper: #fbfcfa;
+    --marigold: #d59a1e; /* the lit window: the one thing that is yours */
+    --sky: #8fb0bc;
+    --text: #172628;
+    --muted: #4d6366;
+    --display: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+    --body: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--plaster); color: var(--text); }
+  body { margin: 0; font: 1.0625rem/1.65 var(--body); }
+  a { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  .topbar { background: var(--ink); color: var(--paper); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { font: 600 1.15rem/1 var(--display); letter-spacing: .02em; }
+  .sample { font: 400 .85rem/1.3 var(--display); color: var(--plaster); border: 1px solid rgba(232,236,231,.5); padding: 4px 10px; border-radius: 2px; }
+  .topbar a { color: var(--paper); font: 600 .95rem/1 var(--display); text-decoration: none; border-bottom: 2px solid var(--marigold); padding-bottom: 3px; }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 72px 340px; gap: 28px; padding-block: 36px 48px; align-items: start; }
+  .hero h1 { font: 600 clamp(2.4rem, 5.2vw, 4.4rem)/.95 var(--display); font-stretch: semi-condensed; letter-spacing: -.01em; margin: 0 0 14px; color: var(--ink); }
+  .hero .where { font: 400 1.15rem/1.4 var(--display); color: var(--muted); margin: 0 0 26px; }
+  .price { font: 700 3.1rem/1 var(--display); color: var(--ink); margin: 0; }
+  .price-full { color: var(--muted); margin: 6px 0 22px; font-size: .95rem; }
+  .quick { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid rgba(29,59,63,.25); }
+  .quick li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(29,59,63,.25); font-family: var(--display); }
+  .quick span:first-child { color: var(--muted); }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); font: 600 1rem/1 var(--display); padding: 15px 22px; border: 0; border-radius: 2px; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #12292c; }
+
+  #gallery figure { margin: 0; background: var(--ink); }
+  #gallery-main { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1066; object-fit: cover; }
+  #gallery figcaption { color: var(--plaster); font: 400 .95rem/1.3 var(--display); padding: 10px 14px; }
+  .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
+  .thumbs button { padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+  .thumbs button[aria-pressed="true"] { border-color: var(--marigold); }
+  .thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+
+  /* the elevation: one band per floor, yours is lit */
+  .elevation { display: flex; flex-direction: column; gap: 3px; padding: 10px 9px; background: var(--ink); min-height: 100%; position: relative; }
+  .elevation i { display: block; flex: 1 1 0; min-height: 9px; background: #456a70; }
+  .elevation i.lit { background: var(--marigold); box-shadow: 0 0 14px rgba(213,154,30,.75); }
+  .elevation-caption { font: 600 .9rem/1.25 var(--display); color: var(--ink); margin-top: 10px; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .elevation i.lit { animation: light-up 1.4s ease-out .3s both; }
+    @keyframes light-up { from { background: #456a70; box-shadow: none; } to { background: var(--marigold); box-shadow: 0 0 14px rgba(213,154,30,.75); } }
+  }
+
+  /* ---------- sections ---------- */
+  section.band { padding-block: 56px; border-top: 1px solid rgba(29,59,63,.2); }
+  section.band.light { background: var(--paper); }
+  h2 { font: 600 2rem/1.1 var(--display); color: var(--ink); margin: 0 0 22px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; }
+  .prose { max-width: 66ch; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--display); }
+  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid rgba(29,59,63,.18); vertical-align: top; }
+  th { font-weight: 400; color: var(--muted); width: 42%; }
+  td { font-weight: 600; color: var(--ink); }
+  .amenities { columns: 2; column-gap: 40px; list-style: none; padding: 0; margin: 0; font: 400 1.2rem/1.3 var(--display); }
+  .amenities li { break-inside: avoid; padding: 12px 0 12px 26px; position: relative; border-bottom: 1px solid rgba(29,59,63,.15); }
+  .amenities li::before { content: ""; position: absolute; left: 0; top: 19px; width: 11px; height: 11px; background: var(--marigold); }
+  .highlights { margin-top: 26px; color: var(--muted); }
+
+  #map svg { width: 100%; height: auto; background: #dfe6e2; display: block; }
+  .map-note { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+  .dist { list-style: none; padding: 0; margin: 0; font-family: var(--display); }
+  .dist li { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(29,59,63,.18); }
+  .dist b { color: var(--ink); }
+
+  form { display: grid; gap: 14px; max-width: 520px; }
+  label { font: 600 .95rem/1.2 var(--display); color: var(--ink); display: grid; gap: 6px; }
+  input, textarea, select { font: 1rem/1.4 var(--body); padding: 11px 12px; border: 1px solid #9fb2b4; border-radius: 2px; background: #fff; color: var(--text); }
+  #demo-notice { background: var(--ink); color: var(--paper); padding: 16px 18px; font-family: var(--display); max-width: 520px; }
+  #demo-notice[hidden] { display: none; }
+  .form-note { color: var(--muted); font-size: .92rem; max-width: 520px; }
+
+  footer { background: var(--ink); color: var(--plaster); padding-block: 36px; font-size: .92rem; }
+  footer p { max-width: 80ch; margin: 0 0 8px; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1fr) 56px; }
+    .hero .facts-col { grid-column: 1 / -1; }
+    .two { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; }
+    .elevation-wrap { display: none; }
+    .thumbs { grid-template-columns: repeat(3, 1fr); }
+    .amenities { columns: 1; }
+    .price { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">{{ f.project }}</span>
+    <span class="sample">Sample listing with fictional details</span>
+    <a href="#enquire">Book a site visit</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div id="gallery">
+      <figure>
+        <img id="gallery-main" src="{{ photos[0].landscape }}" alt="{{ photos[0].caption }} (placeholder image)" width="1600" height="1066">
+        <figcaption id="gallery-caption">{{ photos[0].caption }}</figcaption>
+      </figure>
+      <div class="thumbs" role="group" aria-label="Choose photo">
+        {% for p in photos %}
+        <button type="button" data-src="{{ p.landscape }}" data-caption="{{ p.caption }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+          <img src="{{ p.landscape }}" alt="{{ p.caption }}" loading="lazy" width="160" height="107">
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="elevation-wrap" aria-hidden="true">
+      <div class="elevation">
+        {% for n in floors %}<i{% if n == f.floor %} class="lit"{% endif %}></i>{% endfor %}
+      </div>
+    </div>
+
+    <div class="facts-col">
+      <h1>{{ f.bhk }} BHK on the {{ k.floor.split(' of ')[0] }}</h1>
+      <p class="where">{{ f.project }}, {{ f.locality }}, {{ f.city }}</p>
+      <p class="price">{{ k.price }}</p>
+      <p class="price-full">{{ k.price_full }} | Maintenance {{ k.maintenance }}</p>
+      <ul class="quick">
+        <li><span>Carpet area</span><span>{{ k.carpet }}</span></li>
+        <li><span>Built-up area</span><span>{{ k.built }}</span></li>
+        <li><span>Floor</span><span>{{ k.floor }}</span></li>
+        <li><span>Facing</span><span>{{ f.facing }}-facing</span></li>
+        <li><span>Possession</span><span>{{ f.possession_label }}</span></li>
+      </ul>
+      <a class="btn" href="#enquire">Book a site visit</a>
+    </div>
+  </div>
+
+  <section class="band light" id="details">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>The home</h2>
+        <p>{{ description }}</p>
+        {% if f.highlights %}
+        <ul class="highlights">{% for h in f.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+      <div>
+        <h2>Key facts</h2>
+        <table id="key-facts">
+          {% for label, value in rows %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="amenities">
+    <div class="wrap">
+      <h2>Amenities</h2>
+      <ul class="amenities">{% for a in f.amenities %}<li>{{ a }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section class="band light" id="location">
+    <div class="wrap two">
+      <div id="map">
+        <h2>Location</h2>
+        <svg viewBox="-170 0 900 560" role="img" aria-label="Schematic map of nearby landmarks">
+          <g fill="none" stroke="#b9c8c4" stroke-width="1.5">
+            <circle cx="280" cy="280" r="90"/><circle cx="280" cy="280" r="170"/><circle cx="280" cy="280" r="250"/>
+          </g>
+          <g stroke="#9fb2b4" stroke-width="1.5" stroke-dasharray="4 5">
+            {% for p in points %}<line x1="280" y1="280" x2="{{ p.x }}" y2="{{ p.y }}"/>{% endfor %}
+          </g>
+          {% for p in points %}
+          <g font-family="Bahnschrift, Arial Narrow, sans-serif" font-size="15" fill="#1d3b3f">
+            <circle cx="{{ p.x }}" cy="{{ p.y }}" r="7" fill="#1d3b3f"/>
+            <text x="{{ p.x + p.dx }}" y="{{ p.y + 5 }}" text-anchor="{{ p.anchor }}">{{ p.name }} {{ p.km }} km</text>
+          </g>
+          {% endfor %}
+          <rect x="268" y="268" width="24" height="24" fill="#d59a1e" stroke="#1d3b3f" stroke-width="3"/>
+          <text x="280" y="320" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, sans-serif" font-size="16" font-weight="600" fill="#1d3b3f">{{ f.project }}</text>
+        </svg>
+        <p class="map-note">Map placeholder: schematic and not to scale. No map service is loaded.</p>
+      </div>
+      <div>
+        <h2>Distances</h2>
+        <ul class="dist">{% for lm in f.landmarks %}<li><span>{{ lm.name }}</span><b>{{ '%g' % lm.distance_km }} km</b></li>{% endfor %}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="enquire">
+    <div class="wrap">
+      <h2>Book a site visit</h2>
+      <form id="enquiry-form" novalidate>
+        <label for="enq-name">Name<input id="enq-name" name="name" autocomplete="name" required></label>
+        <label for="enq-phone">Mobile<input id="enq-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your mobile number"></label>
+        <label for="enq-email">Email<input id="enq-email" name="email" type="email" autocomplete="email"></label>
+        <label for="enq-msg">Message<textarea id="enq-msg" name="message" rows="3">I would like to visit the {{ f.bhk }} BHK at {{ f.project }}.</textarea></label>
+        <div><button class="btn" id="enq-submit" type="submit">Send enquiry</button></div>
+      </form>
+      <p class="form-note">This is a demo page. The form is not connected to anything.</p>
+      <div id="demo-notice" role="status" hidden>Demo only: nothing was sent. This sample page has no backend and does not store or email your details.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Listed by {{ f.agent.name }}, {{ f.agent.agency }} | {{ f.agent.phone }} | {{ f.agent.email }}</p>
+    <p>{{ disclosure }}</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var main = document.getElementById('gallery-main');
+    var cap = document.getElementById('gallery-caption');
+    document.querySelectorAll('#gallery .thumbs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        main.src = b.dataset.src;
+        main.alt = b.dataset.caption + ' (placeholder image)';
+        cap.textContent = b.dataset.caption;
+        document.querySelectorAll('#gallery .thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      });
+    });
+    document.getElementById('enquiry-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = document.getElementById('demo-notice');
+      n.hidden = false;
+      n.focus && n.setAttribute('tabindex', '-1');
+      n.focus();
+    });
+  })();
+</script>
+</body>
+</html>

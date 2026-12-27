@@ -1,0 +1,90 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "project": "Aranya Heights",
+  "disclosure": "Registration no. SAMPLE-RERA-0000. Prices subject to change. Sample listing for demonstration only; all names, places and numbers are fictional.",
+  "scenes": [
+    {
+      "id": "s1-intro",
+      "image": "photos/exterior_portrait.jpg",
+      "durationInFrames": 105,
+      "zoomFrom": 1.0,
+      "zoomTo": 1.14,
+      "kind": "intro",
+      "kicker": "New listing",
+      "headline": "Aranya Heights",
+      "sub": "Neelgiri Nagar, Varunapuri",
+      "items": []
+    },
+    {
+      "id": "s2-price",
+      "image": "photos/living_portrait.jpg",
+      "durationInFrames": 105,
+      "zoomFrom": 1.14,
+      "zoomTo": 1.0,
+      "kind": "price",
+      "kicker": "Price",
+      "headline": "₹1.25 Cr",
+      "sub": "3 BHK | 12th floor of 22",
+      "items": []
+    },
+    {
+      "id": "s3-area",
+      "image": "photos/bedroom_portrait.jpg",
+      "durationInFrames": 105,
+      "zoomFrom": 1.0,
+      "zoomTo": 1.14,
+      "kind": "area",
+      "kicker": "Carpet area",
+      "headline": "1,450 sq ft",
+      "sub": "Built-up 1,780 sq ft | East-facing",
+      "items": []
+    },
+    {
+      "id": "s4-amenities",
+      "image": "photos/amenities_portrait.jpg",
+      "durationInFrames": 120,
+      "zoomFrom": 1.14,
+      "zoomTo": 1.0,
+      "kind": "amenities",
+      "kicker": "Amenities",
+      "headline": "Swimming pool",
+      "sub": "",
+      "items": [
+        "Clubhouse",
+        "Gymnasium",
+        "Children's play area"
+      ]
+    },
+    {
+      "id": "s5-location",
+      "image": "photos/balcony_portrait.jpg",
+      "durationInFrames": 105,
+      "zoomFrom": 1.0,
+      "zoomTo": 1.14,
+      "kind": "location",
+      "kicker": "Nearby",
+      "headline": "Neelgiri Metro Station 1.2 km",
+      "sub": "",
+      "items": [
+        "Lotus Valley School 2.5 km",
+        "Sanjeevani Hospital 3 km"
+      ]
+    },
+    {
+      "id": "s6-cta",
+      "image": "photos/kitchen_portrait.jpg",
+      "durationInFrames": 135,
+      "zoomFrom": 1.14,
+      "zoomTo": 1.0,
+      "kind": "cta",
+      "kicker": "Possession December 2027",
+      "headline": "Book a site visit",
+      "sub": "Kavya Iyer | +91 90000 00012",
+      "items": [
+        "kavya.iyer@example.com"
+      ]
+    }
+  ]
+}

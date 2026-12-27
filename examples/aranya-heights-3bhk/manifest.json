@@ -1,0 +1,59 @@
+{
+  "generated_on": "2026-12-27",
+  "facts_file": "aranya-heights-3bhk.yaml",
+  "copy_provider": "template",
+  "files": [
+    "factcheck_report.json",
+    "photos/exterior.jpg",
+    "photos/living.jpg",
+    "photos/bedroom.jpg",
+    "photos/kitchen.jpg",
+    "photos/balcony.jpg",
+    "photos/amenities.jpg",
+    "photos/exterior_portrait.jpg",
+    "photos/living_portrait.jpg",
+    "photos/bedroom_portrait.jpg",
+    "photos/kitchen_portrait.jpg",
+    "photos/balcony_portrait.jpg",
+    "photos/amenities_portrait.jpg",
+    "captions.json",
+    "captions.md",
+    "index.html",
+    "brochure.html",
+    "reel_props.json",
+    "brochure.pdf",
+    "reel.mp4"
+  ],
+  "factcheck": {
+    "ok": true,
+    "documents": [
+      "instagram_1",
+      "instagram_2",
+      "facebook_1",
+      "facebook_2",
+      "whatsapp_1",
+      "whatsapp_2",
+      "portal_1",
+      "portal_2",
+      "page",
+      "brochure",
+      "reel",
+      "brochure.pdf"
+    ],
+    "claims": 391
+  },
+  "reel": {
+    "file": "reel.mp4",
+    "engine": "remotion",
+    "note": "",
+    "probe": {
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "fps": "30/1",
+      "duration": 22.5,
+      "size": 1555250
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "documents_checked": 12,
+  "documents": [
+    "instagram_1",
+    "instagram_2",
+    "facebook_1",
+    "facebook_2",
+    "whatsapp_1",
+    "whatsapp_2",
+    "portal_1",
+    "portal_2",
+    "page",
+    "brochure",
+    "reel",
+    "brochure.pdf"
+  ],
+  "error_count": 0,
+  "claim_count": 391,
+  "errors": [],
+  "claims_by_kind": {
+    "amenity": 88,
+    "area": 43,
+    "count": 57,
+    "distance": 53,
+    "email": 10,
+    "facing": 15,
+    "floor": 17,
+    "maintenance": 12,
+    "number": 20,
+    "phone": 13,
+    "possession": 16,
+    "price": 25,
+    "price_per_sqft": 1,
+    "registration": 21
+  }
+}

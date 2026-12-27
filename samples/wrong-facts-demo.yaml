@@ -1,0 +1,76 @@
+# DEMO: same listing with WRONG facts injected (price, carpet area, possession).
+# Run `restudio check samples/wrong-facts-demo.yaml --out examples/aranya-heights-3bhk`
+# to see the facts check fail against the generated assets.
+# SAMPLE DATA ONLY - every name, number and place below is invented.
+# No real project, builder, locality, agent or registration exists with these details.
+listing_id: AH-1204
+project: Aranya Heights
+builder: Kalpavriksha Estates
+locality: Neelgiri Nagar
+city: Varunapuri
+property_type: Apartment
+bhk: 3
+bedrooms: 3
+bathrooms: 3
+balconies: 2
+carpet_area_sqft: 1350
+built_up_area_sqft: 1780
+floor: 12
+total_floors: 22
+facing: East
+furnishing: Semi-furnished
+parking: 1 covered car park
+price_inr: 11500000
+maintenance_inr_per_month: 4500
+possession: 2027-06
+registration_number: SAMPLE-RERA-0000
+amenities:
+  - Swimming pool
+  - Clubhouse
+  - Gymnasium
+  - Children's play area
+  - Jogging track
+  - 24x7 security
+  - Power backup
+  - Rainwater harvesting
+landmarks:
+  - name: Neelgiri Metro Station
+    distance_km: 1.2
+  - name: Lotus Valley School
+    distance_km: 2.5
+  - name: Sanjeevani Hospital
+    distance_km: 3.0
+  - name: Varunapuri Tech Park
+    distance_km: 6.5
+  - name: Varunapuri Airport
+    distance_km: 18.0
+highlights:
+  - Corner unit with cross ventilation
+  - Two balconies overlooking the central garden
+# Claims that are approved for marketing copy. Superlatives / risky claims found in
+# generated text are only allowed if they appear here.
+approved_claims: []
+agent:
+  name: Kavya Iyer
+  agency: Sample Homes Realty
+  phone: "+91 90000 00012"
+  email: kavya.iyer@example.com
+photos:
+  - id: exterior
+    kind: exterior
+    caption: Tower facade at dusk
+  - id: living
+    kind: living
+    caption: Living and dining
+  - id: bedroom
+    kind: bedroom
+    caption: Master bedroom
+  - id: kitchen
+    kind: kitchen
+    caption: Modular kitchen
+  - id: balcony
+    kind: balcony
+    caption: Garden-facing balcony
+  - id: amenities
+    kind: pool
+    caption: Swimming pool and clubhouse
