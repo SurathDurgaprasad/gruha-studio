@@ -310,7 +310,12 @@ function render() {
   $("publish").disabled = !(window.RES_API && approval);
   copies = {};
   if (blocking) { pack = null; $("pane").innerHTML = `<p class="lead">Fill the fields marked in pink and the draft appears here.</p>`; }
-  else { pack = RES.write(facts); $("pane").innerHTML = TABS[tab][1](); }
+  else {
+    const g = RES.guardPack(RES.write(facts), facts);   // same facts check the studio runs before publishing
+    pack = g.pack;
+    $("issues").innerHTML += grp("Held back (the facts don't support them)", g.rejected.map(r => ({ label: `${r.text}: ${r.problems.join("; ")}` })));
+    $("pane").innerHTML = TABS[tab][1]();
+  }
   probe();
   try { localStorage.setItem("gruha-demo", JSON.stringify({ facts, tab })); } catch (e) {}
 }

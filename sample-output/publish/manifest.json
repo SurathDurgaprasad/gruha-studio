@@ -13,6 +13,17 @@
     "reel-script.txt",
     "reel-1080x1920.mp4"
   ],
+  "facts_check": {
+    "documents_checked": [
+      "facebook.txt",
+      "instagram.txt",
+      "linkedin.txt",
+      "listing/index.html",
+      "whatsapp-broadcast.txt",
+      "whatsapp-message.txt"
+    ],
+    "problems": 0
+  },
   "held_back_lines": [],
   "warnings": [
     "Nearby places, with distances",

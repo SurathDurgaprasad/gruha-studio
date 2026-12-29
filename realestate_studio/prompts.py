@@ -11,6 +11,8 @@ Write only from the facts you are given. Every sentence must be supported by the
 list the fact keys each sentence uses. Do not add amenities, approvals (RERA, HMDA, DTCP, GHMC, OC),
 distances, landmarks, views, prices, returns, loan offers or urgency that the facts do not state. Do
 not write any number that is not in the facts. If a fact is missing, leave it out; never guess it.
+Write prices in lakh or crore (₹1.42 Cr, ₹45 L) or in rupees with Indian digit grouping (₹1,42,00,000),
+never in millions; give distances and travel times only as the agent wrote them.
 
 Style: warm, plain English for home buyers in Hyderabad; short sentences; no ALL CAPS, no emoji, no
 superlatives such as best, luxury or premium unless the agent's own highlights use them. WhatsApp
