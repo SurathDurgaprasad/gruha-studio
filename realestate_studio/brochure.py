@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 
 from PIL import Image
+from reportlab.graphics import renderPDF
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -53,12 +56,13 @@ def _para(c, text, x, y_top, width, style):
     return y_top - h
 
 
-def _qr(data: str):
-    import qrcode
-    q = qrcode.QRCode(border=1, box_size=8)
-    q.add_data(data); q.make(fit=True)
-    buf = io.BytesIO(); q.make_image(fill_color="#15232a", back_color="white").save(buf, "PNG"); buf.seek(0)
-    return ImageReader(buf)
+def _qr(c, data: str, x: float, y: float, size: float) -> None:
+    """Draw a QR code with ReportLab's own encoder (no extra package), as vectors."""
+    w = QrCodeWidget(data, barLevel="M", barBorder=1, barFillColor=INK)
+    x0, y0, x1, y1 = w.getBounds()
+    d = Drawing(size, size, transform=[size / (x1 - x0), 0, 0, size / (y1 - y0), -x0 * size / (x1 - x0), -y0 * size / (y1 - y0)])
+    d.add(w)
+    renderPDF.draw(d, c, x, y)
 
 
 def _esc(s: str) -> str:
@@ -165,7 +169,7 @@ def build_brochure(p: Property, pack: dict, photos_dir: Path, out: Path, approve
     for i, (label, url) in enumerate(qrs):
         x = W - M - 96 - i * 116
         c.setFillColor(white); c.rect(x - 4, 66, 104, 104, fill=1, stroke=0)
-        c.drawImage(_qr(url), x, 70, 96, 96)
+        _qr(c, url, x, 70, 96)
         c.setFillColor(MINT); c.setFont("Sans", 9); c.drawCentredString(x + 48, 52, label)
     c.setFillColor(MINT); c.setFont("Sans", 7.5)
     stamp = (f"Details supplied by {who}. Approved by {approved['approved_by']} on {approved['approved_at'][:10]}."
