@@ -224,15 +224,72 @@ def _cap(s):
     return s[:1].upper() + s[1:]
 
 
+def _lines(x, limit: int = 40) -> list[dict]:
+    """Keep only well-formed copy lines: {"text": str, "facts": [str]}. Anything else is dropped."""
+    out = []
+    for item in x if isinstance(x, list) else []:
+        if isinstance(item, dict) and isinstance(item.get("text"), str) and item["text"].strip():
+            facts = [f for f in item.get("facts", []) if isinstance(f, str)][:20]
+            out.append({"text": re.sub(r"\s+", " ", item["text"]).strip()[:600], "facts": facts})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def merge_prose(base: dict, ai: dict) -> dict:
+    """Put AI-written prose into a template pack. Only the prose fields change (description, social
+    captions, WhatsApp texts, reel voice-over); headline, key facts and lists stay the agent's own.
+    `ai` has the PACK_SCHEMA shape; reel_voiceover entries may be None to keep the template line."""
+    ai = ai if isinstance(ai, dict) else {}
+    if d := _lines(ai.get("description")):
+        base["description"] = d
+    social = ai.get("social") if isinstance(ai.get("social"), dict) else {}
+    for net in ("instagram", "facebook", "linkedin"):
+        if c := _lines(social.get(net)):
+            base["social"][net]["caption"] = c
+    wa = ai.get("whatsapp") if isinstance(ai.get("whatsapp"), dict) else {}
+    for k in ("short", "broadcast"):
+        if c := _lines(wa.get(k)):
+            base["whatsapp"][k] = c
+    vo = ai.get("reel_voiceover") if isinstance(ai.get("reel_voiceover"), list) else []
+    for shot, line in zip(base["reel"], vo):
+        if line is not None and (ok := _lines([line])):
+            shot["voiceover"] = ok[0]
+    return base
+
+
+def prose_of(pack: dict) -> dict:
+    """The prose fields of a finished pack, in the PACK_SCHEMA shape merge_prose takes."""
+    pack = pack if isinstance(pack, dict) else {}
+    social = pack.get("social") if isinstance(pack.get("social"), dict) else {}
+    wa = pack.get("whatsapp") if isinstance(pack.get("whatsapp"), dict) else {}
+    reel = pack.get("reel") if isinstance(pack.get("reel"), list) else []
+    return {
+        "description": pack.get("description"),
+        "social": {n: (social.get(n) or {}).get("caption") if isinstance(social.get(n), dict) else None
+                   for n in ("instagram", "facebook", "linkedin")},
+        "whatsapp": {k: wa.get(k) for k in ("short", "broadcast")},
+        "reel_voiceover": [s.get("voiceover") if isinstance(s, dict) else None for s in reel],
+    }
+
+
 class ClaudeWriter:
-    """Claude-written copy in the same pack shape. Needs `pip install anthropic` and credentials
-    (`ant auth login`, or ANTHROPIC_API_KEY). Model: RES_STUDIO_MODEL, default claude-opus-5-6."""
+    """Claude-written copy in the same pack shape. Needs `pip install anthropic`.
+
+    api_key: the visitor's own key (the web studio passes the X-Anthropic-Key header here). It is used
+    for this one request and never stored or logged. Without it the SDK's own credentials are used
+    (`ant auth login` or ANTHROPIC_API_KEY), which only the CLI and opted-in self-hosting do.
+    Model: RES_STUDIO_MODEL, default claude-opus-5-6."""
 
     name = "claude"
 
-    def __init__(self, model: str | None = None, effort: str = "medium"):
+    def __init__(self, model: str | None = None, effort: str = "medium", api_key: str | None = None):
         self.model = model or os.environ.get("RES_STUDIO_MODEL", "claude-opus-5-6")
         self.effort = effort
+        self._api_key = api_key
+
+    def __repr__(self):  # never show the key
+        return f"ClaudeWriter(model={self.model!r})"
 
     def write(self, p: Property) -> dict:
         base = TemplateWriter().write(p)   # facts-only skeleton; Claude only rewrites prose fields
@@ -242,7 +299,7 @@ class ClaudeWriter:
             base["meta"]["writer_note"] = "anthropic package not installed; used template copy"
             return base
         try:
-            client = anthropic.Anthropic()
+            client = anthropic.Anthropic(api_key=self._api_key) if self._api_key else anthropic.Anthropic()
             resp = client.beta.messages.create(
                 model=self.model,
                 max_tokens=16000,
@@ -252,7 +309,8 @@ class ClaudeWriter:
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": user_prompt(p)}],
             )
-        except Exception as e:  # no credentials, network, rate limit: never block the agent
+        except Exception as e:  # no credentials, bad key, network, rate limit: never block the agent
+            # Only the error's class name is kept: an SDK message could echo request details.
             base["meta"]["writer_note"] = f"Claude unavailable ({type(e).__name__}); used template copy"
             return base
         if resp.stop_reason != "end_turn":
@@ -264,21 +322,28 @@ class ClaudeWriter:
         except json.JSONDecodeError:
             base["meta"]["writer_note"] = "Claude returned invalid JSON; used template copy"
             return base
-        for key in ("description",):
-            if ai.get(key):
-                base[key] = ai[key]
-        for net in ("instagram", "facebook", "linkedin"):
-            if ai.get("social", {}).get(net):
-                base["social"][net]["caption"] = ai["social"][net]
-        for k in ("short", "broadcast"):
-            if ai.get("whatsapp", {}).get(k):
-                base["whatsapp"][k] = ai["whatsapp"][k]
-        if ai.get("reel_voiceover"):
-            for shot, vo in zip(base["reel"], ai["reel_voiceover"]):
-                shot["voiceover"] = vo
-        base["meta"] = {"writer": self.name, "model": resp.model}
+        merge_prose(base, ai)
+        base["meta"] = {"writer": self.name, "model": str(getattr(resp, "model", self.model))}
         return base
 
 
-def get_writer(name: str):
-    return ClaudeWriter() if name == "claude" else TemplateWriter()
+class PreviewedWriter:
+    """Publishes the Claude-written prose the agent previewed and approved in the web studio, instead
+    of asking Claude again (which would write different words). Only the prose fields are taken from
+    the browser, and every line still goes through the facts check before and after publishing."""
+
+    name = "claude"
+
+    def __init__(self, pack: dict):
+        self._prose = prose_of(pack)
+
+    def write(self, p: Property) -> dict:
+        base = merge_prose(TemplateWriter().write(p), self._prose)
+        base["meta"] = {"writer": self.name, "source": "approved preview"}
+        return base
+
+
+def get_writer(name, api_key: str | None = None):
+    if not isinstance(name, str):
+        return name                     # already a writer object
+    return ClaudeWriter(api_key=api_key) if name == "claude" else TemplateWriter()

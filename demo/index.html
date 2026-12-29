@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gruha Studio: property marketing packs</title>
-<meta name="claude:search" content="A demo of Gruha Studio, an AI real estate marketing studio for Indian agents and builders. You type one property's facts and photos and get a listing page, a three-page A4 brochure, Instagram, Facebook and LinkedIn posts, WhatsApp messages and a reel script, each sentence traced to the fact it came from, with a facts check and a named approval before publishing. Warm stone and sky-blue architectural drawing style with bougainvillea pink, Italiana headings, and an opening drawing of a tower whose blueprint lines turn into the finished brochure cover. Pricing plans below.">
+<meta name="claude:search" content="A demo of Gruha Studio, an AI real estate marketing studio for Indian agents and builders. You type one property's facts and photos and get a listing page, a three-page A4 brochure, Instagram, Facebook and LinkedIn posts, WhatsApp messages and a reel script, each sentence traced to the fact it came from, with a facts check and a named approval before publishing. Free and open source; Claude writes warmer copy with the visitor's own API key. Warm stone and sky-blue architectural drawing style with bougainvillea pink, Italiana headings, and an opening drawing of a tower whose blueprint lines turn into the finished brochure cover. An open-source title block below shows how to run it yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Italiana&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
@@ -252,18 +252,47 @@ input[type=file]{padding:8px;background:var(--surface);border-style:dashed}
 .axes b{display:block;font-size:18px;margin-bottom:6px}
 .axes p{color:var(--muted);font-size:16px;padding-left:38px;margin:0}
 .axes b{padding-left:38px}
-/* pricing: title block */
+/* open source: drawing title block */
 .block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:4px;background:var(--surface)}
-.plan{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
-.plan+.plan{border-left:1.5px solid var(--ink)}
-.plan h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1}
-.amt{font-size:42px;font-weight:600;line-height:1;letter-spacing:-.01em}.amt small{font-size:16px;font-weight:500;color:var(--muted)}
-.plan ul{margin:0;padding-left:18px;flex:1;color:var(--muted)}.plan li{margin:5px 0}
-.plan.main{background:var(--teal);color:#EAF4F2}
-.plan.main .amt small,.plan.main ul{color:var(--mint)}
-.plan.main .tag{align-self:flex-start;background:#fff;color:var(--teal);border-radius:4px;padding:3px 10px;font-size:14px;font-weight:700}
-.plan.main .btn{background:#fff;color:var(--teal)}
-.plan .btn.line{align-self:stretch}
+.cell{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
+.cell+.cell{border-left:1.5px solid var(--ink)}
+.cell h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1}
+.cell p{color:var(--muted);margin:0}
+.cell ul{margin:0;padding-left:18px;flex:1;color:var(--muted)}.cell li{margin:5px 0}
+.cell.main{background:var(--teal);color:#EAF4F2}
+.cell.main p,.cell.main ul{color:var(--mint)}
+.cell.main .btn{background:#fff;color:var(--teal)}
+.cell .btn{align-self:stretch}
+.cell pre{margin:0;flex:1;background:#0B3E42;color:#EAF4F2;border-radius:4px;padding:14px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.cell pre span{color:var(--mint)}
+.tb{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.tb div{padding:12px clamp(20px,2.6vw,32px);font-size:15px;display:flex;flex-direction:column;gap:2px}
+.tb div+div{border-left:1.5px solid var(--ink)}
+.tb small{color:var(--muted);font-size:13px}
+.tb a{font-weight:600;overflow-wrap:anywhere}
+/* writer mode and key panel */
+.mode{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--sheet);border:1px solid var(--line);font-size:15px}
+.mode .chip{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.mode .chip::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.mode.on .chip::before{background:var(--ok);border-color:var(--ok)}
+.mode .why{flex:1 1 220px;color:var(--muted);margin:0}
+.mode .btn{min-height:44px;padding:0 16px}
+.keybtn{border:1px solid var(--line);background:var(--surface);border-radius:6px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.keybtn:hover{border-color:var(--ink)}
+.keybtn i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}
+.keybtn.on i{background:var(--ok);border-color:var(--ok)}
+dialog.key{border:1.5px solid var(--ink);border-radius:6px;padding:0;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 24px));box-shadow:var(--lift)}
+dialog.key::backdrop{background:rgba(15,30,40,.5)}
+dialog.key form{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:14px}
+dialog.key h2{font-size:38px}
+dialog.key .row{display:flex;flex-wrap:wrap;gap:10px}
+dialog.key .check{flex-direction:row;align-items:center;gap:10px;font-weight:500}
+dialog.key .check input{width:22px;height:22px;min-height:0;accent-color:var(--teal)}
+dialog.key .err{color:var(--accent-ink);font-size:14px;font-weight:600;margin:0}
+dialog.key .kst{margin:0;font-weight:600}
+dialog.key .fine{margin:0}
+dialog.key .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+input[aria-invalid=true]{border-color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent-ink)}
 .fine{font-size:15px;color:var(--muted);margin-top:18px}
 footer{padding:34px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
@@ -271,7 +300,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 @media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.desk{position:static}.table{grid-template-columns:repeat(2,minmax(0,1fr))}
  .axes{grid-template-columns:minmax(0,1fr);gap:22px}.axes::before{top:0;bottom:0;left:23px;right:auto;border-top:0;border-left:1.5px solid var(--sky)}.axes li::after{display:none}
  .axes li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 16px}.axes li::before{margin:0;grid-row:span 2}.axes b,.axes p{padding-left:0}
- .block{grid-template-columns:minmax(0,1fr)}.plan+.plan{border-left:0;border-top:1.5px solid var(--ink)}.pane{max-height:none}}
+ .block,.tb{grid-template-columns:minmax(0,1fr)}.cell+.cell,.tb div+div{border-left:0;border-top:1.5px solid var(--ink)}.pane{max-height:none}}
 @media(max-width:520px){.photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp .top{grid-template-columns:minmax(0,1fr)}.lp .top img{min-height:0;aspect-ratio:3/2}
  .stages{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.stages li{padding:6px 4px;font-size:12px;text-align:center}.stages li b{flex-direction:column;gap:3px}
  .bro{aspect-ratio:auto}.bro .p2,.bro .p3,.bro .c-band{position:static}.bro .p2{grid-template-columns:minmax(0,1fr)}.bro .c-art{height:auto}.bro .c-art img{aspect-ratio:3/2}.bro .p3 .ph3{overflow:visible}}
@@ -283,7 +312,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 <a class="skip" href="#try">Skip to the studio</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="mark" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 13 4l10 8M6 10v12h14V10M11 22v-6h4v6"/></svg>Gruha Studio</a>
-  <div class="links"><a href="#try" class="go">Try it</a><a href="#pack">Sample pack</a><a href="#how">How copy stays true</a><a href="#pricing">Pricing</a></div>
+  <div class="links"><a href="#try" class="go">Try it</a><a href="#pack">Sample pack</a><a href="#how">How copy stays true</a><a href="#open">Open source</a></div>
+  <button type="button" class="keybtn" id="keybtn" aria-haspopup="dialog"><i aria-hidden="true"></i><span id="keybtn_t">Your Claude key</span></button>
 </div></nav>
 
 <main id="top">
@@ -291,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
   <div class="txt">
     <h1>Type the flat's facts once. Get its whole marketing pack.</h1>
     <p class="lead">For agents and builders in Hyderabad: add one property's details and photos, and get a listing page, an A4 brochure, social posts, WhatsApp messages and a reel. Every sentence comes from what you entered, and nothing goes out until you approve it.</p>
-    <div class="acts"><a class="btn" href="#try">Try it with the sample flat</a><a class="plain" href="#pricing">See pricing</a></div>
+    <div class="acts"><a class="btn" href="#try">Try it with the sample flat</a><a class="plain" href="#open">Run it yourself</a></div>
     <p class="outs"><b>In each pack:</b> a listing page with a WhatsApp enquiry button, a three-page A4 brochure, Instagram, Facebook and LinkedIn captions, a WhatsApp message and broadcast, a reel script and a 20-second reel.</p>
   </div>
   <figure class="sheet" role="img" aria-label="An architect's elevation drawing of a residential tower with the 12th floor marked, its blueprint lines turning into the finished brochure cover for the sample flat." style="margin:0">
@@ -372,6 +402,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
     </form>
 
     <div class="desk" id="desk">
+      <div class="mode" id="mode">
+        <span class="chip" id="mode_chip">Template mode</span>
+        <p class="why" id="mode_why">Template mode: add your Claude key for AI-written results.</p>
+        <button type="button" class="btn" id="write_ai">Write with Claude</button>
+      </div>
       <ol class="stages" id="stages" aria-label="Where this pack is"></ol>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="issues" id="issues"></div>
@@ -380,10 +415,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
       <div class="pane" id="pane" role="tabpanel" tabindex="0"></div>
       <div class="approve">
         <label for="approver">Approved by<input id="approver" placeholder="Your name"></label>
-        <label for="studio_code" id="code_wrap" hidden>Studio access code<input id="studio_code" type="password" autocomplete="off"></label>
         <button type="button" class="btn" id="approve">Approve pack</button>
         <button type="button" class="btn line" id="publish" disabled aria-describedby="pubnote">Publish</button>
-        <p class="note" id="pubnote">Publishing is switched off in this demo. Change any fact after approving and the approval resets.</p>
+        <p class="note" id="pubnote">Publishing needs the studio server, which this copy of the page doesn't have. Change any fact after approving and the approval resets.</p>
       </div>
       <div class="probe">
         <h3>Test the facts check</h3>
@@ -422,22 +456,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
   </ol>
 </div></section>
 
-<section id="pricing" style="padding-top:0"><div class="wrap">
+<section id="open" style="padding-top:0"><div class="wrap">
   <div class="shead">
-    <h2>Pricing</h2>
-    <p class="lead">Start with one listing. Move to monthly when you're listing every week.</p>
+    <h2>Free and open source</h2>
+    <p class="lead">No sign-up and nothing to pay. Use it on this page, run the whole studio on your own computer, or host your own copy for free.</p>
   </div>
   <div class="block">
-    <div class="plan"><h3>One listing</h3><div class="amt">₹799</div><ul><li>One property pack</li><li>Listing page for 90 days</li><li>Brochure, posts, WhatsApp text and reel</li><li>Two rounds of changes</li></ul><a class="btn line" href="#try">Try the sample</a></div>
-    <div class="plan main"><span class="tag">For working agents</span><h3>Agent</h3><div class="amt">₹2,999 <small>a month</small></div><ul><li>Up to 10 property packs a month</li><li>Listing pages stay live while you're subscribed</li><li>Your logo and colours on every brochure</li><li>Price changes republished the same day</li></ul><a class="btn" href="#try">Try the sample</a></div>
-    <div class="plan"><h3>Builder project</h3><div class="amt">₹9,999 <small>a month</small></div><ul><li>One project with up to 6 flat types</li><li>Project brochure plus one pack per flat type</li><li>RERA details checked on every page</li><li>A team of up to 5 people approving</li></ul><a class="btn line" href="#try">Try the sample</a></div>
+    <div class="cell"><h3>Use it here</h3><p>The form, live preview, facts check and approval all run in your browser.</p><ul><li>Listing page, brochure, posts, WhatsApp text and reel script</li><li>Every sentence traced to a fact you typed</li><li>Your facts and photos stay on your device in template mode</li></ul><a class="btn line" href="#try">Try the studio</a></div>
+    <div class="cell main"><h3>Run it yourself</h3><p>Python 3.10 or later. The studio opens at 127.0.0.1:8780 with publishing switched on.</p>
+<pre aria-label="Commands to run the studio"><span>git clone</span> https://github.com/SurathDurgaprasad/gruha-studio
+<span>cd</span> gruha-studio
+<span>pip install</span> -r requirements.txt
+<span>python3 -m</span> realestate_studio serve</pre>
+      <a class="btn" href="https://github.com/SurathDurgaprasad/gruha-studio" rel="noopener">Star on GitHub</a></div>
+    <div class="cell"><h3>Bring your own Claude key</h3><p>Claude writes warmer copy in the same line-by-line shape, and the facts check still reads every line.</p><ul><li>Your key stays in this browser</li><li>It goes only with your own Write with Claude requests</li><li>Usage is billed to your own Anthropic account</li></ul><button type="button" class="btn line" data-open-key>Add your Claude key</button></div>
+    <div class="tb">
+      <div><small>Licence</small><span>MIT. Use it, change it, share it.</span></div>
+      <div><small>Source</small><a href="https://github.com/SurathDurgaprasad/gruha-studio" rel="noopener">github.com/SurathDurgaprasad/gruha-studio</a></div>
+      <div><small>Help wanted</small><span>Telugu copy, more facts-check rules, brochure layouts. See CONTRIBUTING.md.</span></div>
+    </div>
   </div>
-  <p class="fine">These are proposed launch prices before GST, not live offers. Nothing can be bought on this page.</p>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>This is a demo. The flat, the project, the agent, the phone number and the photos are made up, and the photos are drawings. Nothing you type here leaves your browser.</span><span>Gruha Studio</span></div></footer>
+<dialog class="key" id="keydlg" aria-labelledby="key_h">
+  <form id="keyform" method="dialog" novalidate>
+    <button type="button" class="x" id="key_close" aria-label="Close">×</button>
+    <h2 id="key_h">Your Claude API key</h2>
+    <p class="kst" id="key_state" role="status" aria-live="polite">Template mode</p>
+    <label for="key_in">API key<input id="key_in" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="key_err key_note" placeholder="sk-ant-..."></label>
+    <p class="err" id="key_err" aria-live="polite"></p>
+    <label class="check" for="key_remember"><input type="checkbox" id="key_remember">Remember on this device</label>
+    <p class="fine" id="key_note">Your key stays in this browser. It is sent only with your own AI requests and is never stored on our server. Unticked, it is forgotten when you close this tab. Get a key at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a>. Usage is billed to your own Anthropic account.</p>
+    <p class="fine" id="key_noapi" hidden>This copy of the page has no studio server set up (config.js, apiBase), so it writes from templates even with a key. Run the studio yourself, or open a copy that points at one.</p>
+    <div class="row"><button type="submit" class="btn" id="key_save">Save key</button><button type="button" class="btn line" id="key_remove">Remove key</button></div>
+  </form>
+</dialog>
 
+<footer><div class="wrap"><span>This is a demo. The flat, the project, the agent, the phone number and the photos are made up, and the photos are drawings. In template mode nothing you type leaves your browser. Write with Claude sends the facts to the studio server, which passes them to Anthropic with your key; Publish sends the facts and photos to the studio server.</span><span>Gruha Studio</span></div></footer>
+
+<script src="config.js"></script>
 <script src="writer.js"></script>
 <script>
 {
@@ -451,6 +509,21 @@ const LISTS = ["highlights","amenities","nearby"];
 const AGENT = ["name","phone","whatsapp","agency"];
 const COVER_KF = ["Bedrooms","Carpet area","Floor","Possession"];
 let photos = [], approval = null, tab = "listing", bpage = 0, pack = null, facts = null, copies = {};
+// Studio server: config.js apiBase (for example a Hugging Face Space), or this page's own server
+// when the studio serves it (window.RES_API). Neither: template mode only.
+const API = String((window.GRUHA_CONFIG || {}).apiBase || "").trim().replace(/\/+$/, "");
+const HAS_API = !!(API || window.RES_API);
+// Bring your own key. Kept in sessionStorage, or localStorage when "Remember on this device" is ticked.
+// Never put in a URL, never logged, never shown again after saving.
+const KEY_NAME = "gruha-claude-key";
+const keyStore = {
+  get() { try { return localStorage.getItem(KEY_NAME) || sessionStorage.getItem(KEY_NAME) || ""; } catch (e) { return ""; } },
+  remembered() { try { return !!localStorage.getItem(KEY_NAME); } catch (e) { return false; } },
+  set(k, remember) { this.clear(); try { (remember ? localStorage : sessionStorage).setItem(KEY_NAME, k); } catch (e) {} },
+  clear() { try { localStorage.removeItem(KEY_NAME); sessionStorage.removeItem(KEY_NAME); } catch (e) {} },
+};
+// Claude-written copy for one exact set of facts. Any fact change goes back to the template.
+let ai = null, aiNote = "", writing = false;
 
 function fill(f) {
   for (const k of TEXT) $(k).value = f[k] ?? "";
@@ -554,10 +627,10 @@ function collect(o, out = []) {
 function stages(blocking, pub, checked, held) {
   const S = [
     ["Facts", blocking ? ["stop", "Missing facts"] : ["done", "Complete"]],
-    ["Draft", blocking ? ["", "Waiting"] : ["done", "Written"]],
+    ["Draft", blocking ? ["", "Waiting"] : writing ? ["now", "Claude is writing"] : ["done", ai ? "By Claude" : "From templates"]],
     ["Facts check", blocking ? ["", "Waiting"] : held ? ["stop", `${held} held back`] : ["done", `${checked} lines passed`]],
     ["Approve", approval ? ["done", "By " + approval.by] : blocking ? ["", "Waiting"] : pub ? ["stop", "Needs RERA"] : ["now", "Ready for you"]],
-    ["Publish", window.RES_API ? (approval ? ["now", "Ready"] : ["", "After approval"]) : ["", "Off in this demo"]],
+    ["Publish", HAS_API ? (approval ? ["now", "Ready"] : ["", "After approval"]) : ["", "Needs the studio server"]],
   ];
   $("stages").innerHTML = S.map(([n, [c, t]]) => `<li class="${c}"><b>${n}</b><span>${esc(t)}</span></li>`).join("");
 }
@@ -571,10 +644,12 @@ function render(flash) {
     [...issues.required, ...issues.publish, ...issues.errors].some(m => m.field === l.dataset.k)));
   const blocking = issues.required.length || issues.errors.length, pub = issues.publish.length;
   // Same facts check the studio runs before publishing: lines the facts don't support are dropped and listed.
-  const g = blocking ? null : RES.guardPack(RES.write(facts), facts);
+  if (ai && ai.fp !== fp) { ai = null; aiNote = "A fact changed, so the copy went back to the template. Press Write with Claude again for new Claude copy."; }
+  const g = blocking ? null : ai ? { pack: ai.pack, rejected: ai.rejected } : RES.guardPack(RES.write(facts), facts);
   pack = g ? g.pack : null;
   const all = pack ? collect(pack) : [];
   const held = g ? g.rejected.map(r => ({ label: `"${r.text}": ${r.problems.join("; ")}` })) : [];
+  renderMode(blocking);
   stages(blocking, pub, all.length, held.length);
   let st;
   if (blocking) st = "Can't draft yet. Fill the fields marked Needed.";
@@ -588,7 +663,7 @@ function render(flash) {
     + grp("Needed before approval", issues.publish) + grp("Held back by the facts check", held) + grp("Worth adding", issues.recommended, true);
   $("approve").disabled = !!(blocking || pub || approval);
   $("approve").textContent = approval ? "Approved" : "Approve pack";
-  $("publish").disabled = !(window.RES_API && approval);
+  $("publish").disabled = !(HAS_API && approval);
   const pv = facts.price_inr;
   $("price_fmt").textContent = pv > 0 ? `Shows as ${RES.short(pv)}${facts.listing_type === "Rent" ? " a month" : ""}` : "Full rupees, for example 14200000";
   copies = {};
@@ -599,6 +674,85 @@ function render(flash) {
   probe();
   try { localStorage.setItem("gruha-demo", JSON.stringify({ facts, tab })); } catch (e) {}
 }
+function renderMode(blocking) {
+  const key = keyStore.get(), on = !!(ai && HAS_API);
+  $("mode").classList.toggle("on", on);
+  $("mode_chip").textContent = on ? "Using your key" : "Template mode";
+  $("write_ai").hidden = !HAS_API;
+  $("write_ai").textContent = writing ? "Claude is writing" : ai ? "Write again with Claude" : "Write with Claude";
+  $("write_ai").setAttribute("aria-busy", writing ? "true" : "false");
+  let why;
+  if (!HAS_API) why = "Template mode. Claude writing runs on the studio server, and this copy of the page has none set up. Run the studio yourself to use your key.";
+  else if (writing) why = "Claude is writing this pack with your key. The facts check reads every line it sends back.";
+  else if (ai) why = `Claude wrote this pack with your key${ai.model ? ` (${ai.model})` : ""}. The facts check held back ${ai.rejected.length} line${ai.rejected.length === 1 ? "" : "s"}.`;
+  else if (aiNote) why = aiNote;
+  else if (!key) why = "Template mode: add your Claude key for AI-written results.";
+  else if (blocking) why = "Your key is saved. Fill the fields marked Needed, then press Write with Claude.";
+  else why = "Your key is saved. Press Write with Claude for warmer copy; the facts check still reads every line.";
+  $("mode_why").textContent = why;
+  $("keybtn").classList.toggle("on", !!key);
+  $("keybtn_t").textContent = key ? "Claude key saved" : "Your Claude key";
+}
+async function writeWithClaude() {
+  if (writing) return;
+  const key = keyStore.get();
+  if (!key) { openKey(); return; }
+  facts = read();
+  const issues = RES.checkFacts(facts);
+  if (issues.required.length || issues.errors.length) { aiNote = "Fill the fields marked Needed first, then press Write with Claude."; render(); return; }
+  writing = true; aiNote = ""; render();
+  const fp = JSON.stringify(facts);
+  try {
+    const res = await fetch(API + "/api/draft", { method: "POST",
+      headers: { "Content-Type": "application/json", "X-Anthropic-Key": key },
+      body: JSON.stringify({ facts }) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) aiNote = (out.error || `The studio server answered ${res.status}.`) + " The pack below is from the templates.";
+    else if (out.mode !== "claude") aiNote = `Claude didn't write this one${out.note ? ` (${out.note.replace(/; used template copy$/, "")})` : ""}. Check your key and try again. The pack below is from the templates.`;
+    else if (JSON.stringify(read()) === fp) { ai = { fp, pack: out.pack, rejected: out.rejected || [], model: out.pack.meta && out.pack.meta.model }; approval = null; }
+    else aiNote = "A fact changed while Claude was writing. Press Write with Claude again.";
+  } catch (e) {
+    aiNote = "Couldn't reach the studio server. Check your connection and try again. The pack below is from the templates.";
+  }
+  writing = false; render(true);
+  $("write_ai").focus();
+}
+let keyOpener = null;
+function keyState() {
+  const k = keyStore.get();
+  $("key_state").textContent = k ? `Using your key${keyStore.remembered() ? ", remembered on this device" : ", for this tab only"}` : "Template mode: no key saved";
+  $("key_remove").hidden = !k;
+  $("key_noapi").hidden = HAS_API;
+}
+function openKey() {
+  keyOpener = document.activeElement;
+  $("key_in").value = ""; $("key_err").textContent = ""; $("key_in").removeAttribute("aria-invalid");
+  $("key_remember").checked = keyStore.remembered();
+  keyState();
+  $("keydlg").showModal(); $("key_in").focus();
+}
+function closeKey() { $("keydlg").close(); }
+$("keydlg").addEventListener("close", () => { $("key_in").value = ""; if (keyOpener && keyOpener.focus) keyOpener.focus(); });
+$("keybtn").addEventListener("click", openKey);
+document.querySelectorAll("[data-open-key]").forEach(b => b.addEventListener("click", openKey));
+$("key_close").addEventListener("click", closeKey);
+$("keyform").addEventListener("submit", e => {
+  e.preventDefault();
+  const k = $("key_in").value.trim(), err = $("key_err");
+  const bad = !k ? "Paste your key. It starts with sk-ant-." : !/^sk-ant-[A-Za-z0-9_\-]{10,}$/.test(k) ? "A Claude API key starts with sk-ant- and has no spaces. Copy it again from platform.claude.com/settings/keys." : "";
+  if (bad) { err.textContent = bad; $("key_in").setAttribute("aria-invalid", "true"); $("key_in").focus(); return; }
+  keyStore.set(k, $("key_remember").checked);
+  $("key_in").value = ""; aiNote = "";
+  closeKey(); render();
+  $("status").textContent = HAS_API ? "Key saved. Press Write with Claude for Claude-written copy." : "Key saved. This copy of the page still writes from templates, because it has no studio server.";
+});
+$("key_in").addEventListener("input", () => { if ($("key_in").getAttribute("aria-invalid")) { $("key_err").textContent = ""; $("key_in").removeAttribute("aria-invalid"); } });
+$("key_remove").addEventListener("click", () => {
+  keyStore.clear(); ai = null; aiNote = ""; keyState(); render();
+  $("key_state").textContent = "Key removed from this browser. Template mode.";
+  $("key_in").focus();
+});
+$("write_ai").addEventListener("click", writeWithClaude);
 function hero() {
   if (!pack) return;
   const set = (k, v) => document.querySelectorAll(`[data-h="${k}"]`).forEach(e => { e.textContent = v; e.hidden = !v; });
@@ -692,19 +846,19 @@ $("approve").addEventListener("click", () => {
 });
 
 $("publish").addEventListener("click", async () => {
-  if (!window.RES_API || !approval) return;
+  if (!HAS_API || !approval) return;
   const b = $("publish"); b.disabled = true; b.textContent = "Publishing";
   const toData = p => p.blob ? new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(p.blob); })
     : fetch(p.src).then(x => x.blob()).then(bl => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(bl); }));
   try {
     const images = {}; for (const p of photos) images[p.file] = await toData(p);
     const headers = { "Content-Type": "application/json" };
-    if (window.RES_NEED_CODE) headers["X-Studio-Code"] = $("studio_code").value;
-    const res = await fetch("/api/publish", { method: "POST", headers,
-      body: JSON.stringify({ facts: read(), approved_by: approval.by, images }) });
+    const body = { facts: read(), approved_by: approval.by, images };
+    if (ai) body.pack = ai.pack;       // publish the Claude copy that was approved; no key is sent
+    const res = await fetch(API + "/api/publish", { method: "POST", headers, body: JSON.stringify(body) });
     const out = await res.json();
     $("status").innerHTML = res.ok
-      ? `Published: ${out.files.map(f => `<a href="${esc(out.base + f)}" target="_blank">${esc(f)}</a>`).join(", ")}`
+      ? `Published: ${out.files.map(f => `<a href="${esc(API + out.base + f)}" target="_blank" rel="noopener">${esc(f)}</a>`).join(", ")}`
       : esc(out.error || "Publishing failed");
   } catch (e) { $("status").textContent = "Publishing failed: " + e.message; }
   b.textContent = "Publish"; b.disabled = false;
@@ -717,8 +871,7 @@ const vid = document.querySelector("#pack video");
 if (vid.error) lost(vid); else vid.addEventListener("error", () => lost(vid));
 
 function start(saved) {
-  if (window.RES_NEED_CODE) $("code_wrap").hidden = false;
-  if (window.RES_API) $("pubnote").textContent = "Publish makes the listing page, brochure, posts, WhatsApp text and reel once the pack is approved. Change any fact after approving and the approval resets.";
+  if (HAS_API) $("pubnote").textContent = "Publish makes the listing page, brochure, posts, WhatsApp text and reel once the pack is approved. Change any fact after approving and the approval resets.";
   fill(SAMPLE);
   const s = saved && saved.facts ? saved : (() => { try { return JSON.parse(localStorage.getItem("gruha-demo")); } catch (e) { return null; } })();
   if (s && s.facts) { fill({ ...SAMPLE, ...s.facts, agent: { ...SAMPLE.agent, ...s.facts.agent } }); if (s.tab in TABS) tab = s.tab; }

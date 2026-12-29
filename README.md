@@ -1,6 +1,9 @@
-# Gruha Studio: AI Real Estate Marketing Studio (MVP)
+# Gruha Studio
 
-An agent or builder enters one property's facts and photos and gets a complete marketing pack:
+**Type a property's facts once and get its whole marketing pack, with every sentence checked against those facts.**
+
+Gruha Studio is a free, open-source marketing studio for real estate agents and builders in India. You enter one
+property's details and photos, and it makes:
 
 - a **listing page** (one static HTML file plus photos, with a WhatsApp enquiry button)
 - a three-page **A4 brochure PDF** (cover, details and amenities, photos and contact with WhatsApp and listing QR codes)
@@ -13,12 +16,70 @@ Copy is written **only from the facts entered**. Every line records the facts it
 line with a number, approval, amenity or place the agent didn't supply, and **nothing is published until a named
 person approves this exact set of facts**.
 
+<!-- Add a screenshot here: docs/screenshot.png (the studio form with the live pack preview). -->
+
+**Live demo:** coming soon (link placeholder).
+
 The flat, project, agent, phone number and photos in `sample/` are made up; the photos are drawings.
 
-## Quick start
+## Features
+
+- **Live studio form**: change any fact and the pack rewrites itself; point at a sentence to see which facts it
+  came from.
+- **Facts check** in Python and in the browser (the same rules, tested to give the same answers).
+- **Named approval** that resets when any fact changes.
+- **Template writer** that needs no AI and no network, and an optional **Claude writer** for warmer copy.
+- **Publishing** of the listing page, brochure, captions and reel, with a second facts check of the finished files.
+- **CLI** for scripted use: `check`, `draft`, `review`, `approve`, `publish`, `verify`, `serve`.
+
+## Bring your own Claude key
+
+AI-written copy uses **your own** Anthropic API key. Nobody else's key is used for your requests, and the studio's
+host never pays for them; your usage is billed to your own Anthropic account.
+
+- In the studio, press **Your Claude key**, paste a key (get one at https://platform.claude.com/settings/keys) and
+  press **Save key**. Unticked, "Remember on this device" keeps it in this tab's `sessionStorage` only; ticked, in
+  this browser's `localStorage`. **Remove key** forgets it.
+- **Write with Claude** sends the facts to the studio server with the key in the `X-Anthropic-Key` header. The
+  server builds a Claude client for that one request, never stores or logs the key, and never sends it back.
+  Claude's copy still goes through the facts check, and lines it can't support are listed under "Held back".
+- **Publish** sends the Claude copy you approved, not the key, so Claude is not asked twice.
+- Without a key the studio works in **template mode**, labelled in the page.
+- A server-wide `ANTHROPIC_API_KEY` is used only by the CLI (`draft --writer claude`). The web endpoints ignore
+  it unless the server's owner sets `USE_SERVER_KEY=1` (off by default), so a public demo never spends its
+  owner's money.
+
+The model is `claude-opus-5-6` by default (`RES_STUDIO_MODEL` to change). The writer uses structured outputs,
+server-side refusal fallbacks and `effort: medium`; `realestate_studio/prompts.py` holds the system prompt and the
+JSON schema. Claude Opus 5.6 needs 30-day data retention on the API account; on a zero-retention account set
+`RES_STUDIO_MODEL=claude-opus-5-5`.
+
+**Privacy:** in template mode nothing you type leaves your browser. Write with Claude sends the facts to the studio
+server and from there to Anthropic. Publish sends the facts and photos to the studio server, which writes the
+files to its work folder.
+
+## Run it locally
+
+Python 3.10 or later.
 
 ```bash
+git clone https://github.com/SurathDurgaprasad/gruha-studio
+cd gruha-studio
 python3 -m pip install -r requirements.txt
+python3 -m pip install anthropic          # only for Claude-written copy
+python3 -m realestate_studio serve --work work --port 8780     # open http://127.0.0.1:8780/
+```
+
+On Windows, use `py` in place of `python3`. The reel needs `ffmpeg` on PATH (`sudo apt install ffmpeg`,
+`brew install ffmpeg`, `winget install ffmpeg`) or `imageio-ffmpeg` from `requirements.txt`; without either,
+`publish` skips the video and says so in `manifest.json`.
+
+Or open `demo/index.html` straight from the folder (or any static server, for example
+`python3 -m http.server -d demo 8000`) for the form in template mode.
+
+The same pipeline from the command line:
+
+```bash
 python3 sample/draw_photos.py sample/photos          # placeholder photos for the sample flat
 python3 -m realestate_studio check   --property sample/neeladri-1204.json
 python3 -m realestate_studio draft   --property sample/neeladri-1204.json --out work/neeladri
@@ -30,32 +91,43 @@ python3 -m realestate_studio verify  --property sample/neeladri-1204.json --out 
 # re-checks the published words against the facts file (exit 1 if a changed fact makes any line wrong)
 ```
 
-On Windows, use `py` in place of `python3` (PowerShell or Command Prompt); the commands are otherwise the same.
-The reel needs `ffmpeg` on PATH (`sudo apt install ffmpeg`, `brew install ffmpeg`, `winget install ffmpeg`) or
-`python3 -m pip install imageio-ffmpeg`; without either, `publish` skips the video and says so in `manifest.json`.
+`draft --writer claude` uses your own credentials (`ant auth login` or `ANTHROPIC_API_KEY`); with no SDK or
+credentials it falls back to the template writer and says so in `pack.json`.
 
-Local studio (the property form, live preview, approve and publish), bound to 127.0.0.1:
+Server settings (environment variables, all optional):
 
-```bash
-python3 -m realestate_studio serve --work work --port 8780     # open http://127.0.0.1:8780/
-```
+| Variable | Default | What it does |
+|---|---|---|
+| `PORT` | 7860 in the Docker image | port the Space listens on |
+| `RES_STUDIO_MODEL` | `claude-opus-5-6` | Claude model for the Claude writer |
+| `USE_SERVER_KEY` | off | `1` lets the web endpoints use the server's own Anthropic credentials when a visitor sends no key |
+| `RATE_LIMIT` | 30 | POST requests per client in 10 minutes (`0` turns the limit off) |
+| `CORS_ORIGINS` | none | extra browser origins, comma-separated, allowed to call the API besides `https://surathdurgaprasad.github.io` and localhost |
 
-Tests: `python3 -m pytest -q -p no:cacheprovider` (91 tests; `node tests/test_worker.mjs` runs the Worker's routing on
-its own). What they cover, and what skips when a tool is missing, is in `TESTING.md`.
-
-## Claude-written copy
-
-`draft --writer claude` asks Claude for warmer copy in the same line-by-line shape (`realestate_studio/prompts.py`
-holds the system prompt and the JSON schema). It uses structured outputs, server-side refusal fallbacks and
-`effort: medium`, model `claude-opus-5-6` by default (`RES_STUDIO_MODEL` to change). Its output still goes through
-the facts check. With no SDK or credentials it falls back to the template writer and says so in `pack.json`.
+## Run the tests
 
 ```bash
-python3 -m pip install anthropic
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python3 -m pip install -r requirements.txt
+python3 -m pytest -q -p no:cacheprovider        # 99 tests
 ```
 
-Claude Opus 5.6 needs 30-day data retention on the API account; on a zero-retention account use `claude-opus-5-5`.
+The tests make no network calls and need no keys. What they cover, and what skips without `node` or `ffmpeg`, is
+in `TESTING.md`.
+
+## Deploy it for free
+
+- **Front end on GitHub Pages.** `.github/workflows/pages.yml` publishes `demo/` on every push to `main` once the
+  repository is public (Settings, Pages, Source: GitHub Actions). On its own the Pages copy runs in template mode.
+- **Studio server on Hugging Face Spaces** (free CPU basic, Docker). Create a Hugging Face write token, add it to
+  the GitHub repository as the secret `HF_TOKEN`, add the variable `HF_SPACE` (for example `your-name/gruha-studio`)
+  and run the "Deploy studio server to Hugging Face Spaces" workflow. `hf-space/README.md` becomes the Space's card.
+  The Space serves the whole studio, and is the API for the Pages copy.
+- **Connect them:** set `apiBase` in `demo/config.js` to the Space's address (for example
+  `https://your-name-gruha-studio.hf.space`) and push. The Space allows calls from
+  `https://surathdurgaprasad.github.io` and localhost; for another origin set `CORS_ORIGINS` on the Space.
+
+Published files live on the Space's temporary disk and are lost when it restarts; download what you need. More in
+`HOSTING.md`.
 
 ## Property facts file
 
@@ -102,16 +174,18 @@ The guard is rule-based: it can't judge a free-form claim outside its patterns (
 amenity outside its vocabulary is only caught if a number comes with it. That is why a named person still approves
 every pack.
 
-## Layout
+## Project structure
 
 ```
 realestate_studio/   model.py (facts, checks)  writer.py + prompts.py  guard.py  approval.py  pipeline.py
-                     listing.py  brochure.py  reel.py  cli.py  webapp.py  web/writer.js  fonts/ (OFL)
-demo/                the demo page (landing, live studio form, sample pack, pricing)
+                     listing.py  brochure.py  reel.py  cli.py  webapp.py (web studio + API)  web/writer.js  fonts/ (OFL)
+demo/                the studio page (landing, live studio form, sample pack, open source), config.js, writer.js
 sample/              fictional sample flat + drawn photos
 sample-output/       the sample pack, drafted, approved and published by the CLI
 tests/               test_guard.py (facts check), test_studio.py (draft, approval, publish), test_js_parity.py,
-                     test_webapp.py, test_reel.py, test_worker.mjs (Cloudflare Worker routing)
+                     test_webapp.py, test_byok.py (your own key), test_demo_page.mjs (page script), test_reel.py
+hf-space/            the Hugging Face Space card
+.github/workflows/   tests, GitHub Pages, Hugging Face Space
 TESTING.md           how to run the tests, latest results, what skips and why
 NATIVE_REVIEW.md     regional-language strings that need a native speaker (none yet)
 ```
@@ -119,18 +193,14 @@ NATIVE_REVIEW.md     regional-language strings that need a native speaker (none 
 `web/writer.js` is the browser copy of the writer and facts check used by the form; `tests/test_js_parity.py`
 checks it writes exactly what the Python writer writes. `demo/writer.js` is a copy of it.
 
-## What going live needs
+## Contributing
 
-The hosting plan, costs and deploy files are in `HOSTING.md` (Cloudflare Worker + Containers + R2).
+Pull requests are welcome; see `CONTRIBUTING.md`. Telugu copy is the most wanted next step: every
+regional-language string is listed in `NATIVE_REVIEW.md` for a native speaker to review before it is published.
+Other ideas: a voice-over for the reel, brochure colours and logo per agency, and more facts-check rules. The
+advertising rules the facts check enforces have not been reviewed by a RERA consultant; treat it as a helper, and
+have a person approve every pack.
 
-1. **Hosting** for the studio (a small Python service, or the form on Cloudflare Pages with the pipeline in a
-   container) and for listing pages (static files on Pages or R2), with a domain.
-2. **Accounts and storage** per agent (for example Supabase): sign-in, saved properties, photos, approvals.
-3. **Claude API credentials**, billed separately from a Claude subscription, if you want Claude-written copy.
-4. **Payments** (for example Razorpay) for the plans on the demo page, which are proposed prices.
-5. **A check with a Telangana RERA consultant** of the advertising rules the facts check enforces, plus terms and a
-   privacy policy.
-6. Nice next steps: Telugu copy, a voice-over for the reel, brochure colours and logo per agency, and price-change
-   republishing for the Agent plan.
+## Licence
 
-Fonts: Young Serif and Figtree, SIL Open Font License (`realestate_studio/fonts/OFL-*.txt`).
+MIT, see `LICENSE`. Fonts: Young Serif and Figtree, SIL Open Font License (`realestate_studio/fonts/OFL-*.txt`).

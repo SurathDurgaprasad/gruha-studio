@@ -1,61 +1,58 @@
-# Gruha Studio hosting plan (Dec 27, 2026)
+# Hosting Gruha Studio for free
 
-Prices read on Cloudflare's pricing pages on Dec 27, 2026. USD to INR taken as about ₹85–90; check the day's rate.
+Two free pieces, no card needed for either:
 
-## Recommended: everything on one Cloudflare account
-
-| Part | Service | What it does |
+| Part | Where | What it does |
 |---|---|---|
-| Studio form and site | Cloudflare Worker with static assets (`demo/`) | The form, sample pack and pricing page; served free |
-| Publishing pipeline | Cloudflare Containers (`Dockerfile`, instance `standard-1`: 1/2 vCPU, 4 GiB) | Runs the Python studio: draft, facts check, approval, listing page, brochure PDF, reel video |
-| Published listings | Cloudflare R2 bucket `gruha-listings` | Listing pages, brochures, reels and texts at `/l/<id>/...` |
-| Access | Secret `STUDIO_ACCESS_CODE` | Only people with the code can publish, until agent sign-in is built |
+| Front end | GitHub Pages (`demo/`) | The studio page: form, live preview, facts check, approval, sample pack. Template mode on its own |
+| Studio server | Hugging Face Space, Docker SDK, CPU basic (`Dockerfile`) | `POST /api/draft` (Claude copy with the visitor's own key), `POST /api/publish` (listing page, brochure PDF, reel), and the whole studio page at its own address |
 
-The same Cloudflare and GitHub accounts can host PelliVerse too.
+Visitors bring their own Claude API key, so the server makes no AI calls on its owner's account.
 
-Files: `wrangler.jsonc`, `deploy/worker.js` (Worker + container), `deploy/router.js` (routes, tested by
-`tests/test_worker.mjs`), `Dockerfile`. To try the container on a computer with Docker (Linux, macOS or Windows):
+## GitHub Pages
+
+1. Make the repository public (Pages is free for public repositories).
+2. Settings, Pages, Build and deployment, Source: **GitHub Actions**.
+3. Push to `main` (or run "Deploy front end to GitHub Pages" from the Actions tab). The site is at
+   `https://surathdurgaprasad.github.io/gruha-studio/`.
+
+All asset paths are relative, so the page works under `/gruha-studio/`. The deploy job skips itself while the
+repository is private.
+
+## Hugging Face Space
+
+1. Sign in at huggingface.co and create a **write** access token (Settings, Access Tokens).
+2. In the GitHub repository: Settings, Secrets and variables, Actions. Add the secret `HF_TOKEN` (the token)
+   and the variable `HF_SPACE` (for example `your-name/gruha-studio`).
+3. Actions tab, "Deploy studio server to Hugging Face Spaces", Run workflow. It creates the Space if needed (Docker
+   SDK) and uploads `Dockerfile`, `realestate_studio/`, `demo/` and `LICENSE`, with `hf-space/README.md` as the
+   Space's README. With no token or variable it stops with a notice and pushes nothing.
+4. The Space builds the image and starts on port 7860 as a non-root user. Open it to check, then try
+   `https://your-name-gruha-studio.hf.space/health`.
+
+Settings you can add on the Space (Settings, Variables and secrets), all optional: `RES_STUDIO_MODEL`,
+`RATE_LIMIT`, `CORS_ORIGINS`. Leave `USE_SERVER_KEY` unset on a public Space: with it set to `1`, visitors without
+a key would use the Space owner's `ANTHROPIC_API_KEY`.
+
+Limits of the free Space: it sleeps after a while without visitors (the first request wakes it, which takes a
+minute), and its disk is temporary, so published files are gone after a restart. Download the files after
+publishing.
+
+## Connect the two
+
+Set `apiBase` in `demo/config.js` to the Space's address, for example:
+
+```js
+window.GRUHA_CONFIG = { apiBase: "https://your-name-gruha-studio.hf.space" };
+```
+
+and push to `main`. The Space allows browser calls (with the `X-Anthropic-Key` header) from
+`https://surathdurgaprasad.github.io` and from `http://localhost` / `http://127.0.0.1` on any port. For a fork on
+another address, add its origin to `CORS_ORIGINS`.
+
+## Try the container on your computer
 
 ```bash
 docker build -t gruha-studio .
-docker run --rm -p 127.0.0.1:8080:8080 gruha-studio   # then open http://127.0.0.1:8080/ (no access code here)
+docker run --rm -p 127.0.0.1:7860:7860 gruha-studio   # then open http://127.0.0.1:7860/
 ```
- The image was built and run here: a full sample publish took about 20 seconds
-on this machine and used about 50 MB of memory. Expect longer on the hosted half-vCPU.
-
-## Monthly cost
-
-| Item | Cost |
-|---|---|
-| Workers Paid plan (needed for Containers) | $5 a month, about ₹450 |
-| Container use | Included in the $5 for roughly the first 150 publishes a month (about 2 minutes of a 4 GiB container each, including one minute idle before it sleeps); after that well under ₹1 per publish |
-| R2 storage | Free up to 10 GB a month (about 6,000 sample-sized packs) |
-| Domain (optional) | about ₹600–1,000 a year for a .in; the site works on a free workers.dev address first |
-| Total at launch | about ₹450 a month |
-
-## Accounts to open (all opened by Surath)
-
-1. **Cloudflare** account, then subscribe to the Workers Paid plan ($5 a month) and turn on R2. Create an R2 bucket named `gruha-listings`.
-2. **GitHub**: done. The code is in the private repository `gruha-studio`.
-3. Optional: a domain, after a trademark search for the name.
-
-Keys and the access code are typed by Surath in the Cloudflare dashboard, never sent in chat.
-
-## Deploy steps once the accounts exist
-
-1. Pick the branch to deploy. `unify/main` holds the merged build (this studio plus the laptop build's stricter facts
-   checks); merge it into `main` first if `main` should be the one that deploys.
-2. Surath, in Cloudflare: Workers & Pages, Create, Import a repository, pick the repo and branch, deploy command
-   `npx wrangler deploy`.
-   Workers Builds builds the Dockerfile in Cloudflare, so no Docker is needed on a laptop.
-3. Surath, in the Worker's Settings, Variables and secrets: add the secret `STUDIO_ACCESS_CODE`.
-4. Wait a few minutes after the first deploy while Cloudflare prepares the container.
-5. Smoke test: open the workers.dev address, approve the sample flat, type the access code, publish, open the
-   listing page, brochure and reel links.
-6. Later: connect the domain, then build agent sign-in and payments (Supabase and Razorpay, as in PelliVerse).
-
-## Not in this first deploy
-
-- Claude-written copy: the container has no internet access, so it uses the template writer. Turning on
-  `enableInternet` and adding an Anthropic API key as a secret enables `--writer claude` (billed separately).
-- Agent accounts, saved properties and payments.
