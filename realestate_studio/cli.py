@@ -74,7 +74,7 @@ def main(argv=None):
     elif a.cmd == "publish":
         try:
             m = publish(p, Path(a.photos), out, with_video=not a.no_video)
-        except (NotApproved, RuntimeError, FileNotFoundError) as e:
+        except (NotApproved, RuntimeError, ValueError, FileNotFoundError) as e:
             sys.exit(str(e))
         print("Published to", out / "publish")
         for f in m["files"]:

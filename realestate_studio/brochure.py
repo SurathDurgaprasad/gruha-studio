@@ -18,6 +18,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
+from .listing import approval_stamp
 from .model import Property
 
 FONTS = Path(__file__).parent / "fonts"
@@ -172,8 +173,7 @@ def build_brochure(p: Property, pack: dict, photos_dir: Path, out: Path, approve
         _qr(c, url, x, 70, 96)
         c.setFillColor(MINT); c.setFont("Sans", 9); c.drawCentredString(x + 48, 52, label)
     c.setFillColor(MINT); c.setFont("Sans", 7.5)
-    stamp = (f"Details supplied by {who}. Approved by {approved['approved_by']} on {approved['approved_at'][:10]}."
-             if approved else "Details supplied by the agent.")
+    stamp = approval_stamp(p, approved) if approved else "Details supplied by the agent."
     c.drawString(M, 24, stamp + " Photos and floor plan are for illustration.")
     c.showPage()
     c.save()
