@@ -85,3 +85,9 @@ from their highlights (a 200 sq ft terrace), and WhatsApp links to the agent's n
   with a stand-in page in Node, not in a real browser.
 * The Claude writer is tested only with a stand-in client. No real API call was made.
 * The reel has no audio track.
+
+## Run on Linux with packages installed (2026-12-29)
+
+Node 24.24, Python 3.13, on a cloud machine with each project's listed packages installed.
+
+`python3 -m pytest -q`: 91 passed, 0 skipped. `node tests/test_worker.mjs`: passed.
