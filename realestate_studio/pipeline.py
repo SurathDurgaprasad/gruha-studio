@@ -17,12 +17,14 @@ def plain(lines) -> str:
     return "\n".join(l["text"] for l in lines if l)
 
 
-def draft(p: Property, out: Path, writer: str = "template") -> dict:
+def draft(p: Property, out: Path, writer="template", api_key: str | None = None) -> dict:
+    """writer: "template", "claude" or a writer object. api_key: a caller's own Anthropic key for the
+    Claude writer, used for this call only."""
     out.mkdir(parents=True, exist_ok=True)
     issues = check_facts(p)
     if issues["required"] or issues["errors"]:
         return {"ok": False, "issues": issues}
-    pack = get_writer(writer).write(p)
+    pack = get_writer(writer, api_key).write(p)
     rejected = guard_pack(pack, p)
     pack["meta"].update({"facts_fingerprint": p.fingerprint(), "rejected_lines": rejected, "issues": issues})
     (out / "pack.json").write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -43,7 +45,7 @@ def text_exports(pack: dict) -> dict[str, str]:
         "whatsapp-message.txt": plain(pack["whatsapp"]["short"]),
         "whatsapp-broadcast.txt": plain(pack["whatsapp"]["broadcast"]),
         "reel-script.txt": "\n".join(
-            f"{sh['timing']}  [{sh['photo'] or 'end card'}]\n  On screen: {sh['on_screen']['text']}\n  Voice-over: {sh['voiceover']['text']}"
+            f"{sh['timing']}  [{sh['photo'] or 'end card'}]\n  On screen: {sh.get('on_screen', {}).get('text', '')}\n  Voice-over: {sh.get('voiceover', {}).get('text', '')}"
             for sh in pack["reel"]),
     }
 
