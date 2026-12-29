@@ -509,7 +509,7 @@ const LISTS = ["highlights","amenities","nearby"];
 const AGENT = ["name","phone","whatsapp","agency"];
 const COVER_KF = ["Bedrooms","Carpet area","Floor","Possession"];
 let photos = [], approval = null, tab = "listing", bpage = 0, pack = null, facts = null, copies = {};
-// Studio server: config.js apiBase (for example a Hugging Face Space), or this page's own server
+// Studio server: config.js apiBase (for example a Render web service), or this page's own server
 // when the studio serves it (window.RES_API). Neither: template mode only.
 const API = String((window.GRUHA_CONFIG || {}).apiBase || "").trim().replace(/\/+$/, "");
 const HAS_API = !!(API || window.RES_API);
