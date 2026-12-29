@@ -1,5 +1,5 @@
 # Publishes the studio front end (demo/) to GitHub Pages. No build step: the page is plain HTML and JS.
-# Pages needs a public repository on a free plan, so the deploy job waits until the repo is public.
+# Pages is free for public repositories, so the deploy job waits until the repo is public.
 # To point the page at a studio server (Hugging Face Space), set apiBase in demo/config.js.
 name: Deploy front end to GitHub Pages
 

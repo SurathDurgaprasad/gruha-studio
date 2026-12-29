@@ -254,17 +254,17 @@ input[type=file]{padding:8px;background:var(--surface);border-style:dashed}
 .axes b{padding-left:38px}
 /* open source: drawing title block */
 .block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:4px;background:var(--surface)}
-.plan{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
-.plan+.plan{border-left:1.5px solid var(--ink)}
-.plan h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1}
-.plan p{color:var(--muted);margin:0}
-.plan ul{margin:0;padding-left:18px;flex:1;color:var(--muted)}.plan li{margin:5px 0}
-.plan.main{background:var(--teal);color:#EAF4F2}
-.plan.main p,.plan.main ul{color:var(--mint)}
-.plan.main .btn{background:#fff;color:var(--teal)}
-.plan .btn{align-self:stretch}
-.plan pre{margin:0;flex:1;background:#0B3E42;color:#EAF4F2;border-radius:4px;padding:14px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
-.plan pre span{color:var(--mint)}
+.cell{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
+.cell+.cell{border-left:1.5px solid var(--ink)}
+.cell h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1}
+.cell p{color:var(--muted);margin:0}
+.cell ul{margin:0;padding-left:18px;flex:1;color:var(--muted)}.cell li{margin:5px 0}
+.cell.main{background:var(--teal);color:#EAF4F2}
+.cell.main p,.cell.main ul{color:var(--mint)}
+.cell.main .btn{background:#fff;color:var(--teal)}
+.cell .btn{align-self:stretch}
+.cell pre{margin:0;flex:1;background:#0B3E42;color:#EAF4F2;border-radius:4px;padding:14px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.cell pre span{color:var(--mint)}
 .tb{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
 .tb div{padding:12px clamp(20px,2.6vw,32px);font-size:15px;display:flex;flex-direction:column;gap:2px}
 .tb div+div{border-left:1.5px solid var(--ink)}
@@ -300,7 +300,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 @media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.desk{position:static}.table{grid-template-columns:repeat(2,minmax(0,1fr))}
  .axes{grid-template-columns:minmax(0,1fr);gap:22px}.axes::before{top:0;bottom:0;left:23px;right:auto;border-top:0;border-left:1.5px solid var(--sky)}.axes li::after{display:none}
  .axes li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 16px}.axes li::before{margin:0;grid-row:span 2}.axes b,.axes p{padding-left:0}
- .block,.tb{grid-template-columns:minmax(0,1fr)}.plan+.plan,.tb div+div{border-left:0;border-top:1.5px solid var(--ink)}.pane{max-height:none}}
+ .block,.tb{grid-template-columns:minmax(0,1fr)}.cell+.cell,.tb div+div{border-left:0;border-top:1.5px solid var(--ink)}.pane{max-height:none}}
 @media(max-width:520px){.photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp .top{grid-template-columns:minmax(0,1fr)}.lp .top img{min-height:0;aspect-ratio:3/2}
  .stages{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.stages li{padding:6px 4px;font-size:12px;text-align:center}.stages li b{flex-direction:column;gap:3px}
  .bro{aspect-ratio:auto}.bro .p2,.bro .p3,.bro .c-band{position:static}.bro .p2{grid-template-columns:minmax(0,1fr)}.bro .c-art{height:auto}.bro .c-art img{aspect-ratio:3/2}.bro .p3 .ph3{overflow:visible}}
@@ -462,14 +462,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
     <p class="lead">No sign-up and nothing to pay. Use it on this page, run the whole studio on your own computer, or host your own copy for free.</p>
   </div>
   <div class="block">
-    <div class="plan"><h3>Use it here</h3><p>The form, live preview, facts check and approval all run in your browser.</p><ul><li>Listing page, brochure, posts, WhatsApp text and reel script</li><li>Every sentence traced to a fact you typed</li><li>Your facts and photos stay on your device in template mode</li></ul><a class="btn line" href="#try">Try the studio</a></div>
-    <div class="plan main"><h3>Run it yourself</h3><p>Python 3.10 or later. The studio opens at 127.0.0.1:8780 with publishing switched on.</p>
+    <div class="cell"><h3>Use it here</h3><p>The form, live preview, facts check and approval all run in your browser.</p><ul><li>Listing page, brochure, posts, WhatsApp text and reel script</li><li>Every sentence traced to a fact you typed</li><li>Your facts and photos stay on your device in template mode</li></ul><a class="btn line" href="#try">Try the studio</a></div>
+    <div class="cell main"><h3>Run it yourself</h3><p>Python 3.10 or later. The studio opens at 127.0.0.1:8780 with publishing switched on.</p>
 <pre aria-label="Commands to run the studio"><span>git clone</span> https://github.com/SurathDurgaprasad/gruha-studio
 <span>cd</span> gruha-studio
 <span>pip install</span> -r requirements.txt
 <span>python3 -m</span> realestate_studio serve</pre>
       <a class="btn" href="https://github.com/SurathDurgaprasad/gruha-studio" rel="noopener">Star on GitHub</a></div>
-    <div class="plan"><h3>Bring your own Claude key</h3><p>Claude writes warmer copy in the same line-by-line shape, and the facts check still reads every line.</p><ul><li>Your key stays in this browser</li><li>It goes only with your own Write with Claude requests</li><li>Usage is billed to your own Anthropic account</li></ul><button type="button" class="btn line" data-open-key>Add your Claude key</button></div>
+    <div class="cell"><h3>Bring your own Claude key</h3><p>Claude writes warmer copy in the same line-by-line shape, and the facts check still reads every line.</p><ul><li>Your key stays in this browser</li><li>It goes only with your own Write with Claude requests</li><li>Usage is billed to your own Anthropic account</li></ul><button type="button" class="btn line" data-open-key>Add your Claude key</button></div>
     <div class="tb">
       <div><small>Licence</small><span>MIT. Use it, change it, share it.</span></div>
       <div><small>Source</small><a href="https://github.com/SurathDurgaprasad/gruha-studio" rel="noopener">github.com/SurathDurgaprasad/gruha-studio</a></div>
