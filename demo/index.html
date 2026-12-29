@@ -570,9 +570,11 @@ function render(flash) {
   document.querySelectorAll("label[data-k]").forEach(l => l.classList.toggle("miss",
     [...issues.required, ...issues.publish, ...issues.errors].some(m => m.field === l.dataset.k)));
   const blocking = issues.required.length || issues.errors.length, pub = issues.publish.length;
-  pack = blocking ? null : RES.write(facts);
-  const all = pack ? collect(pack) : [], held = [];
-  for (const l of all) { const p = RES.checkLine(l.text, facts); if (p.length) held.push({ label: `"${l.text}": ${p.join("; ")}` }); }
+  // Same facts check the studio runs before publishing: lines the facts don't support are dropped and listed.
+  const g = blocking ? null : RES.guardPack(RES.write(facts), facts);
+  pack = g ? g.pack : null;
+  const all = pack ? collect(pack) : [];
+  const held = g ? g.rejected.map(r => ({ label: `"${r.text}": ${r.problems.join("; ")}` })) : [];
   stages(blocking, pub, all.length, held.length);
   let st;
   if (blocking) st = "Can't draft yet. Fill the fields marked Needed.";

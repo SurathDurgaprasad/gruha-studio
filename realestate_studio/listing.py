@@ -65,6 +65,12 @@ def _wa_link(p: Property, headline: str) -> str:
     return f"https://wa.me/{digits}?text={quote(msg)}"
 
 
+def approval_stamp(p: Property, approved: dict) -> str:
+    """The approval line printed on the listing page and brochure (plain text)."""
+    who = p.agent.name + (f", {p.agent.agency}" if p.agent.agency else "")
+    return f"Details supplied by {who}. Approved by {approved['approved_by']} on {approved['approved_at'][:10]}."
+
+
 def render_listing(p: Property, pack: dict, img_prefix: str = "img/", draft_note: str = "",
                    approved: dict | None = None) -> str:
     head = pack["headline"]["text"]
@@ -83,8 +89,7 @@ def render_listing(p: Property, pack: dict, img_prefix: str = "img/", draft_note
     sub = f'<div class="sub">{e(pack["subhead"]["text"])}</div>' if pack.get("subhead") else ""
     wa = _wa_link(p, head)
     who = e(p.agent.name) + (f", {e(p.agent.agency)}" if p.agent.agency else "")
-    stamp = (f"Details supplied by {who}. Approved by {e(approved['approved_by'])} on {e(approved['approved_at'][:10])}."
-             if approved else e(draft_note or "Draft: not approved for publishing yet."))
+    stamp = e(approval_stamp(p, approved)) if approved else e(draft_note or "Draft: not approved for publishing yet.")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(head)}</title>
 <meta name="description" content="{e(pack['description'][0]['text'] if pack['description'] else head)}">

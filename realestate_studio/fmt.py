@@ -17,16 +17,24 @@ def inr_grouped(n: int) -> str:
     return ",".join(parts + [tail])
 
 
-def _trim(x: float) -> str:
-    return f"{x:.2f}".rstrip("0").rstrip(".")
+CRORE, LAKH = 1_00_00_000, 1_00_000
+
+
+def in_units(n: int, unit: int) -> str:
+    """n / unit to at most 2 decimals, half rounded up, with integer maths so the browser copy
+    (web/writer.js) gives the same text: in_units(11250000, CRORE) -> '1.13'."""
+    r = (int(n) * 100) % unit
+    q = (int(n) * 100 - r) // unit + (1 if 2 * r >= unit else 0)
+    whole, frac = divmod(q, 100)
+    return f"{whole}.{frac:02d}".rstrip("0").rstrip(".")
 
 
 def inr_short(n: int) -> str:
     """14200000 -> '₹1.42 Cr', 4500000 -> '₹45 L', 35000 -> '₹35,000'."""
-    if n >= 1_00_00_000:
-        return f"₹{_trim(n / 1_00_00_000)} Cr"
-    if n >= 1_00_000:
-        return f"₹{_trim(n / 1_00_000)} L"
+    if n >= CRORE:
+        return f"₹{in_units(n, CRORE)} Cr"
+    if n >= LAKH:
+        return f"₹{in_units(n, LAKH)} L"
     return f"₹{inr_grouped(n)}"
 
 
