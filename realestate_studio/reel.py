@@ -15,7 +15,7 @@ from .model import Property
 
 FONTS = Path(__file__).parent / "fonts"
 W, H, FPS = 1080, 1920, 24
-TEAL, ROSE, WHITE, MINT, SAND = (15, 82, 87), (214, 51, 108), (255, 255, 255), (191, 224, 218), (239, 229, 212)
+TEAL, ROSE, WHITE, MINT, SAND = (15, 82, 87), (194, 48, 106), (255, 255, 255), (191, 224, 218), (239, 229, 212)
 
 
 def _font(name, size):

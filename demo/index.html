@@ -4,188 +4,390 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gruha Studio: property marketing packs</title>
-<meta name="claude:search" content="A demo of an AI real estate marketing studio for Indian agents and builders. You enter one property's facts and photos and see a listing page, brochure, social captions, WhatsApp messages and a reel script, each line traced back to the fact it came from, with an approval step before publishing. Teal and bougainvillea pink, serif headings, a phone-shaped reel in the opening screen, pricing plans below. Also known as a listing generator or property brochure maker.">
+<meta name="claude:search" content="A demo of Gruha Studio, an AI real estate marketing studio for Indian agents and builders. You type one property's facts and photos and get a listing page, a three-page A4 brochure, Instagram, Facebook and LinkedIn posts, WhatsApp messages and a reel script, each sentence traced to the fact it came from, with a facts check and a named approval before publishing. Warm stone and sky-blue architectural drawing style with bougainvillea pink, Italiana headings, and an opening drawing of a tower whose blueprint lines turn into the finished brochure cover. Pricing plans below.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Italiana&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1719);--ink:light-dark(#15232a,#e6eeed);--muted:light-dark(#53636a,#a3b3b4);
---teal:#0f5257;--teal2:light-dark(#0c4448,#0a3a3e);--mint:#bfe0da;--sand:light-dark(#efe5d4,#1c2829);--rose:#d6336c;--rose-ink:light-dark(#b0244f,#f06e98);
---line:light-dark(#d9e2e1,#2b3b3c);--src:light-dark(#fde3ec,#4a1f2e);--panel:light-dark(#f6f9f8,#132124)}
+:root{color-scheme:light dark;
+--paper:light-dark(#E5DFD6,#0F1E28);--sheet:light-dark(#EDE8E0,#132634);--surface:light-dark(#F7F5F1,#1A3040);
+--ink:light-dark(#1C2930,#E4ECF0);--muted:light-dark(#4A565D,#A6B6C0);--sky:light-dark(#86AECB,#4F82A8);--sky-ink:light-dark(#275B80,#93C3E4);
+--accent:light-dark(#A3245A,#B8306A);--accent-ink:light-dark(#9A2054,#F28DB4);--line:light-dark(#CFC7BB,#2C4556);--src:light-dark(#F4D3E0,#4A2036);
+--grid:light-dark(rgba(39,91,128,.09),rgba(147,195,228,.07));--ok:light-dark(#2D6A4A,#8FD3AE);--teal:#0F5257;--mint:#BFE0DA;
+--lift:0 1px 0 rgba(28,41,48,.05),0 22px 44px -22px rgba(10,24,32,.45);
+--display:Italiana,"Didot","Bodoni 72",Georgia,serif;--brochure:"Young Serif",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.2vw,40px)}h3{font-size:22px}
-p{margin:0 0 12px}a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-button,select,input,textarea{font:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;
- background:var(--rose);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid #f4b8cc;outline-offset:2px}
-nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#eaf4f2}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-nav b{font-family:"Young Serif",serif;font-weight:400;font-size:22px;margin-right:auto}
-nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
-.hero{background:var(--teal);color:#eaf4f2;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:48px 0}
-.hero p{font-size:18px;color:var(--mint);max-width:56ch}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
-.outs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
-.outs li{padding:6px 12px;border-radius:999px;background:var(--teal2);font-size:14px;font-weight:600}
-.phone{justify-self:center;width:min(300px,70vw);aspect-ratio:9/16;border-radius:34px 34px 0 0;background:#0a1416;padding:12px 12px 0;
- box-shadow:0 -10px 60px rgba(0,0,0,.25);align-self:end}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:24px 24px 0 0;display:block;background:#0f5257}
-section{padding-block:64px}
-.lead{max-width:62ch;color:var(--muted);font-size:17px}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.04;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(42px,5.6vw,78px)}h2{font-size:clamp(36px,4.4vw,58px)}
+h3{font-size:20px;line-height:1.3;margin:0;font-weight:600}
+p{margin:0 0 12px}a{color:inherit;text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky-ink);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--surface);padding:10px 16px;border-radius:6px;z-index:20}
+.skip:focus{top:10px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3.4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:0;
+ background:var(--accent);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.lead{max-width:60ch;color:var(--muted);font-size:18px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;min-height:60px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-family:var(--display);font-size:27px;line-height:1}
+.mark svg{width:26px;height:26px;color:var(--accent-ink)}
+nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px;padding:12px 0;color:var(--muted)}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:620px){nav .links a:not(.go){display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 61px);padding-block:clamp(28px,5vw,60px)}
+.hero h1{max-width:13ch}
+.hero .lead{margin:24px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.acts a.plain{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.outs{margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px;max-width:52ch}
+.outs b{color:var(--ink);font-weight:600}
+.sheet{position:relative;width:min(100%,560px);justify-self:center;aspect-ratio:640/740;color:var(--sky);
+ background:var(--sheet) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px;
+ border:1px solid var(--line);border-radius:4px}
+.sheet .over{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.cover{position:absolute;left:14.06%;top:9.46%;width:65.625%;height:80.27%;container-type:inline-size}
+.cover .ly{position:absolute;inset:0;overflow:hidden}
+.cover .art{position:absolute;left:0;top:0;width:100%;height:58.9%;display:block}
+.band{position:absolute;left:0;right:0;bottom:0;height:41.1%;padding:6cqw 6cqw 4.5cqw;display:flex;flex-direction:column}
+.fin{background:#fff;box-shadow:var(--lift);clip-path:inset(110% -12% -12% -12%);animation:reveal 1.5s cubic-bezier(.7,0,.25,1) 2.1s forwards}
+.fin .band{background:var(--teal);color:#EAF4F2}
+.fin .band{line-height:1.3;padding-top:5cqw}
+.fin .hl{font-family:var(--brochure);font-size:5.6cqw;line-height:1.12;margin:0}
+.fin .sb{font-size:2.9cqw;color:var(--mint);margin:1.6cqw 0 0}
+.fin .pr{font-family:var(--brochure);font-size:8cqw;line-height:1;margin:auto 0 0}
+.fin .pr small{font-family:Figtree,sans-serif;font-size:2.8cqw;margin-left:2cqw;color:var(--mint)}
+.fin .kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw;margin:3cqw 0 0;font-size:2.4cqw;line-height:1.25;color:var(--mint)}
+.fin .kf b{display:block;font-size:3.1cqw;color:#fff}
+.fin .ft{display:flex;justify-content:space-between;gap:2cqw;align-items:center;border-top:1px solid rgba(255,255,255,.22);margin-top:2.4cqw;padding-top:1.8cqw;font-size:2.4cqw;color:var(--mint)}
+.fin .ft span:last-child{background:#C2306A;color:#fff;padding:.6cqw 2.4cqw;border-radius:.6cqw;white-space:nowrap}
+.bp{color:var(--sky);border:1.5px solid currentColor}
+.bp .band{gap:3cqw;border-top:1.5px solid currentColor}
+.bp .band i{display:block;border:1px dashed currentColor;font:normal 2.6cqw/1 Figtree,sans-serif;padding:1.4cqw;color:var(--sky-ink)}
+.bp .band .b1{height:15cqw}.bp .band .b2{height:9cqw;width:46%}.bp .band .b3{height:6cqw}
+.head{position:absolute;left:-4%;right:-4%;height:2px;background:var(--accent);top:100%;opacity:0;animation:scan 1.5s cubic-bezier(.7,0,.25,1) 2.1s forwards;z-index:3}
+.dr{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--d,0s)}
+.fadein{opacity:0;animation:fade .7s ease forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+@keyframes reveal{to{clip-path:inset(-12% -12% -12% -12%)}}@keyframes scan{0%{top:100%;opacity:1}92%{opacity:1}100%{top:0;opacity:0}}
+.lab{position:absolute;z-index:3;font-size:13px;line-height:1.3;color:var(--sky-ink);background:var(--sheet);padding:2px 6px;white-space:nowrap}
+.lab.t{left:46.9%;top:5.9%;transform:translate(-50%,-50%)}
+.lab.l{left:8.1%;top:49.6%;transform:translate(-50%,-50%) rotate(-90deg)}
+.lab.f{left:86.4%;top:27.4%;transform:translateY(-50%);white-space:normal;width:13%;padding:2px 0 2px 4px;background:none}
+.lab.c{left:89.8%;top:86%;transform:translateX(-50%);white-space:normal;width:15%;text-align:center;background:none;padding:0}
+.lab.b{left:46.9%;bottom:2.2%;transform:translateX(-50%)}
+.sheetnote{grid-column:2;justify-self:center;max-width:560px;margin:-14px 0 0;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.sheet{width:min(100%,440px)}.sheetnote{grid-column:1}}
+@media(max-width:600px){.hero{gap:18px;padding-top:18px}.hero .txt{display:contents}.sheet{order:-1;width:min(82vw,400px)}.hero h1{order:0}.acts{order:1}.hero .lead{order:2;margin:6px 0 0;font-size:17px}.outs{display:none}.sheetnote{order:3;margin:0;justify-self:start}}
+@media(max-width:480px){.lab.f,.lab.c{display:none}.lab{font-size:11px}}
+/* sections */
+section{padding-block:clamp(60px,8vw,108px)}
+.shead{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,40px)}
+#try{background:var(--sheet);border-block:1px solid var(--line)}
 /* studio */
-#try{background:var(--sand)}
-.studio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:28px;align-items:start}
-.card{background:var(--bg);border-radius:14px;padding:20px}
-form fieldset{border:0;padding:0;margin:0 0 18px}
-form legend{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--teal);}
-:root[data-theme=dark] form legend{color:var(--mint)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) form legend{color:var(--mint)}}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,2.4vw,32px);align-items:start}
+.formcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2vw,24px)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-family:var(--display);font-size:30px;line-height:1.1;margin-bottom:12px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px}
 .grid .full{grid-column:1/-1}
-label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);border-radius:8px;transition:background .15s}
+label{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:500;border-radius:6px;transition:background .15s,box-shadow .15s}
 label.src{background:var(--src);box-shadow:0 0 0 6px var(--src)}
-input,select,textarea{font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
-textarea{min-height:88px;resize:vertical}
-.miss{color:var(--rose-ink)}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.photos figure{margin:0}.photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block}
-.photos input{min-height:36px;padding:4px 6px;font-size:13px;margin-top:4px}
-.out{position:sticky;top:76px}
-.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px;font-size:15px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--rose);display:inline-block;margin-right:6px}
-.dot.ok{background:#2e8b57}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
-.tabs button{border:0;background:none;padding:10px 12px;min-height:44px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--rose)}
-.pane{min-height:420px;max-height:70vh;overflow:auto}
-.ln{border-radius:4px;cursor:default}
-.ln:hover,.ln:focus{background:var(--src);outline:none}
-.msg{white-space:normal;background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px}
-.msg .ln{display:block}
-.wa{background:light-dark(#e7f6ee,#16302a)}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 16px;font-size:13px;color:var(--muted)}
-.tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-weight:600}
-.lp{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.lp .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--teal);color:#eaf4f2}
-.lp img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+.lt{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+label.miss .lt{color:var(--accent-ink)}
+label.miss .lt::after{content:"Needed";font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--accent);color:#fff}
+.help{font-size:14px;font-weight:400;color:var(--muted);line-height:1.45}
+input,select,textarea{font-size:16px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--muted)}
+textarea{min-height:104px;resize:vertical;line-height:1.5}
+input[type=file]{padding:8px;background:var(--surface);border-style:dashed}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.photos figure{margin:0}.photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block}
+.photos input{min-height:44px;padding:6px 8px;font-size:16px;margin-top:6px}
+.desk{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,22px)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 14px;padding:0;counter-reset:st}
+.stages li{counter-increment:st;font-size:14px;line-height:1.3;padding:8px 8px 9px;border-radius:6px;background:var(--sheet);border:1px solid var(--line)}
+.stages li b{display:flex;align-items:center;gap:6px;font-weight:600}
+.stages li b::before{content:counter(st);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;border:1.5px solid var(--muted);flex:none}
+.stages li span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.stages .done b::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.stages .now{border-color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent-ink)}
+.stages .stop b::before{content:"!";border-color:var(--accent-ink);color:var(--accent-ink)}
+.status{font-size:16px;font-weight:600;margin:0 0 10px}
+.issues{display:grid;gap:10px;margin-bottom:12px}
+.issues:empty{display:none}
+.issues div{background:var(--sheet);border-left:3px solid var(--accent-ink);padding:10px 12px;border-radius:0 6px 6px 0;font-size:15px}
+.issues div.soft{border-color:var(--sky)}
+.issues ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.issues button{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:6px 10px;min-height:44px;cursor:pointer;font-size:15px;text-align:left}
+.issues button:hover{border-color:var(--ink)}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -4px;padding:0 4px;scrollbar-width:thin}
+.tabs button{border:0;background:none;padding:10px 12px;min-height:46px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.srcout{font-size:14px;color:var(--muted);margin:10px 0 0;min-height:22px}
+.srcout b{color:var(--accent-ink);font-weight:600}
+.pane{min-height:460px;max-height:min(74vh,820px);overflow:auto;padding:18px clamp(4px,1.6vw,18px);margin:10px -4px 0;border-radius:8px;
+ background:var(--sheet) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px}
+.pane.flash>*{animation:fade .35s ease}
+.ln{border-radius:3px;cursor:help;transition:background .12s}
+.ln:hover,.ln:focus{background:var(--src);outline:none;box-shadow:0 0 0 2px var(--src)}
+.ln:focus-visible{outline:2px solid var(--sky-ink);outline-offset:1px}
+.empty{display:grid;place-items:center;text-align:center;min-height:400px;color:var(--muted);max-width:40ch;margin:0 auto}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin:0 auto 14px;font-size:14px;color:var(--muted);max-width:560px}
+.toolbar .bs{display:flex;gap:8px;flex-wrap:wrap}
+.cp{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.cp:hover{border-color:var(--ink)}
+.cp[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+/* output objects */
+.obj{background:#fff;color:#1C2930;box-shadow:var(--lift);margin:0 auto;max-width:560px;border-radius:8px;overflow:hidden}
+.obj :focus-visible{outline-color:#275B80}
+.obj .ln:hover,.obj .ln:focus{background:#F6D5E2;box-shadow:0 0 0 2px #F6D5E2}
+.obj img{display:block;width:100%;object-fit:cover}
+.noimg{display:grid;place-items:center;background:#E7ECEC;color:#4A565D;font-size:14px;aspect-ratio:3/2}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#EEF1F1;border-bottom:1px solid #DCE2E2;font-size:13px;color:#4A565D}
+.bar i{width:9px;height:9px;border-radius:50%;background:#C9D1D1;display:inline-block;margin-right:4px}
+.bar .url{flex:1;background:#fff;border-radius:4px;padding:3px 10px}
+.lp .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--teal);color:#EAF4F2}
+.lp .top img{height:100%;min-height:230px}
 .lp .t{padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.lp .t h3{font-size:24px}.lp .pr{font-weight:700;font-size:28px}
-.lp .body{padding:16px 18px}.lp table{width:100%;border-collapse:collapse;font-size:14px}
-.lp td{padding:6px 0;border-bottom:1px solid var(--line)}.lp td:first-child{color:var(--muted);width:40%}
-.reel li{margin-bottom:10px}.reel small{color:var(--muted);display:block}
-.issues ul{margin:6px 0 0;padding-left:18px}.issues li{margin:2px 0}
-.approve{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.approve label{flex:1 1 180px}
-.check{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.check .res{margin-top:8px;font-size:15px}
+.lp .t h3{font-family:var(--brochure);font-weight:400;font-size:24px;line-height:1.15}
+.lp .t .sub{color:var(--mint);font-size:15px;margin:0}
+.lp .pr{font-family:var(--brochure);font-size:28px;margin:0}
+.wab{align-self:flex-start;background:#1A7A49;color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border-radius:6px}
+.lp .body{padding:18px 20px 22px;font-size:15px}
+.lp h4,.bro h4{font-family:var(--brochure);font-weight:400;font-size:19px;margin:16px 0 6px;color:var(--teal)}
+.lp ul,.bro ul{margin:0;padding-left:18px}.lp li,.bro li{margin:2px 0}
+.tw{overflow-x:auto}
+.lp table,.bro table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.lp td,.bro td{padding:6px 8px 6px 0;border-bottom:1px solid #DCE2E2;vertical-align:top}.lp td:first-child,.bro td:first-child{color:#4A565D;width:40%}
+/* brochure */
+.bro{aspect-ratio:210/297;border-radius:2px;container-type:inline-size;position:relative;font-size:max(12px,2.55cqw);line-height:1.45}
+.bro .c-art{height:57%}.bro .c-art img,.bro .c-art .noimg{height:100%;aspect-ratio:auto}
+.bro .c-band{position:absolute;inset:57% 0 0;background:var(--teal);color:#EAF4F2;padding:6cqw;display:flex;flex-direction:column}
+.bro .c-band h3{font-family:var(--brochure);font-weight:400;font-size:max(17px,5.6cqw);line-height:1.12}
+.bro .c-band .sb{color:var(--mint);margin:6px 0 0}
+.bro .c-band .pr{font-family:var(--brochure);font-size:max(22px,7.4cqw);margin:auto 0 0;line-height:1.1}
+.bro .c-band .pr small{font:500 max(12px,2.6cqw) Figtree,sans-serif;color:var(--mint);margin-left:8px}
+.bro .kfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4cqw;color:var(--mint);font-size:max(11px,2.3cqw);line-height:1.3}
+.bro .kfs b{display:block;color:#fff;font-size:max(12px,2.9cqw)}
+.bro .cft{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:3.5cqw;padding-top:2.5cqw;border-top:1px solid rgba(255,255,255,.25);color:var(--mint);font-size:max(11px,2.3cqw)}
+.bro .tagp{background:#C2306A;color:#fff;padding:2px 10px;border-radius:3px;white-space:nowrap}
+.bro .p2{position:absolute;inset:0;padding:6cqw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 5cqw;overflow:auto;align-content:start}
+.bro .p2 h4:first-child{margin-top:0}
+.bro .p2 .ph2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqw;margin-top:5cqw}
+.bro figure{margin:0}.bro figure img,.bro figure .noimg{aspect-ratio:3/2}
+.bro figcaption{font-size:max(11px,2cqw);color:#4A565D;margin-top:3px}
+.bro .p3{position:absolute;inset:0;display:flex;flex-direction:column}
+.bro .p3 .ph3{flex:1;padding:6cqw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqw;align-content:start;overflow:auto}
+.bro .ctb{background:var(--teal);color:#EAF4F2;padding:5cqw 6cqw;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4cqw;align-items:center}
+.bro .ctb h3{font-family:var(--brochure);font-weight:400;font-size:max(17px,4.6cqw)}
+.bro .ctb .ph{font-family:var(--brochure);font-size:max(16px,4cqw)}
+.qr{display:flex;gap:3cqw}.qr span{width:max(54px,13cqw);aspect-ratio:1;background:#fff;color:#4A565D;display:grid;place-items:center;text-align:center;font-size:max(10px,1.8cqw);line-height:1.2;padding:4px;border-radius:2px}
+.bro .fine{grid-column:1/-1;font-size:max(10px,1.9cqw);color:var(--mint);margin:0}
+.pages{display:flex;gap:6px;flex-wrap:wrap}
+/* social posts */
+.post header{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.post header b{font-size:15px}.post header small{display:block;color:#4A565D;font-size:13px}
+.post .cap{padding:12px 16px 16px;font-size:15px;line-height:1.55}
+.post .cap p{margin:0 0 8px}
+.post .tags{color:#275B80}
+.ig .sq{aspect-ratio:1}
+.mosaic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2px}.mosaic img{height:100%;aspect-ratio:auto}.mosaic div{display:grid;gap:2px}
+.mosaic>img{aspect-ratio:4/3}
+/* whatsapp phone */
+.phone{width:min(100%,340px);margin:0 auto;background:#16242B;border-radius:38px;padding:10px;box-shadow:var(--lift)}
+.phone .scr{background:#EFE7DE;border-radius:30px;overflow:hidden}
+.phone .top{display:flex;gap:10px;align-items:center;background:#0E5F52;color:#fff;padding:22px 14px 12px}
+.phone .top small{display:block;opacity:.85;font-size:12px}
+.chat{padding:12px 10px 18px;display:grid;gap:8px;min-height:420px;align-content:start}
+.chip{justify-self:center;background:#E0EEF3;color:#2B4651;font-size:12px;padding:3px 10px;border-radius:6px;margin:6px 0 0}
+.bub{justify-self:end;max-width:88%;background:#D9FDD3;color:#16242B;border-radius:10px 2px 10px 10px;padding:8px 10px 6px;font-size:14.5px;line-height:1.5;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bub .ln{display:block}
+.bub .tick{display:block;text-align:right;font-size:11px;color:#53756A}
+/* reel */
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,170px);gap:14px;overflow-x:auto;padding:4px 2px 12px;list-style:none;margin:0;scroll-snap-type:x mandatory}
+.reel li{scroll-snap-align:start}
+.frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--teal);box-shadow:var(--lift)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame .os{position:absolute;left:8px;right:8px;bottom:10px;background:rgba(15,82,87,.92);color:#fff;font-weight:600;font-size:14px;line-height:1.35;padding:7px 9px;border-radius:5px}
+.frame.end .os{top:40%;bottom:auto;background:none;font-family:var(--brochure);font-weight:400;font-size:18px;text-align:center}
+.reel .tm{display:block;font-size:13px;color:var(--muted);margin:8px 0 2px}
+.reel .vo{font-size:14px;line-height:1.45}
+/* approve + probe */
+.approve{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.approve label{flex:1 1 200px}
+.approve .note{flex-basis:100%;font-size:14px;color:var(--muted);margin:0}
+.probe{margin-top:18px;padding:16px;border-radius:8px;background:var(--sheet);border:1px dashed var(--sky)}
+.probe h3{font-size:17px;margin-bottom:8px}
+.res{margin-top:10px;font-size:15px}
+.res .bad{color:var(--accent-ink);font-weight:600}.res .good{color:var(--ok);font-weight:600}
+.res ul{margin:4px 0 0;padding-left:18px}
 /* sample pack */
-.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:16px;margin-top:28px;align-items:end}
-.pack figure{margin:0}.pack img,.pack video{width:100%;display:block;border-radius:6px;box-shadow:0 2px 14px rgba(15,82,87,.15)}
-.pack figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+.table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.78fr);gap:clamp(12px,2vw,24px);align-items:end}
+.table figure{margin:0}
+.table img{display:block;width:100%;box-shadow:var(--lift);border-radius:2px;background:#fff}
+.table figcaption{font-size:15px;color:var(--muted);padding-top:10px}
+.table .ph{background:#16242B;border-radius:28px;padding:8px;box-shadow:var(--lift)}
+.table video{display:block;width:100%;aspect-ratio:9/16;border-radius:21px;background:var(--teal)}
+@media(min-width:901px){.table figure:nth-child(1){transform:rotate(-1.2deg)}.table figure:nth-child(3){transform:rotate(1deg)}}
 /* how */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:28px;counter-reset:s;list-style:none;padding:0}
-.steps li{background:var(--panel);padding:18px 16px;counter-increment:s}
-.steps li::before{content:counter(s);display:block;font-family:"Young Serif",serif;font-size:34px;color:var(--rose-ink);line-height:1;margin-bottom:8px}
-.steps b{display:block;margin-bottom:4px}
-.steps li:first-child{border-radius:12px 0 0 12px}.steps li:last-child{border-radius:0 12px 12px 0}
-/* pricing */
-#pricing{background:var(--teal);color:#eaf4f2}
-#pricing .lead{color:var(--mint)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.plan{background:var(--teal2);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.plan.main{background:#fff;color:#15232a}
-.plan .amt{font-weight:700;font-size:40px;line-height:1}.plan .amt small{font-size:16px;font-weight:600}
-.plan ul{margin:0;padding-left:18px;flex:1}.plan li{margin:4px 0}
-.plan.main .tag{align-self:flex-start;background:var(--rose);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
-.fine{font-size:13px;color:var(--mint);margin-top:18px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
-@media(max-width:900px){.hero .wrap,.studio{grid-template-columns:minmax(0,1fr)}.out{position:static}.pack{grid-template-columns:repeat(2,minmax(0,1fr))}
-.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li:first-child,.steps li:last-child{border-radius:10px}.plans{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.grid,.photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp .top{grid-template-columns:minmax(0,1fr)}.pane{max-height:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.axes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;counter-reset:ax;position:relative}
+.axes li{counter-increment:ax;padding:0 clamp(10px,1.6vw,20px) 0 0;position:relative}
+.axes li::before{content:counter(ax);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--sky-ink);color:var(--sky-ink);font-family:var(--display);font-size:24px;background:var(--paper);position:relative;z-index:1;margin-bottom:18px}
+.axes li::after{content:"";position:absolute;left:23px;top:46px;bottom:-8px;border-left:1.5px dashed var(--sky)}
+.axes::before{content:"";position:absolute;left:23px;right:0;top:23px;border-top:1.5px solid var(--sky)}
+.axes b{display:block;font-size:18px;margin-bottom:6px}
+.axes p{color:var(--muted);font-size:16px;padding-left:38px;margin:0}
+.axes b{padding-left:38px}
+/* pricing: title block */
+.block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:4px;background:var(--surface)}
+.plan{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
+.plan+.plan{border-left:1.5px solid var(--ink)}
+.plan h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1}
+.amt{font-size:42px;font-weight:600;line-height:1;letter-spacing:-.01em}.amt small{font-size:16px;font-weight:500;color:var(--muted)}
+.plan ul{margin:0;padding-left:18px;flex:1;color:var(--muted)}.plan li{margin:5px 0}
+.plan.main{background:var(--teal);color:#EAF4F2}
+.plan.main .amt small,.plan.main ul{color:var(--mint)}
+.plan.main .tag{align-self:flex-start;background:#fff;color:var(--teal);border-radius:4px;padding:3px 10px;font-size:14px;font-weight:700}
+.plan.main .btn{background:#fff;color:var(--teal)}
+.plan .btn.line{align-self:stretch}
+.fine{font-size:15px;color:var(--muted);margin-top:18px}
+footer{padding:34px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:1020px){.stages{grid-template-columns:repeat(5,minmax(0,1fr))}.stages li span{display:none}}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.desk{position:static}.table{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .axes{grid-template-columns:minmax(0,1fr);gap:22px}.axes::before{top:0;bottom:0;left:23px;right:auto;border-top:0;border-left:1.5px solid var(--sky)}.axes li::after{display:none}
+ .axes li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 16px}.axes li::before{margin:0;grid-row:span 2}.axes b,.axes p{padding-left:0}
+ .block{grid-template-columns:minmax(0,1fr)}.plan+.plan{border-left:0;border-top:1.5px solid var(--ink)}.pane{max-height:none}}
+@media(max-width:520px){.photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp .top{grid-template-columns:minmax(0,1fr)}.lp .top img{min-height:0;aspect-ratio:3/2}
+ .stages{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.stages li{padding:6px 4px;font-size:12px;text-align:center}.stages li b{flex-direction:column;gap:3px}
+ .bro{aspect-ratio:auto}.bro .p2,.bro .p3,.bro .c-band{position:static}.bro .p2{grid-template-columns:minmax(0,1fr)}.bro .c-art{height:auto}.bro .c-art img{aspect-ratio:3/2}.bro .p3 .ph3{overflow:visible}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .dr{stroke-dashoffset:0}.fadein{opacity:1}.fin{clip-path:none}.head{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Gruha Studio</b><a href="#try">Try it</a><a href="#pack">Sample pack</a><a href="#how">How copy stays true</a><a href="#pricing">Pricing</a></div></nav>
+<a class="skip" href="#try">Skip to the studio</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="mark" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 13 4l10 8M6 10v12h14V10M11 22v-6h4v6"/></svg>Gruha Studio</a>
+  <div class="links"><a href="#try" class="go">Try it</a><a href="#pack">Sample pack</a><a href="#how">How copy stays true</a><a href="#pricing">Pricing</a></div>
+</div></nav>
 
-<header class="hero"><div class="wrap">
-  <div>
-    <h1>One property's facts in. A full marketing pack out.</h1>
-    <p style="margin-top:18px">For agents and builders in Hyderabad: type the flat's details once, add photos, and get a listing page, an A4 brochure, social posts, WhatsApp messages and a reel. Every sentence comes from what you entered, and nothing goes out until you approve it.</p>
-    <ul class="outs"><li>Listing page</li><li>A4 brochure PDF</li><li>Instagram, Facebook, LinkedIn</li><li>WhatsApp message and broadcast</li><li>20-second reel</li></ul>
-    <div class="acts"><a class="btn" href="#try">Try it with the sample flat</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+<main id="top">
+<header class="wrap hero">
+  <div class="txt">
+    <h1>Type the flat's facts once. Get its whole marketing pack.</h1>
+    <p class="lead">For agents and builders in Hyderabad: add one property's details and photos, and get a listing page, an A4 brochure, social posts, WhatsApp messages and a reel. Every sentence comes from what you entered, and nothing goes out until you approve it.</p>
+    <div class="acts"><a class="btn" href="#try">Try it with the sample flat</a><a class="plain" href="#pricing">See pricing</a></div>
+    <p class="outs"><b>In each pack:</b> a listing page with a WhatsApp enquiry button, a three-page A4 brochure, Instagram, Facebook and LinkedIn captions, a WhatsApp message and broadcast, a reel script and a 20-second reel.</p>
   </div>
-  <div class="phone"><video src="sample/reel.mp4" autoplay muted loop playsinline aria-label="Sample reel made from the property's photos and facts"></video></div>
-</div></header>
+  <figure class="sheet" role="img" aria-label="An architect's elevation drawing of a residential tower with the 12th floor marked, its blueprint lines turning into the finished brochure cover for the sample flat." style="margin:0">
+    <div class="cover">
+      <div class="ly bp"><svg class="art" viewBox="0 0 420 350" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path class="dr" pathLength="1" style="--d:0.05s" d="M0 318H420M0 332H420"/><path class="dr" pathLength="1" style="--d:0.15s" d="M150 28h120v290h-120z"/><path class="dr" pathLength="1" style="--d:0.30s" d="M18 150h62v168h-62z"/><path class="dr" pathLength="1" style="--d:0.42s" d="M284 190h46v128h-46z"/><path class="dr" pathLength="1" style="--d:0.54s" d="M318 118h74v200h-74z"/><path class="dr" pathLength="1" style="--d:0.50s" d="M150 44.1H270M150 60.2H270M150 76.3H270M150 92.4H270M150 108.6H270M150 124.7H270M150 140.8H270M150 156.9H270M150 173H270M150 189.1H270M150 205.2H270M150 221.3H270M150 237.4H270M150 253.6H270M150 269.7H270M150 285.8H270M150 301.9H270" stroke-width=".7"/><path class="dr" pathLength="1" style="--d:0.70s" d="M328 62a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"/><path class="dr" pathLength="1" style="--d:0.75s" d="M35 288a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M52 305V320"/><path class="dr" pathLength="1" style="--d:0.83s" d="M87 288a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M104 305V320"/><path class="dr" pathLength="1" style="--d:0.91s" d="M283 288a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M300 305V320"/><path class="dr" pathLength="1" style="--d:0.99s" d="M355 288a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M372 305V320"/></g><g class="fadein" style="--d:1.25s" fill="none" stroke="currentColor" stroke-width=".7"><rect x="158" y="32.5" width="22" height="7"/><rect x="185" y="32.5" width="22" height="7"/><rect x="212" y="32.5" width="22" height="7"/><rect x="239" y="32.5" width="22" height="7"/><rect x="158" y="48.6" width="22" height="7"/><rect x="185" y="48.6" width="22" height="7"/><rect x="212" y="48.6" width="22" height="7"/><rect x="239" y="48.6" width="22" height="7"/><rect x="158" y="64.7" width="22" height="7"/><rect x="185" y="64.7" width="22" height="7"/><rect x="212" y="64.7" width="22" height="7"/><rect x="239" y="64.7" width="22" height="7"/><rect x="158" y="80.8" width="22" height="7"/><rect x="185" y="80.8" width="22" height="7"/><rect x="212" y="80.8" width="22" height="7"/><rect x="239" y="80.8" width="22" height="7"/><rect x="158" y="96.9" width="22" height="7"/><rect x="185" y="96.9" width="22" height="7"/><rect x="212" y="96.9" width="22" height="7"/><rect x="239" y="96.9" width="22" height="7"/><rect x="158" y="113.1" width="22" height="7"/><rect x="185" y="113.1" width="22" height="7"/><rect x="212" y="113.1" width="22" height="7"/><rect x="239" y="113.1" width="22" height="7"/><rect x="158" y="129.2" width="22" height="7"/><rect x="185" y="129.2" width="22" height="7"/><rect x="212" y="129.2" width="22" height="7"/><rect x="239" y="129.2" width="22" height="7"/><rect x="158" y="145.3" width="22" height="7"/><rect x="185" y="145.3" width="22" height="7"/><rect x="212" y="145.3" width="22" height="7"/><rect x="239" y="145.3" width="22" height="7"/><rect x="158" y="161.4" width="22" height="7"/><rect x="185" y="161.4" width="22" height="7"/><rect x="212" y="161.4" width="22" height="7"/><rect x="239" y="161.4" width="22" height="7"/><rect x="158" y="177.5" width="22" height="7"/><rect x="185" y="177.5" width="22" height="7"/><rect x="212" y="177.5" width="22" height="7"/><rect x="239" y="177.5" width="22" height="7"/><rect x="158" y="193.6" width="22" height="7"/><rect x="185" y="193.6" width="22" height="7"/><rect x="212" y="193.6" width="22" height="7"/><rect x="239" y="193.6" width="22" height="7"/><rect x="158" y="209.7" width="22" height="7"/><rect x="185" y="209.7" width="22" height="7"/><rect x="212" y="209.7" width="22" height="7"/><rect x="239" y="209.7" width="22" height="7"/><rect x="158" y="225.8" width="22" height="7"/><rect x="185" y="225.8" width="22" height="7"/><rect x="212" y="225.8" width="22" height="7"/><rect x="239" y="225.8" width="22" height="7"/><rect x="158" y="241.9" width="22" height="7"/><rect x="185" y="241.9" width="22" height="7"/><rect x="212" y="241.9" width="22" height="7"/><rect x="239" y="241.9" width="22" height="7"/><rect x="158" y="258.1" width="22" height="7"/><rect x="185" y="258.1" width="22" height="7"/><rect x="212" y="258.1" width="22" height="7"/><rect x="239" y="258.1" width="22" height="7"/><rect x="158" y="274.2" width="22" height="7"/><rect x="185" y="274.2" width="22" height="7"/><rect x="212" y="274.2" width="22" height="7"/><rect x="239" y="274.2" width="22" height="7"/><rect x="158" y="290.3" width="22" height="7"/><rect x="185" y="290.3" width="22" height="7"/><rect x="212" y="290.3" width="22" height="7"/><rect x="239" y="290.3" width="22" height="7"/><rect x="158" y="306.4" width="22" height="7"/><rect x="185" y="306.4" width="22" height="7"/><rect x="212" y="306.4" width="22" height="7"/><rect x="239" y="306.4" width="22" height="7"/></g><rect class="mk fadein" style="--d:1.5s" x="144" y="126.2" width="132" height="13" fill="none" stroke="var(--accent-ink)" stroke-width="1.6" stroke-dasharray="4 3"/></svg><div class="band" aria-hidden="true"><i class="b1">Headline from the facts</i><i class="b2">Price</i><i class="b3">Key facts</i><i class="b3">Agent and phone</i></div></div>
+      <div class="ly fin"><svg class="art" viewBox="0 0 420 350" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4C49A"/><stop offset=".55" stop-color="#F1DEBC"/><stop offset="1" stop-color="#D3E2E1"/></linearGradient></defs><rect width="420" height="350" fill="url(#gsky)"/><circle cx="352" cy="62" r="24" fill="#FCEBC6"/><rect x="18" y="150" width="62" height="168" fill="#B6BDC3"/><rect x="284" y="190" width="46" height="128" fill="#AAB3BA"/><rect x="318" y="118" width="74" height="200" fill="#C3C9CD"/><rect x="150" y="28" width="120" height="290" fill="#EFE7DA"/><rect x="150" y="28" width="7" height="290" fill="#DAD1C2"/><rect x="158" y="32.5" width="22" height="7" fill="#F3CD84"/><rect x="185" y="32.5" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="32.5" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="32.5" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="48.6" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="48.6" width="22" height="7" fill="#F3CD84"/><rect x="212" y="48.6" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="48.6" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="64.7" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="64.7" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="64.7" width="22" height="7" fill="#F3CD84"/><rect x="239" y="64.7" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="80.8" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="80.8" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="80.8" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="80.8" width="22" height="7" fill="#F3CD84"/><rect x="158" y="96.9" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="96.9" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="96.9" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="96.9" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="113.1" width="22" height="7" fill="#F3CD84"/><rect x="185" y="113.1" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="113.1" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="113.1" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="129.2" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="129.2" width="22" height="7" fill="#F3CD84"/><rect x="212" y="129.2" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="129.2" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="145.3" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="145.3" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="145.3" width="22" height="7" fill="#F3CD84"/><rect x="239" y="145.3" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="161.4" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="161.4" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="161.4" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="161.4" width="22" height="7" fill="#F3CD84"/><rect x="158" y="177.5" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="177.5" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="177.5" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="177.5" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="193.6" width="22" height="7" fill="#F3CD84"/><rect x="185" y="193.6" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="193.6" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="193.6" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="209.7" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="209.7" width="22" height="7" fill="#F3CD84"/><rect x="212" y="209.7" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="209.7" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="225.8" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="225.8" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="225.8" width="22" height="7" fill="#F3CD84"/><rect x="239" y="225.8" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="241.9" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="241.9" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="241.9" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="241.9" width="22" height="7" fill="#F3CD84"/><rect x="158" y="258.1" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="258.1" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="258.1" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="258.1" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="274.2" width="22" height="7" fill="#F3CD84"/><rect x="185" y="274.2" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="274.2" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="274.2" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="290.3" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="290.3" width="22" height="7" fill="#F3CD84"/><rect x="212" y="290.3" width="22" height="7" fill="#7E9EB1"/><rect x="239" y="290.3" width="22" height="7" fill="#7E9EB1"/><rect x="158" y="306.4" width="22" height="7" fill="#7E9EB1"/><rect x="185" y="306.4" width="22" height="7" fill="#7E9EB1"/><rect x="212" y="306.4" width="22" height="7" fill="#F3CD84"/><rect x="239" y="306.4" width="22" height="7" fill="#7E9EB1"/><rect class="mk" x="144" y="126.2" width="132" height="13" fill="none" stroke="#C2306A" stroke-width="2.5"/><rect y="318" width="420" height="14" fill="#78A06C"/><rect y="332" width="420" height="18" fill="#5C5F64"/><rect x="50" y="296" width="4" height="24" fill="#6B4A33"/><circle cx="52" cy="288" r="17" fill="#3F7D52"/><rect x="102" y="296" width="4" height="24" fill="#6B4A33"/><circle cx="104" cy="288" r="17" fill="#3F7D52"/><rect x="298" y="296" width="4" height="24" fill="#6B4A33"/><circle cx="300" cy="288" r="17" fill="#3F7D52"/><rect x="370" y="296" width="4" height="24" fill="#6B4A33"/><circle cx="372" cy="288" r="17" fill="#3F7D52"/></svg><div class="band" aria-hidden="true">
+        <p class="hl" data-h="headline">3 BHK apartment for sale in Kondapur, Hyderabad</p>
+        <p class="sb" data-h="sub">Neeladri Residency, Tower B, 12th floor of 18, East facing</p>
+        <p class="pr"><span data-h="price">₹1.42 Cr</span><small data-h="note">Negotiable</small></p>
+        <div class="kf" data-h="kf"><span><b>3 BHK</b>Bedrooms</span><span><b>1,340 sq ft</b>Carpet area</span><span><b>12th of 18</b>Floor</span><span><b>Ready to move</b>Possession</span></div>
+        <div class="ft"><span data-h="agent">Ravi Kumar, Sample Realty | +91 98765 43210</span><span data-h="tag">For sale</span></div>
+      </div></div>
+      <div class="head" aria-hidden="true"></div>
+    </div>
+    <svg class="over" viewBox="0 0 640 740" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3">
+      <path class="dr" pathLength="1" style="--d:0s" d="M90 44H510M90 36V52M510 36V52M90 54V66M510 54V66"/>
+      <path class="dr" pathLength="1" style="--d:.1s" d="M52 70V664M44 70H60M44 664H60M62 70H86M62 664H86"/>
+      <path class="dr" pathLength="1" style="--d:1.6s" id="leader" stroke="var(--accent-ink)" d="M372 203H548"/>
+      <path class="dr" pathLength="1" style="--d:.9s" d="M553 600a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M575 572V628M547 600H603M575 576l-6 14h12z"/>
+    </g></svg>
+    <span class="lab t fadein" style="--d:.6s">210 mm</span>
+    <span class="lab l fadein" style="--d:.7s">297 mm</span>
+    <span class="lab f fadein" style="--d:1.8s" id="flab" data-h="floor">12th floor of 18</span>
+    <span class="lab c fadein" style="--d:1.2s" data-h="facing">East facing</span>
+    <span class="lab b fadein" style="--d:1s">A4 brochure, cover</span>
+  </figure>
+  <p class="sheetnote">This cover is drawn from the sample flat's facts. Change them in the studio below and it redraws.</p>
+</header>
 
 <section id="try"><div class="wrap">
-  <h2>Try the studio</h2>
-  <p class="lead" style="margin-top:12px">The form holds a sample flat. Change any fact and the pack rewrites itself. Point at a sentence on the right to see which facts it came from. Clear the RERA field to see publishing blocked.</p>
+  <div class="shead">
+    <h2>Try the studio</h2>
+    <p class="lead">The form holds a sample flat. Change any fact and the pack rewrites itself. Point at or tap a sentence in the pack to see which facts it came from. Clear the RERA field to see approval blocked.</p>
+  </div>
   <div class="studio">
-    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+    <form class="formcard" id="f" autocomplete="off" novalidate>
       <fieldset><legend>The property</legend><div class="grid">
-        <label data-k="listing_type">Sale or rent<select id="listing_type"><option>Sale</option><option>Rent</option></select></label>
-        <label data-k="property_type">Property type<select id="property_type"><option>Apartment</option><option>Villa</option><option>Independent house</option><option>Plot</option><option>Commercial office</option></select></label>
-        <label data-k="project_name" class="full">Project or building<input id="project_name"></label>
-        <label data-k="locality">Locality<input id="locality"></label>
-        <label data-k="city">City<input id="city"></label>
-        <label data-k="price_inr">Price in ₹ (or rent a month)<input id="price_inr" inputmode="numeric"></label>
-        <label data-k="price_note">Price note<input id="price_note" placeholder="Negotiable"></label>
-        <label data-k="bhk">Bedrooms (BHK)<input id="bhk" inputmode="numeric"></label>
-        <label data-k="bathrooms">Bathrooms<input id="bathrooms" inputmode="numeric"></label>
-        <label data-k="balconies">Balconies<input id="balconies" inputmode="numeric"></label>
-        <label data-k="carpet_sqft">Carpet area (sq ft)<input id="carpet_sqft" inputmode="numeric"></label>
-        <label data-k="super_builtup_sqft">Super built-up (sq ft)<input id="super_builtup_sqft" inputmode="numeric"></label>
-        <label data-k="plot_sqyd">Plot area (sq yd)<input id="plot_sqyd" inputmode="numeric"></label>
-        <label data-k="floor">Floor<input id="floor" inputmode="numeric"></label>
-        <label data-k="total_floors">Total floors<input id="total_floors" inputmode="numeric"></label>
-        <label data-k="facing">Facing<select id="facing"><option value="">Not given</option><option>East</option><option>West</option><option>North</option><option>South</option><option>North-East</option><option>North-West</option><option>South-East</option><option>South-West</option></select></label>
-        <label data-k="possession">Possession<input id="possession" placeholder="Ready to move"></label>
-        <label data-k="parking">Parking<input id="parking"></label>
-        <label data-k="age_years">Building age (years)<input id="age_years" inputmode="numeric"></label>
-        <label data-k="furnishing" class="full">Furnishing<input id="furnishing"></label>
-        <label data-k="maintenance_inr">Maintenance a month (₹)<input id="maintenance_inr" inputmode="numeric"></label>
-        <label data-k="rera">RERA number, or Not applicable<input id="rera"></label>
+        <label for="listing_type" data-k="listing_type"><span class="lt">Sale or rent</span><select id="listing_type"><option>Sale</option><option>Rent</option></select></label>
+        <label for="property_type" data-k="property_type"><span class="lt">Property type</span><select id="property_type"><option>Apartment</option><option>Villa</option><option>Independent house</option><option>Plot</option><option>Commercial office</option></select></label>
+        <label for="project_name" data-k="project_name" class="full"><span class="lt">Project or building</span><input id="project_name"></label>
+        <label for="locality" data-k="locality"><span class="lt">Locality</span><input id="locality"></label>
+        <label for="city" data-k="city"><span class="lt">City</span><input id="city"></label>
+        <label for="price_inr" data-k="price_inr"><span class="lt" id="lt-price">Price in ₹ (or rent a month)</span><input id="price_inr" inputmode="numeric" aria-labelledby="lt-price" aria-describedby="price_fmt"><small class="help" id="price_fmt" aria-live="polite"></small></label>
+        <label for="price_note" data-k="price_note"><span class="lt">Price note</span><input id="price_note" placeholder="Negotiable"></label>
+        <label for="bhk" data-k="bhk"><span class="lt">Bedrooms (BHK)</span><input id="bhk" inputmode="numeric"></label>
+        <label for="bathrooms" data-k="bathrooms"><span class="lt">Bathrooms</span><input id="bathrooms" inputmode="numeric"></label>
+        <label for="balconies" data-k="balconies"><span class="lt">Balconies</span><input id="balconies" inputmode="numeric"></label>
+        <label for="carpet_sqft" data-k="carpet_sqft"><span class="lt">Carpet area (sq ft)</span><input id="carpet_sqft" inputmode="numeric"></label>
+        <label for="super_builtup_sqft" data-k="super_builtup_sqft"><span class="lt">Super built-up (sq ft)</span><input id="super_builtup_sqft" inputmode="numeric"></label>
+        <label for="plot_sqyd" data-k="plot_sqyd"><span class="lt">Plot area (sq yd)</span><input id="plot_sqyd" inputmode="numeric"></label>
+        <label for="floor" data-k="floor"><span class="lt">Floor</span><input id="floor" inputmode="numeric"></label>
+        <label for="total_floors" data-k="total_floors"><span class="lt">Total floors</span><input id="total_floors" inputmode="numeric"></label>
+        <label for="facing" data-k="facing"><span class="lt">Facing</span><select id="facing"><option value="">Not given</option><option>East</option><option>West</option><option>North</option><option>South</option><option>North-East</option><option>North-West</option><option>South-East</option><option>South-West</option></select></label>
+        <label for="possession" data-k="possession"><span class="lt">Possession</span><input id="possession" placeholder="Ready to move"></label>
+        <label for="parking" data-k="parking"><span class="lt">Parking</span><input id="parking"></label>
+        <label for="age_years" data-k="age_years"><span class="lt">Building age (years)</span><input id="age_years" inputmode="numeric"></label>
+        <label for="furnishing" data-k="furnishing" class="full"><span class="lt">Furnishing</span><input id="furnishing"></label>
+        <label for="maintenance_inr" data-k="maintenance_inr"><span class="lt">Maintenance a month (₹)</span><input id="maintenance_inr" inputmode="numeric"></label>
+        <label for="rera" data-k="rera"><span class="lt" id="lt-rera">RERA number, or Not applicable</span><input id="rera" aria-labelledby="lt-rera" aria-describedby="h-rera"><small class="help" id="h-rera">Needed before the pack can be approved.</small></label>
       </div></fieldset>
-      <fieldset><legend>In your own words, one per line</legend><div class="grid">
-        <label data-k="highlights" class="full">What stands out<textarea id="highlights"></textarea></label>
-        <label data-k="amenities" class="full">Amenities in the project<textarea id="amenities"></textarea></label>
-        <label data-k="nearby" class="full">Nearby places, with distances<textarea id="nearby" placeholder="Metro station, 1.2 km"></textarea></label>
+      <fieldset><legend>In your own words</legend><div class="grid">
+        <label for="highlights" data-k="highlights" class="full"><span class="lt">What stands out</span><textarea id="highlights" aria-describedby="h-lists"></textarea></label>
+        <label for="amenities" data-k="amenities" class="full"><span class="lt">Amenities in the project</span><textarea id="amenities" aria-describedby="h-lists"></textarea></label>
+        <label for="nearby" data-k="nearby" class="full"><span class="lt" id="lt-near">Nearby places, with distances</span><textarea id="nearby" placeholder="Metro station, 1.2 km" aria-labelledby="lt-near" aria-describedby="h-lists h-near"></textarea><small class="help" id="h-near">The facts check only lets through places you list here.</small></label>
+        <p class="help full" id="h-lists" style="margin:0">One per line. Each line is used exactly as you write it.</p>
       </div></fieldset>
       <fieldset><legend>Photos</legend>
-        <label data-k="photos">Add photos (they stay in your browser)<input id="photo_files" type="file" accept="image/*" multiple></label>
-        <div class="photos" id="photos" style="margin-top:10px"></div>
+        <label for="photo_files" data-k="photos"><span class="lt" id="lt-ph">Add photos</span><input id="photo_files" type="file" accept="image/*" multiple aria-labelledby="lt-ph" aria-describedby="h-ph"><small class="help" id="h-ph">They stay in your browser. The first photo becomes the cover. Edit a caption and the reel script follows.</small></label>
+        <div class="photos" id="photos"></div>
       </fieldset>
       <fieldset><legend>Agent</legend><div class="grid">
-        <label data-k="agent.name">Name<input id="agent_name"></label>
-        <label data-k="agent.phone">Phone<input id="agent_phone" inputmode="tel"></label>
-        <label data-k="agent.whatsapp">WhatsApp<input id="agent_whatsapp" inputmode="tel"></label>
-        <label data-k="agent.agency">Agency<input id="agent_agency"></label>
+        <label for="agent_name" data-k="agent.name"><span class="lt">Name</span><input id="agent_name"></label>
+        <label for="agent_phone" data-k="agent.phone"><span class="lt">Phone</span><input id="agent_phone" inputmode="tel"></label>
+        <label for="agent_whatsapp" data-k="agent.whatsapp"><span class="lt">WhatsApp</span><input id="agent_whatsapp" inputmode="tel"></label>
+        <label for="agent_agency" data-k="agent.agency"><span class="lt">Agency</span><input id="agent_agency"></label>
       </div></fieldset>
-      <button type="button" class="btn ghost" id="reset">Reset to the sample flat</button>
+      <button type="button" class="btn line" id="reset">Reset to the sample flat</button>
     </form>
 
-    <div class="card out">
-      <div class="status" id="status"></div>
+    <div class="desk" id="desk">
+      <ol class="stages" id="stages" aria-label="Where this pack is"></ol>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="issues" id="issues"></div>
-      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tabs" role="tablist" aria-label="Pack outputs" id="tabs"></div>
+      <p class="srcout" id="srcout" aria-live="polite"></p>
       <div class="pane" id="pane" role="tabpanel" tabindex="0"></div>
       <div class="approve">
-        <label>Approved by<input id="approver" placeholder="Your name"></label>
-        <label id="code_wrap" hidden>Studio access code<input id="studio_code" type="password" autocomplete="off"></label>
+        <label for="approver">Approved by<input id="approver" placeholder="Your name"></label>
+        <label for="studio_code" id="code_wrap" hidden>Studio access code<input id="studio_code" type="password" autocomplete="off"></label>
         <button type="button" class="btn" id="approve">Approve pack</button>
-        <button type="button" class="btn ghost" id="publish" disabled title="Publishing is switched off in this demo">Publish</button>
+        <button type="button" class="btn line" id="publish" disabled aria-describedby="pubnote">Publish</button>
+        <p class="note" id="pubnote">Publishing is switched off in this demo. Change any fact after approving and the approval resets.</p>
       </div>
-      <div class="check">
-        <label>Test the facts check: type a sentence you might want in the ad<input id="probe" value="Gated community, 5 minutes from the metro"></label>
+      <div class="probe">
+        <h3>Test the facts check</h3>
+        <label for="probe">Type a sentence you might want in the ad<input id="probe" value="Gated community, 5 minutes from the metro"></label>
         <div class="res" id="probe_res" aria-live="polite"></div>
       </div>
     </div>
@@ -193,59 +395,68 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section id="pack"><div class="wrap">
-  <h2>The sample pack, as published</h2>
-  <p class="lead" style="margin-top:12px">Made by the studio from the sample flat above, after approval: a three-page A4 brochure with WhatsApp and listing QR codes, and a vertical reel for Instagram and WhatsApp Status. The voice-over lines are in the reel script for the agent to record.</p>
-  <div class="pack">
-    <figure><img src="sample/brochure-1.jpg" alt="Brochure cover: exterior photo, headline, price and four key facts"><figcaption>Brochure, cover</figcaption></figure>
-    <figure><img src="sample/brochure-2.jpg" alt="Brochure page two: about the home, details table, highlights and amenities"><figcaption>Details and amenities</figcaption></figure>
-    <figure><img src="sample/brochure-3.jpg" alt="Brochure page three: photos and a contact band with QR codes"><figcaption>Photos and contact</figcaption></figure>
-    <figure><video src="sample/reel.mp4" controls muted playsinline preload="metadata"></video><figcaption>Reel, 1080 by 1920</figcaption></figure>
+  <div class="shead">
+    <h2>The sample pack, as published</h2>
+    <p class="lead">Made by the studio from the sample flat above, after approval: a three-page A4 brochure with WhatsApp and listing QR codes, and a vertical reel for Instagram and WhatsApp Status. The voice-over lines are in the reel script for the agent to record.</p>
   </div>
+  <div class="table">
+    <figure><img src="sample/brochure-1.jpg" alt="Brochure cover: exterior photo, headline, price and four key facts" loading="lazy"><figcaption>Brochure, cover</figcaption></figure>
+    <figure><img src="sample/brochure-2.jpg" alt="Brochure page two: about the home, details table, highlights and amenities" loading="lazy"><figcaption>Details and amenities</figcaption></figure>
+    <figure><img src="sample/brochure-3.jpg" alt="Brochure page three: photos and a contact band with QR codes" loading="lazy"><figcaption>Photos and contact</figcaption></figure>
+    <figure><div class="ph"><video src="sample/reel.mp4" controls muted playsinline preload="metadata" aria-label="Sample reel made from the property's photos and facts"></video></div><figcaption>Reel, 1080 by 1920</figcaption></figure>
+  </div>
+  <p class="fine" id="packnote" hidden>The published files aren't attached to this copy of the page. The Brochure and Reel script tabs in the studio show the same pack.</p>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <h2>How the copy stays true</h2>
-  <p class="lead" style="margin-top:12px">A wrong RERA number, a made-up amenity or an old price in an ad costs an agent far more than the ad earns. So the studio writes in five steps.</p>
-  <ol class="steps">
-    <li><b>Facts first</b>The agent fills the form. Missing facts are flagged, and a RERA number (or Not applicable) is needed before anything is published.</li>
-    <li><b>Draft</b>The writer turns the facts into copy. With an AI key connected, Claude writes warmer copy in the same shape.</li>
-    <li><b>Facts check</b>Every line is checked. A number, approval, amenity or place that isn't in the facts is dropped and shown to the agent.</li>
-    <li><b>Approve</b>A named person approves the pack. Change any fact and the approval resets.</li>
-    <li><b>Publish</b>Only then are the listing page, brochure, posts, WhatsApp text and reel produced.</li>
+  <div class="shead">
+    <h2>How the copy stays true</h2>
+    <p class="lead">A wrong RERA number, a made-up amenity or an old price in an ad costs an agent far more than the ad earns. So the studio writes in five steps.</p>
+  </div>
+  <ol class="axes">
+    <li><b>Facts first</b><p>The agent fills the form. Missing facts are flagged, and a RERA number (or Not applicable) is needed before anything is published.</p></li>
+    <li><b>Draft</b><p>The writer turns the facts into copy. With an AI key connected, Claude writes warmer copy in the same shape.</p></li>
+    <li><b>Facts check</b><p>Every line is checked. A number, approval, amenity or place that isn't in the facts is dropped and shown to the agent.</p></li>
+    <li><b>Approve</b><p>A named person approves the pack. Change any fact and the approval resets.</p></li>
+    <li><b>Publish</b><p>Only then are the listing page, brochure, posts, WhatsApp text and reel produced.</p></li>
   </ol>
 </div></section>
 
-<section id="pricing"><div class="wrap">
-  <h2>Pricing</h2>
-  <p class="lead" style="margin-top:12px">Start with one listing. Move to monthly when you're listing every week.</p>
-  <div class="plans">
-    <div class="plan"><h3>One listing</h3><div class="amt">₹799</div><ul><li>One property pack</li><li>Listing page for 90 days</li><li>Brochure, posts, WhatsApp text and reel</li><li>Two rounds of changes</li></ul><a class="btn ghost" href="#try">Try the sample</a></div>
+<section id="pricing" style="padding-top:0"><div class="wrap">
+  <div class="shead">
+    <h2>Pricing</h2>
+    <p class="lead">Start with one listing. Move to monthly when you're listing every week.</p>
+  </div>
+  <div class="block">
+    <div class="plan"><h3>One listing</h3><div class="amt">₹799</div><ul><li>One property pack</li><li>Listing page for 90 days</li><li>Brochure, posts, WhatsApp text and reel</li><li>Two rounds of changes</li></ul><a class="btn line" href="#try">Try the sample</a></div>
     <div class="plan main"><span class="tag">For working agents</span><h3>Agent</h3><div class="amt">₹2,999 <small>a month</small></div><ul><li>Up to 10 property packs a month</li><li>Listing pages stay live while you're subscribed</li><li>Your logo and colours on every brochure</li><li>Price changes republished the same day</li></ul><a class="btn" href="#try">Try the sample</a></div>
-    <div class="plan"><h3>Builder project</h3><div class="amt">₹9,999 <small>a month</small></div><ul><li>One project with up to 6 flat types</li><li>Project brochure plus one pack per flat type</li><li>RERA details checked on every page</li><li>A team of up to 5 people approving</li></ul><a class="btn ghost" href="#try">Try the sample</a></div>
+    <div class="plan"><h3>Builder project</h3><div class="amt">₹9,999 <small>a month</small></div><ul><li>One project with up to 6 flat types</li><li>Project brochure plus one pack per flat type</li><li>RERA details checked on every page</li><li>A team of up to 5 people approving</li></ul><a class="btn line" href="#try">Try the sample</a></div>
   </div>
   <p class="fine">These are proposed launch prices before GST, not live offers. Nothing can be bought on this page.</p>
 </div></section>
+</main>
 
-<footer><div class="wrap">This is a demo. The flat, the project, the agent, the phone number and the photos are made up, and the photos are drawings. Nothing you type here leaves your browser.</div></footer>
+<footer><div class="wrap"><span>This is a demo. The flat, the project, the agent, the phone number and the photos are made up, and the photos are drawings. Nothing you type here leaves your browser.</span><span>Gruha Studio</span></div></footer>
 
 <script src="writer.js"></script>
 <script>
 {
-const SAMPLE = {"listing_type": "Sale", "property_type": "Apartment", "project_name": "Neeladri Residency, Tower B", "locality": "Kondapur", "city": "Hyderabad", "price_inr": 14200000, "price_note": "Negotiable", "bhk": 3, "bathrooms": 3, "balconies": 2, "carpet_sqft": 1340, "super_builtup_sqft": 1820, "floor": 12, "total_floors": 18, "facing": "East", "furnishing": "Semi-furnished with wardrobes in all bedrooms", "parking": "2 covered car parks", "possession": "Ready to move", "age_years": 4, "maintenance_inr": null, "rera": "Not applicable", "amenities": ["Clubhouse", "Swimming pool", "Gym", "Children's play area", "24x7 security", "Power backup for lifts and common areas"], "highlights": ["Corner flat with cross ventilation", "Living room opens to a 9 ft wide balcony", "Modular kitchen with chimney and hob", "Owner kept the flat in very good condition"], "nearby": [], "photos": [{"file": "exterior.jpg", "caption": "Tower B, 12th floor marked", "src": "photos/exterior.jpg"}, {"file": "living-room.jpg", "caption": "Living room with balcony access", "src": "photos/living-room.jpg"}, {"file": "kitchen.jpg", "caption": "Modular kitchen", "src": "photos/kitchen.jpg"}, {"file": "master-bedroom.jpg", "caption": "Master bedroom with wardrobe", "src": "photos/master-bedroom.jpg"}, {"file": "balcony.jpg", "caption": "9 ft wide balcony", "src": "photos/balcony.jpg"}, {"file": "floor-plan.jpg", "caption": "Floor plan, illustrative", "src": "photos/floor-plan.jpg"}], "agent": {"name": "Ravi Kumar", "phone": "+91 98765 43210", "whatsapp": "+91 98765 43210", "agency": "Sample Realty", "email": "ravi@samplerealty.example"}, "listing_url": "https://example.com/listings/neeladri-1204"};
+const SAMPLE = {"listing_type": "Sale", "property_type": "Apartment", "project_name": "Neeladri Residency, Tower B", "locality": "Kondapur", "city": "Hyderabad", "price_inr": 14200000, "price_note": "Negotiable", "bhk": 3, "bathrooms": 3, "balconies": 2, "carpet_sqft": 1340, "super_builtup_sqft": 1820, "floor": 12, "total_floors": 18, "facing": "East", "furnishing": "Semi-furnished with wardrobes in all bedrooms", "parking": "2 covered car parks", "possession": "Ready to move", "age_years": 4, "maintenance_inr": null, "rera": "Not applicable", "amenities": ["Clubhouse", "Swimming pool", "Gym", "Children's play area", "24x7 security", "Power backup for lifts and common areas"], "highlights": ["Corner flat with cross ventilation", "Living room opens to a 9 ft wide balcony", "Modular kitchen with chimney and hob", "Owner kept the flat in very good condition"], "nearby": [], "photos": [{"file": "exterior.jpg", "caption": "Tower B, 12th floor marked"}, {"file": "living-room.jpg", "caption": "Living room with balcony access"}, {"file": "kitchen.jpg", "caption": "Modular kitchen"}, {"file": "master-bedroom.jpg", "caption": "Master bedroom with wardrobe"}, {"file": "balcony.jpg", "caption": "9 ft wide balcony"}, {"file": "floor-plan.jpg", "caption": "Floor plan, illustrative"}], "agent": {"name": "Ravi Kumar", "phone": "+91 98765 43210", "whatsapp": "+91 98765 43210", "agency": "Sample Realty", "email": "ravi@samplerealty.example"}, "listing_url": "https://example.com/listings/neeladri-1204"};
+SAMPLE.photos.forEach(p => p.src = "photos/" + p.file);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NUMS = ["price_inr","bhk","bathrooms","balconies","carpet_sqft","super_builtup_sqft","plot_sqyd","floor","total_floors","age_years","maintenance_inr"];
 const TEXT = ["listing_type","property_type","project_name","locality","city","price_note","facing","furnishing","parking","possession","rera"];
 const LISTS = ["highlights","amenities","nearby"];
 const AGENT = ["name","phone","whatsapp","agency"];
-let photos = [], approval = null, tab = "listing", pack = null, facts = null;
+const COVER_KF = ["Bedrooms","Carpet area","Floor","Possession"];
+let photos = [], approval = null, tab = "listing", bpage = 0, pack = null, facts = null, copies = {};
 
 function fill(f) {
   for (const k of TEXT) $(k).value = f[k] ?? "";
   for (const k of NUMS) $(k).value = f[k] == null ? "" : f[k];
   for (const k of LISTS) $(k).value = (f[k] || []).join("\n");
   for (const k of AGENT) $("agent_" + k).value = f.agent[k] || "";
-  photos = (f.photos || []).map(p => ({ ...p }));
 }
 function read() {
   const f = { agent: { email: "" }, listing_url: "" };
@@ -256,85 +467,182 @@ function read() {
   f.photos = photos.map(p => ({ file: p.file, caption: p.caption }));
   return f;
 }
-const line = l => l ? `<span class="ln" tabindex="0" data-f="${esc(l.facts.join(" "))}">${esc(l.text)}</span>` : "";
-const lines = (ls, sep = "<br>") => ls.filter(Boolean).map(line).join(sep);
-const src = file => (photos.find(p => p.file === file) || {}).src || "";
+const L = (text, ...f) => ({ text, facts: f });
+const line = (l, wa) => l ? `<span class="ln" tabindex="0" data-f="${esc(l.facts.join(" "))}">${wa ? esc(l.text).replace(/\*([^*]+)\*/g, "<b>$1</b>") : esc(l.text)}</span>` : "";
+const lines = (ls, sep = "<br>", wa) => ls.filter(Boolean).map(l => line(l, wa)).join(sep);
+const pic = (p, cls = "") => p ? `<img class="${cls}" src="${esc(p.src)}" alt="${esc(p.caption || "Property photo")}">` : `<div class="noimg ${cls}">Add a photo</div>`;
+const list = (h, ls) => ls.length ? `<h4>${h}</h4><ul>${ls.map(l => `<li>${line(l)}</li>`).join("")}</ul>` : "";
+const table = kf => `<div class="tw"><table>${kf.map(k => `<tr><td>${esc(k.label)}</td><td>${line(k)}</td></tr>`).join("")}</table></div>`;
+const who = () => facts.agent.agency || facts.agent.name;
+const initials = s => s.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+const agentLine = () => L([[facts.agent.name, facts.agent.agency].filter(Boolean).join(", "), facts.agent.phone].filter(Boolean).join(" | "), "agent.name", "agent.agency", "agent.phone");
+function copyBtn(label, text) { const id = "c" + Object.keys(copies).length; copies[id] = text; return `<button type="button" class="cp" data-copy="${id}">${label}</button>`; }
+const txt = ls => ls.filter(Boolean).map(l => l.text).join("\n");
+const priceKf = () => pack.key_facts.find(k => k.label === "Price");
+function coverKf() {
+  const pick = COVER_KF.map(n => pack.key_facts.find(k => k.label === n)).filter(Boolean);
+  for (const k of pack.key_facts) if (pick.length < 4 && k.label !== "Price" && !pick.includes(k)) pick.push(k);
+  return pick.slice(0, 4);
+}
+function postHead(sub) { return `<header><span class="av" aria-hidden="true">${esc(initials(who()))}</span><span><b>${esc(who())}</b><small>${sub}</small></span></header>`; }
 
 const TABS = {
   listing: ["Listing page", () => {
-    const price = pack.key_facts.find(k => k.label === "Price");
-    const ph = photos[0];
-    return `<div class="lp"><div class="top">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.caption)}">` : "<div></div>"}
-      <div class="t"><h3>${line(pack.headline)}</h3>${pack.subhead ? `<div style="color:var(--mint)">${line(pack.subhead)}</div>` : ""}
-      ${price ? `<div class="pr">${line(price)}</div>` : ""}</div></div>
-      <div class="body"><p>${lines(pack.description, " ")}</p>
-      ${pack.highlights.length ? `<h3 style="font-size:18px;margin:14px 0 6px">What the owner points out</h3><ul>${pack.highlights.map(l => `<li>${line(l)}</li>`).join("")}</ul>` : ""}
-      <table>${pack.key_facts.map(k => `<tr><td>${esc(k.label)}</td><td>${line(k)}</td></tr>`).join("")}</table></div></div>`;
+    const pr = priceKf();
+    return `<div class="obj"><div class="bar"><span aria-hidden="true"><i></i><i></i><i></i></span><span class="url">Your listing page</span></div>
+      <div class="lp"><div class="top">${pic(photos[0])}<div class="t"><h3>${line(pack.headline)}</h3>${pack.subhead ? `<p class="sub">${line(pack.subhead)}</p>` : ""}
+      ${pr ? `<p class="pr">${line(pr)}</p>` : ""}<span class="wab">Enquire on WhatsApp</span></div></div>
+      <div class="body"><p>${lines(pack.description, " ")}</p>${list("What the owner points out", pack.highlights)}${list("In the project", pack.amenities)}${list("Nearby", pack.nearby)}
+      <h4>Details</h4>${table(pack.key_facts)}</div></div></div>`;
   }],
-  instagram: ["Instagram", () => msg(pack.social.instagram.caption.concat([pack.social.instagram.hashtags]))],
-  facebook: ["Facebook", () => msg(pack.social.facebook.caption)],
-  linkedin: ["LinkedIn", () => msg(pack.social.linkedin.caption)],
-  whatsapp: ["WhatsApp", () => msg(pack.whatsapp.short, "wa", "WhatsApp message") + msg(pack.whatsapp.broadcast, "wa", "Broadcast")],
-  reel: ["Reel script", () => `<ol class="reel">${pack.reel.map(s => `<li><small>${esc(s.timing)}, ${esc(s.photo ? (photos.find(p => p.file === s.photo) || {}).caption || s.photo : "end card")}</small>
-      On screen: ${line(s.on_screen)}<br>Voice-over: ${line(s.voiceover)}</li>`).join("")}</ol>`],
+  brochure: ["Brochure", () => {
+    const names = ["Cover", "Details", "Photos and contact"];
+    const bar = `<div class="toolbar"><span>A4 brochure, page ${bpage + 1} of 3</span><div class="pages" role="group" aria-label="Brochure page">${names.map((n, i) => `<button type="button" class="cp" data-bpage="${i}" aria-pressed="${i === bpage}">${n}</button>`).join("")}</div></div>`;
+    let body;
+    if (bpage === 0) {
+      const pr = priceKf();
+      body = `<div class="c-art">${pic(photos[0])}</div><div class="c-band"><h3>${line(pack.headline)}</h3>${pack.subhead ? `<p class="sb">${line(pack.subhead)}</p>` : ""}
+        ${pr ? `<p class="pr">${line(L(RES.short(facts.price_inr) + (facts.listing_type === "Rent" ? " a month" : ""), "price_inr", "listing_type"))}${facts.price_note ? `<small>${line(L(facts.price_note, "price_note"))}</small>` : ""}</p>` : ""}
+        <div class="kfs">${coverKf().map(k => `<span><b>${line(k)}</b>${esc(k.label)}</span>`).join("")}</div>
+        <div class="cft">${line(agentLine())}<span class="tagp">${facts.listing_type === "Rent" ? "For rent" : "For sale"}</span></div></div>`;
+    } else if (bpage === 1) {
+      body = `<div class="p2"><div><h4>About this home</h4>${pack.description.map(l => `<p>${line(l)}</p>`).join("")}${list("What the owner points out", pack.highlights)}</div>
+        <div><h4>Details</h4>${table(pack.key_facts)}${list("In the project", pack.amenities)}${list("Nearby", pack.nearby)}</div>
+        <div class="ph2">${photos.slice(1, 3).map(p => `<figure>${pic(p)}<figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div></div>`;
+    } else {
+      body = `<div class="p3"><div class="ph3">${photos.slice(3, 6).map(p => `<figure>${pic(p)}<figcaption>${esc(p.caption)}</figcaption></figure>`).join("") || `<p>Add more photos and they appear on this page.</p>`}</div>
+        <div class="ctb"><div><h3>Book a site visit</h3><p style="margin:6px 0 0">${line(L([facts.agent.name, facts.agent.agency].filter(Boolean).join(", "), "agent.name", "agent.agency"))}</p><p class="ph">${line(L(facts.agent.whatsapp || facts.agent.phone, "agent.whatsapp", "agent.phone"))}</p></div>
+        <div class="qr"><span>Listing page QR, added when published</span><span>WhatsApp QR, added when published</span></div>
+        <p class="fine">${approval ? `Details supplied by ${esc(facts.agent.name)}. Approved by ${esc(approval.by)}.` : `Not approved yet.`} Photos and floor plan are for illustration.</p></div></div>`;
+    }
+    return bar + `<div class="obj bro">${body}</div>`;
+  }],
+  instagram: ["Instagram", () => {
+    const ig = pack.social.instagram;
+    return `<div class="toolbar"><span>Instagram post</span>${copyBtn("Copy caption", txt(ig.caption.concat([ig.hashtags])))}</div>
+      <div class="obj post ig">${postHead(esc(facts.locality))}${pic(photos[0], "sq")}<div class="cap"><p><b>${esc(who())}</b> ${lines(ig.caption)}</p><p class="tags">${line(ig.hashtags)}</p></div></div>`;
+  }],
+  facebook: ["Facebook", () => `<div class="toolbar"><span>Facebook post</span>${copyBtn("Copy post", txt(pack.social.facebook.caption))}</div>
+      <div class="obj post">${postHead("Property listing")}<div class="cap">${pack.social.facebook.caption.map(l => `<p>${line(l)}</p>`).join("")}</div>
+      ${photos.length ? `<div class="mosaic">${pic(photos[0])}<div>${photos.slice(1, 3).map(p => pic(p)).join("")}</div></div>` : ""}</div>`],
+  linkedin: ["LinkedIn", () => `<div class="toolbar"><span>LinkedIn post</span>${copyBtn("Copy post", txt(pack.social.linkedin.caption))}</div>
+      <div class="obj post">${postHead(esc(facts.agent.name))}<div class="cap">${pack.social.linkedin.caption.map(l => `<p>${line(l)}</p>`).join("")}</div>${photos.length ? pic(photos[0]) : ""}</div>`],
+  whatsapp: ["WhatsApp", () => `<div class="toolbar"><span>WhatsApp message and broadcast</span><div class="bs">${copyBtn("Copy message", txt(pack.whatsapp.short))}${copyBtn("Copy broadcast", txt(pack.whatsapp.broadcast))}</div></div>
+      <div class="phone"><div class="scr"><div class="top"><span class="av" aria-hidden="true">${esc(initials(facts.agent.name || "A"))}</span><span><b>${esc(facts.agent.name)}</b><small>How a buyer sees it</small></span></div>
+      <div class="chat"><p class="chip">WhatsApp message</p><div class="bub">${lines(pack.whatsapp.short, "", true)}<span class="tick" aria-hidden="true">✓✓</span></div>
+      <p class="chip">Broadcast</p><div class="bub">${lines(pack.whatsapp.broadcast, "", true)}<span class="tick" aria-hidden="true">✓✓</span></div></div></div></div>`],
+  reel: ["Reel script", () => {
+    const cap = s => s.photo ? (photos.find(p => p.file === s.photo) || {}).caption || s.photo : "End card";
+    const script = pack.reel.map(s => `${s.timing}, ${cap(s)}\nOn screen: ${s.on_screen.text}\nVoice-over: ${s.voiceover.text}`).join("\n\n");
+    return `<div class="toolbar" style="max-width:none"><span>${pack.reel.length} shots, ${pack.reel.length ? pack.reel[pack.reel.length - 1].timing.split("-")[1] : "0s"} in all. Scroll sideways for every shot.</span>${copyBtn("Copy script", script)}</div>
+      <ol class="reel">${pack.reel.map(s => { const p = photos.find(x => x.file === s.photo);
+        return `<li><div class="frame${p ? "" : " end"}">${p ? `<img src="${esc(p.src)}" alt="${esc(p.caption)}">` : ""}<span class="os">${line(s.on_screen)}</span></div>
+        <span class="tm">${esc(s.timing)}, ${esc(cap(s))}</span><span class="vo">Voice-over: ${line(s.voiceover)}</span></li>`; }).join("")}</ol>`;
+  }],
 };
-let copies = {};
-function msg(ls, cls = "", title = "") {
-  const id = "c" + Object.keys(copies).length;
-  copies[id] = ls.filter(Boolean).map(l => l.text).join("\n");
-  return `<div class="tools"><span>${esc(title)}</span><button type="button" data-copy="${id}">Copy</button></div><div class="msg ${cls}">${lines(ls, "")}</div>`;
-}
 function renderTabs() {
   $("tabs").innerHTML = Object.entries(TABS).map(([k, [name]]) =>
-    `<button type="button" role="tab" id="t-${k}" aria-selected="${k === tab}" data-tab="${k}">${name}</button>`).join("");
+    `<button type="button" role="tab" id="t-${k}" aria-controls="pane" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" data-tab="${k}">${name}</button>`).join("");
+  $("pane").setAttribute("aria-labelledby", "t-" + tab);
 }
-function render() {
+function collect(o, out = []) {
+  if (o && typeof o.text === "string" && Array.isArray(o.facts)) out.push(o);
+  else if (Array.isArray(o)) o.forEach(x => collect(x, out));
+  else if (o && typeof o === "object") Object.values(o).forEach(x => collect(x, out));
+  return out;
+}
+function stages(blocking, pub, checked, held) {
+  const S = [
+    ["Facts", blocking ? ["stop", "Missing facts"] : ["done", "Complete"]],
+    ["Draft", blocking ? ["", "Waiting"] : ["done", "Written"]],
+    ["Facts check", blocking ? ["", "Waiting"] : held ? ["stop", `${held} held back`] : ["done", `${checked} lines passed`]],
+    ["Approve", approval ? ["done", "By " + approval.by] : blocking ? ["", "Waiting"] : pub ? ["stop", "Needs RERA"] : ["now", "Ready for you"]],
+    ["Publish", window.RES_API ? (approval ? ["now", "Ready"] : ["", "After approval"]) : ["", "Off in this demo"]],
+  ];
+  $("stages").innerHTML = S.map(([n, [c, t]]) => `<li class="${c}"><b>${n}</b><span>${esc(t)}</span></li>`).join("");
+}
+function render(flash) {
   facts = read();
   const issues = RES.checkFacts(facts);
   const fp = JSON.stringify(facts);
-  if (approval && approval.fp !== fp) approval = null;
+  let reset = false;
+  if (approval && approval.fp !== fp) { approval = null; reset = true; }
   document.querySelectorAll("label[data-k]").forEach(l => l.classList.toggle("miss",
     [...issues.required, ...issues.publish, ...issues.errors].some(m => m.field === l.dataset.k)));
-  const blocking = issues.required.length || issues.errors.length;
-  const pub = issues.publish.length;
+  const blocking = issues.required.length || issues.errors.length, pub = issues.publish.length;
+  // Same facts check the studio runs before publishing: lines the facts don't support are dropped and listed.
+  const g = blocking ? null : RES.guardPack(RES.write(facts), facts);
+  pack = g ? g.pack : null;
+  const all = pack ? collect(pack) : [];
+  const held = g ? g.rejected.map(r => ({ label: `"${r.text}": ${r.problems.join("; ")}` })) : [];
+  stages(blocking, pub, all.length, held.length);
   let st;
-  if (blocking) st = `<span><span class="dot"></span>Can't draft yet</span>`;
-  else if (approval) st = `<span><span class="dot ok"></span>Approved by ${esc(approval.by)}. In the studio, Publish now produces the files.</span>`;
-  else if (pub) st = `<span><span class="dot"></span>Draft ready. Add the RERA field before it can be approved.</span>`;
-  else st = `<span><span class="dot"></span>Draft ready for review. Not approved yet.</span>`;
-  $("status").innerHTML = st;
-  const grp = (t, a) => a.length ? `<div><b>${t}</b><ul>${a.map(m => `<li>${esc(m.label)}</li>`).join("")}</ul></div>` : "";
+  if (blocking) st = "Can't draft yet. Fill the fields marked Needed.";
+  else if (approval) st = `Approved by ${approval.by}. In the studio, Publish now produces the files.`;
+  else if (reset) st = "A fact changed, so the approval was reset." + (pub ? " Add the RERA field before it can be approved again." : " Review the pack and approve it again.");
+  else if (pub) st = "Draft ready. Add the RERA field before it can be approved.";
+  else st = "Draft ready for review. Not approved yet.";
+  $("status").textContent = st;
+  const grp = (t, a, soft) => a.length ? `<div class="${soft ? "soft" : ""}"><b>${t}</b><ul>${a.map(m => `<li>${m.field ? `<button type="button" data-goto="${esc(m.field)}">${esc(m.label)}</button>` : esc(m.label)}</li>`).join("")}</ul></div>` : "";
   $("issues").innerHTML = grp("Fix these", issues.errors) + grp("Needed to draft", issues.required)
-    + grp("Needed before approval", issues.publish) + grp("Worth adding", issues.recommended);
+    + grp("Needed before approval", issues.publish) + grp("Held back by the facts check", held) + grp("Worth adding", issues.recommended, true);
   $("approve").disabled = !!(blocking || pub || approval);
+  $("approve").textContent = approval ? "Approved" : "Approve pack";
   $("publish").disabled = !(window.RES_API && approval);
+  const pv = facts.price_inr;
+  $("price_fmt").textContent = pv > 0 ? `Shows as ${RES.short(pv)}${facts.listing_type === "Rent" ? " a month" : ""}` : "Full rupees, for example 14200000";
   copies = {};
-  if (blocking) { pack = null; $("pane").innerHTML = `<p class="lead">Fill the fields marked in pink and the draft appears here.</p>`; }
-  else {
-    const g = RES.guardPack(RES.write(facts), facts);   // same facts check the studio runs before publishing
-    pack = g.pack;
-    $("issues").innerHTML += grp("Held back (the facts don't support them)", g.rejected.map(r => ({ label: `${r.text}: ${r.problems.join("; ")}` })));
-    $("pane").innerHTML = TABS[tab][1]();
-  }
+  $("pane").innerHTML = pack ? TABS[tab][1]() : `<div class="empty"><p>Fill the fields marked Needed and the pack appears here.</p></div>`;
+  if (flash) { const p = $("pane"); p.classList.remove("flash"); void p.offsetWidth; p.classList.add("flash"); }
+  $("srcout").innerHTML = pack ? "Point at or tap any sentence to see the facts it came from." : "";
+  hero();
   probe();
   try { localStorage.setItem("gruha-demo", JSON.stringify({ facts, tab })); } catch (e) {}
 }
+function hero() {
+  if (!pack) return;
+  const set = (k, v) => document.querySelectorAll(`[data-h="${k}"]`).forEach(e => { e.textContent = v; e.hidden = !v; });
+  const pv = facts.price_inr;
+  set("headline", pack.headline.text);
+  set("sub", pack.subhead ? pack.subhead.text : "");
+  set("price", pv ? RES.short(pv) + (facts.listing_type === "Rent" ? " a month" : "") : "");
+  set("note", facts.price_note);
+  set("agent", agentLine().text);
+  set("tag", facts.listing_type === "Rent" ? "For rent" : "For sale");
+  set("facing", facts.facing ? `${facts.facing} facing` : "");
+  document.querySelector('[data-h="kf"]').innerHTML = coverKf().map(k => `<span><b>${esc(k.text)}</b>${esc(k.label)}</span>`).join("");
+  const fl = facts.floor, tot = facts.total_floors, ok = fl != null && tot && fl <= tot;
+  const fk = pack.key_facts.find(k => k.label === "Floor");
+  set("floor", ok && fk ? fk.text.replace(" of ", " floor of ") : "");
+  const idx = ok ? Math.min(17, Math.max(0, Math.round((1 - fl / tot) * 18))) : 6, y = 28 + idx * 290 / 18 + 1.5;
+  document.querySelectorAll(".cover .mk").forEach(m => { m.setAttribute("y", y.toFixed(1)); m.style.visibility = ok ? "" : "hidden"; });
+  $("leader").setAttribute("d", `M372 ${(y + 76.5).toFixed(1)}H548`);
+  $("leader").style.visibility = ok ? "" : "hidden";
+  $("flab").style.top = ((y + 76.5) / 740 * 100).toFixed(2) + "%";
+}
 function probe() {
   const t = $("probe").value.trim();
-  if (!t) { $("probe_res").textContent = ""; return; }
+  if (!t) { $("probe_res").textContent = "Type a sentence to check it against the facts."; return; }
   const p = RES.checkLine(t, facts);
   $("probe_res").innerHTML = p.length
-    ? `<span class="miss">Held back: ${esc(p.join("; "))}.</span> Add it to the facts first if it's true.`
-    : `Allowed: every claim in this sentence is in the facts.`;
+    ? `<span class="bad">Held back.</span> Add it to the facts first if it's true:<ul>${p.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+    : `<span class="good">Allowed.</span> Every claim in this sentence is in the facts.`;
 }
 function renderPhotos() {
   $("photos").innerHTML = photos.map((p, i) => `<figure><img src="${esc(p.src)}" alt=""><input data-i="${i}" value="${esc(p.caption)}" aria-label="Caption for photo ${i + 1}"></figure>`).join("");
 }
 function highlight(el, on) {
-  const keys = (el.dataset.f || "").split(" ");
-  document.querySelectorAll("label[data-k]").forEach(l => l.classList.toggle("src", on && keys.includes(l.dataset.k)));
+  const keys = (el.dataset.f || "").split(" ").filter(Boolean);
+  const names = [];
+  document.querySelectorAll("label[data-k]").forEach(l => {
+    const hit = on && keys.includes(l.dataset.k);
+    l.classList.toggle("src", hit);
+    if (hit) names.push(l.querySelector(".lt").textContent.replace(/Needed$/, ""));
+  });
+  if (on) $("srcout").innerHTML = names.length ? `From: <b>${names.map(esc).join(", ")}</b>` : "From the facts you typed.";
 }
 
+$("f").addEventListener("submit", e => e.preventDefault());
 $("f").addEventListener("input", e => {
   if (e.target.dataset.i != null) photos[+e.target.dataset.i].caption = e.target.value;
   if (e.target.id !== "photo_files") render();
@@ -343,30 +651,44 @@ $("photo_files").addEventListener("change", e => {
   const files = [...e.target.files].filter(f => f.type.startsWith("image/"));
   if (!files.length) return;
   photos = files.map(f => ({ file: f.name.replace(/[^A-Za-z0-9._-]/g, "-"), caption: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "), src: URL.createObjectURL(f), blob: f }));
-  renderPhotos(); render();
+  renderPhotos(); render(true);
 });
-$("reset").addEventListener("click", () => { fill(SAMPLE); approval = null; renderPhotos(); render(); });
-$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab; renderTabs(); render(); });
+$("reset").addEventListener("click", () => { fill(SAMPLE); photos = SAMPLE.photos.map(p => ({ ...p })); approval = null; renderPhotos(); render(true); });
+const go = k => { tab = k; renderTabs(); render(true); $("t-" + k).focus(); };
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
 $("tabs").addEventListener("keydown", e => {
-  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-  const ks = Object.keys(TABS); tab = ks[(ks.indexOf(tab) + (e.key === "ArrowRight" ? 1 : ks.length - 1)) % ks.length];
-  renderTabs(); render(); $("t-" + tab).focus();
+  const ks = Object.keys(TABS), i = ks.indexOf(tab);
+  const n = { ArrowRight: (i + 1) % ks.length, ArrowLeft: (i + ks.length - 1) % ks.length, Home: 0, End: ks.length - 1 }[e.key];
+  if (n == null) return; e.preventDefault(); go(ks[n]);
 });
-$("pane").addEventListener("mouseover", e => { const l = e.target.closest(".ln"); if (l) highlight(l, true); });
-$("pane").addEventListener("mouseout", e => { const l = e.target.closest(".ln"); if (l) highlight(l, false); });
-$("pane").addEventListener("focusin", e => { const l = e.target.closest(".ln"); if (l) highlight(l, true); });
-$("pane").addEventListener("focusout", e => { const l = e.target.closest(".ln"); if (l) highlight(l, false); });
-$("pane").addEventListener("click", async e => {
+$("issues").addEventListener("click", e => {
+  const b = e.target.closest("[data-goto]"); if (!b) return;
+  const l = document.querySelector(`label[data-k="${b.dataset.goto}"]`), c = l && l.querySelector("input,select,textarea");
+  if (c) { c.focus(); l.scrollIntoView({ block: "center" }); }
+});
+const pane = $("pane");
+pane.addEventListener("mouseover", e => { const l = e.target.closest(".ln"); if (l) highlight(l, true); });
+pane.addEventListener("mouseout", e => { const l = e.target.closest(".ln"); if (l) highlight(l, false); });
+pane.addEventListener("focusin", e => { const l = e.target.closest(".ln"); if (l) highlight(l, true); });
+pane.addEventListener("focusout", e => { const l = e.target.closest(".ln"); if (l) highlight(l, false); });
+pane.addEventListener("click", async e => {
+  const pg = e.target.closest("[data-bpage]");
+  if (pg) { bpage = +pg.dataset.bpage; render(true); pane.querySelector(`[data-bpage="${bpage}"]`).focus(); return; }
   const b = e.target.closest("[data-copy]"); if (!b) return;
+  const was = b.textContent;
   try { await navigator.clipboard.writeText(copies[b.dataset.copy]); b.textContent = "Copied"; }
-  catch (err) { b.textContent = "Select the text to copy"; }
-  setTimeout(() => (b.textContent = "Copy"), 1800);
+  catch (err) {
+    const box = pane.querySelector(".cap,.chat,.reel");
+    if (box) window.getSelection().selectAllChildren(box);
+    b.textContent = "Selected. Press Ctrl+C to copy";
+  }
+  setTimeout(() => (b.textContent = was), 2200);
 });
 $("probe").addEventListener("input", probe);
 $("approve").addEventListener("click", () => {
   const by = $("approver").value.trim();
-  if (!by) { $("approver").focus(); $("status").innerHTML = `<span><span class="dot"></span>Type the name of the person approving.</span>`; return; }
-  approval = { by, fp: JSON.stringify(read()) }; render();
+  if (!by) { $("approver").focus(); $("status").textContent = "Type the name of the person approving, then press Approve pack."; return; }
+  approval = { by, fp: JSON.stringify(read()) }; render(true);
 });
 
 $("publish").addEventListener("click", async () => {
@@ -382,17 +704,24 @@ $("publish").addEventListener("click", async () => {
       body: JSON.stringify({ facts: read(), approved_by: approval.by, images }) });
     const out = await res.json();
     $("status").innerHTML = res.ok
-      ? `<span><span class="dot ok"></span>Published: ${out.files.map(f => `<a href="${esc(out.base + f)}" target="_blank">${esc(f)}</a>`).join(", ")}</span>`
-      : `<span><span class="dot"></span>${esc(out.error || "Publishing failed")}</span>`;
-  } catch (e) { $("status").innerHTML = `<span><span class="dot"></span>Publishing failed: ${esc(e.message)}</span>`; }
+      ? `Published: ${out.files.map(f => `<a href="${esc(out.base + f)}" target="_blank">${esc(f)}</a>`).join(", ")}`
+      : esc(out.error || "Publishing failed");
+  } catch (e) { $("status").textContent = "Publishing failed: " + e.message; }
   b.textContent = "Publish"; b.disabled = false;
 });
 
+let missing = 0;
+const lost = el => { el.closest("figure").hidden = true; if (++missing === 4) $("packnote").hidden = false; };
+document.querySelectorAll("#pack img").forEach(img => { if (img.complete && !img.naturalWidth) lost(img); else img.addEventListener("error", () => lost(img)); });
+const vid = document.querySelector("#pack video");
+if (vid.error) lost(vid); else vid.addEventListener("error", () => lost(vid));
+
 function start(saved) {
   if (window.RES_NEED_CODE) $("code_wrap").hidden = false;
+  if (window.RES_API) $("pubnote").textContent = "Publish makes the listing page, brochure, posts, WhatsApp text and reel once the pack is approved. Change any fact after approving and the approval resets.";
   fill(SAMPLE);
   const s = saved && saved.facts ? saved : (() => { try { return JSON.parse(localStorage.getItem("gruha-demo")); } catch (e) { return null; } })();
-  if (s && s.facts) { fill({ ...s.facts, photos: SAMPLE.photos }); if (s.tab in TABS) tab = s.tab; }
+  if (s && s.facts) { fill({ ...SAMPLE, ...s.facts, agent: { ...SAMPLE.agent, ...s.facts.agent } }); if (s.tab in TABS) tab = s.tab; }
   photos = SAMPLE.photos.map(p => ({ ...p }));
   renderPhotos(); renderTabs(); render();
   window.claude?.hot?.snapshot?.(() => ({ facts: read(), tab }));
