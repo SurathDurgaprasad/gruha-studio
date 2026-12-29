@@ -58,5 +58,5 @@ def test_js_matches_python(facts):
 
 
 def test_demo_copy_is_the_same_file():
-    """The Worker and the local studio serve demo/writer.js; it must be the tested file."""
+    """GitHub Pages and the web studio serve demo/writer.js; it must be the tested file."""
     assert (ROOT / "demo/writer.js").read_bytes() == (ROOT / "realestate_studio/web/writer.js").read_bytes()
