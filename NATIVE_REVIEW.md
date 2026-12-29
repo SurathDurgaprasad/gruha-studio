@@ -5,7 +5,7 @@ browser copy `realestate_studio/web/writer.js`), the listing page and brochure l
 demo page. There is no Telugu, Hindi or Tamil text in this repository (checked on 2026-12-29 by searching every
 text file for Devanagari, Telugu and Tamil characters), so nothing needs native-speaker review yet.
 
-Telugu copy is a planned next step (README, "What going live needs"). When regional-language text is added,
+Telugu copy is a planned next step (README, "Contributing"). When regional-language text is added,
 whether template lines, labels, prompts or sample facts, list each string here before it is published, and keep
 the wording exactly as the native speaker approves it.
 
