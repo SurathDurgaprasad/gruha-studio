@@ -2,7 +2,7 @@
 
 python3 -m realestate_studio serve --work work --port 8780   ->  http://127.0.0.1:8780/
 
-On a computer it binds to 127.0.0.1. The Hugging Face Space (Dockerfile) binds to 0.0.0.0 so the
+On a computer it binds to 127.0.0.1. The Render web service (Dockerfile) binds to 0.0.0.0 so the
 GitHub Pages front end can call it.
 
 Bring your own key: POST /api/draft writes Claude copy with the key in the visitor's X-Anthropic-Key
@@ -227,7 +227,7 @@ def make_handler(work: Path, rate_limit: int | None = None):
 
 
 def serve(work: Path, port: int = 8780, host: str = "127.0.0.1"):
-    """host stays 127.0.0.1 on a computer; the Hugging Face Space container passes 0.0.0.0."""
+    """host stays 127.0.0.1 on a computer; the Render container passes 0.0.0.0."""
     work.mkdir(parents=True, exist_ok=True)
     srv = ThreadingHTTPServer((host, port), make_handler(work))
     print(f"Studio running at http://{host}:{port}/  (work folder: {work})", flush=True)

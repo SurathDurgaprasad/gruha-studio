@@ -10,7 +10,7 @@ DEMO = HERE.parent / "demo"
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
-@pytest.mark.parametrize("api", ["", "https://example-space.hf.space"])
+@pytest.mark.parametrize("api", ["", "https://gruha-studio.onrender.com"])
 def test_demo_page(api):
     r = subprocess.run(["node", str(HERE / "test_demo_page.mjs"), str(DEMO), *([api] if api else [])],
                        capture_output=True, text=True)

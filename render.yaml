@@ -1,0 +1,14 @@
+# Render Blueprint for the Gruha Studio studio server (free web service, Docker).
+# New > Blueprint on render.com, pick this repository, Apply. No secrets live here: visitors bring
+# their own Claude key, and USE_SERVER_KEY stays "0" so the server never spends its owner's key.
+services:
+  - type: web
+    name: gruha-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: USE_SERVER_KEY
+        value: "0"

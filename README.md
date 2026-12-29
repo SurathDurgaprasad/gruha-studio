@@ -98,7 +98,7 @@ Server settings (environment variables, all optional):
 
 | Variable | Default | What it does |
 |---|---|---|
-| `PORT` | 7860 in the Docker image | port the Space listens on |
+| `PORT` | set by Render (usually 10000); 7860 otherwise | port the studio server listens on in the Docker image |
 | `RES_STUDIO_MODEL` | `claude-opus-5-6` | Claude model for the Claude writer |
 | `USE_SERVER_KEY` | off | `1` lets the web endpoints use the server's own Anthropic credentials when a visitor sends no key |
 | `RATE_LIMIT` | 30 | POST requests per client in 10 minutes (`0` turns the limit off) |
@@ -118,16 +118,44 @@ in `TESTING.md`.
 
 - **Front end on GitHub Pages.** `.github/workflows/pages.yml` publishes `demo/` on every push to `main` once the
   repository is public (Settings, Pages, Source: GitHub Actions). On its own the Pages copy runs in template mode.
-- **Studio server on Hugging Face Spaces** (free CPU basic, Docker). Create a Hugging Face write token, add it to
-  the GitHub repository as the secret `HF_TOKEN`, add the variable `HF_SPACE` (for example `your-name/gruha-studio`)
-  and run the "Deploy studio server to Hugging Face Spaces" workflow. `hf-space/README.md` becomes the Space's card.
-  The Space serves the whole studio, and is the API for the Pages copy.
-- **Connect them:** set `apiBase` in `demo/config.js` to the Space's address (for example
-  `https://your-name-gruha-studio.hf.space`) and push. The Space allows calls from
-  `https://surathdurgaprasad.github.io` and localhost; for another origin set `CORS_ORIGINS` on the Space.
+- **Studio server on Render** (free web service, Docker). See "Deploy the backend free on Render" below.
+- **Connect them:** set `apiBase` in `demo/config.js` to the Render address and push to `main`.
 
-Published files live on the Space's temporary disk and are lost when it restarts; download what you need. More in
-`HOSTING.md`.
+More in `HOSTING.md`.
+
+## Deploy the backend free on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SurathDurgaprasad/gruha-studio)
+
+`render.yaml` at the repository root is a Render Blueprint: one free Docker web service built from `Dockerfile`,
+health check `/health`, redeployed on every push to `main`, with `USE_SERVER_KEY` set to `"0"` so visitors always
+use their own Claude key. No secret is stored in it.
+
+1. Sign up at render.com with your GitHub account. No card is needed.
+2. Press the button above, or in the Render dashboard choose **New > Blueprint**.
+3. Pick this repository (`SurathDurgaprasad/gruha-studio`), check the service it shows, and press **Apply**.
+4. When the first build finishes, open `https://gruha-studio.onrender.com/health` (Render shows the exact
+   address on the service page; it can have a suffix if the name is taken).
+
+Free-tier limits, in plain words:
+
+- 750 free instance hours a month per workspace, shared by all your free services. A sleeping service uses none.
+- The service sleeps after 15 minutes without visitors; the next visit wakes it, which takes about a minute.
+- There is no lasting disk: published files are lost on a restart, a redeploy or when it sleeps. Download what you
+  need right after publishing.
+- With no payment method on the account, Render suspends free services when the hours run out instead of charging.
+  **Don't add a payment method if you want it to stay free.**
+- 512 MB of memory and 0.1 CPU, so drafting and publishing (especially the reel) are slower than on a computer.
+
+Point the GitHub Pages front end at it: set `apiBase` in `demo/config.js` to the Render address, for example
+
+```js
+window.GRUHA_CONFIG = { apiBase: "https://gruha-studio.onrender.com" };
+```
+
+and push to `main` (or re-run "Deploy front end to GitHub Pages" from the Actions tab). The server allows calls
+from `https://surathdurgaprasad.github.io` and localhost; for another origin set `CORS_ORIGINS` on the Render
+service (Environment tab).
 
 ## Property facts file
 
@@ -184,8 +212,8 @@ sample/              fictional sample flat + drawn photos
 sample-output/       the sample pack, drafted, approved and published by the CLI
 tests/               test_guard.py (facts check), test_studio.py (draft, approval, publish), test_js_parity.py,
                      test_webapp.py, test_byok.py (your own key), test_demo_page.mjs (page script), test_reel.py
-hf-space/            the Hugging Face Space card
-.github/workflows/   tests, GitHub Pages, Hugging Face Space
+.github/workflows/   tests, GitHub Pages
+render.yaml          Render Blueprint for the free studio server
 TESTING.md           how to run the tests, latest results, what skips and why
 NATIVE_REVIEW.md     regional-language strings that need a native speaker (none yet)
 ```

@@ -7,7 +7,7 @@ From the repository folder (Linux, macOS, or Windows with `py` in place of `pyth
 ```bash
 python3 -m pip install -r requirements.txt     # reportlab, Pillow, imageio-ffmpeg, pytest
 python3 -m pytest -q -p no:cacheprovider        # 99 tests, about 50 s
-node tests/test_demo_page.mjs demo https://example.hf.space   # the demo page's script on its own (Node 18 or later)
+node tests/test_demo_page.mjs demo https://gruha-studio.onrender.com   # the demo page's script on its own (Node 18 or later)
 ```
 
 `-p no:cacheprovider` only stops pytest writing a `.pytest_cache` folder; plain `python3 -m pytest` works too.
