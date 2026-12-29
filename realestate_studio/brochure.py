@@ -18,7 +18,7 @@ from reportlab.platypus import Paragraph
 from .model import Property
 
 FONTS = Path(__file__).parent / "fonts"
-TEAL, ROSE, INK, SAND, MUTED = HexColor("#0f5257"), HexColor("#d6336c"), HexColor("#15232a"), HexColor("#efe5d4"), HexColor("#53636a")
+TEAL, ROSE, INK, SAND, MUTED = HexColor("#0f5257"), HexColor("#C2306A"), HexColor("#15232a"), HexColor("#EDE8E0"), HexColor("#53636a")
 MINT = HexColor("#bfe0da")
 W, H = A4
 M = 40
