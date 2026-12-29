@@ -14,7 +14,13 @@ Prices read on Cloudflare's pricing pages on Dec 27, 2026. USD to INR taken as a
 The same Cloudflare and GitHub accounts can host PelliVerse too.
 
 Files: `wrangler.jsonc`, `deploy/worker.js` (Worker + container), `deploy/router.js` (routes, tested by
-`tests/test_worker.mjs`), `Dockerfile`. The image was built and run here: a full sample publish took about 20 seconds
+`tests/test_worker.mjs`), `Dockerfile`. To try the container on a computer with Docker (Linux, macOS or Windows):
+
+```bash
+docker build -t gruha-studio .
+docker run --rm -p 127.0.0.1:8080:8080 gruha-studio   # then open http://127.0.0.1:8080/ (no access code here)
+```
+ The image was built and run here: a full sample publish took about 20 seconds
 on this machine and used about 50 MB of memory. Expect longer on the hosted half-vCPU.
 
 ## Monthly cost
@@ -30,15 +36,17 @@ on this machine and used about 50 MB of memory. Expect longer on the hosted half
 ## Accounts to open (all opened by Surath)
 
 1. **Cloudflare** account, then subscribe to the Workers Paid plan ($5 a month) and turn on R2. Create an R2 bucket named `gruha-listings`.
-2. **GitHub**: a private repository (for example `gruha-studio`), and connect GitHub to Claude so I can push the code.
+2. **GitHub**: done. The code is in the private repository `gruha-studio`.
 3. Optional: a domain, after a trademark search for the name.
 
 Keys and the access code are typed by Surath in the Cloudflare dashboard, never sent in chat.
 
 ## Deploy steps once the accounts exist
 
-1. I push this folder to the private repository (waits for Surath's yes).
-2. Surath, in Cloudflare: Workers & Pages, Create, Import a repository, pick the repo, deploy command `npx wrangler deploy`.
+1. Pick the branch to deploy. `unify/main` holds the merged build (this studio plus the laptop build's stricter facts
+   checks); merge it into `main` first if `main` should be the one that deploys.
+2. Surath, in Cloudflare: Workers & Pages, Create, Import a repository, pick the repo and branch, deploy command
+   `npx wrangler deploy`.
    Workers Builds builds the Dockerfile in Cloudflare, so no Docker is needed on a laptop.
 3. Surath, in the Worker's Settings, Variables and secrets: add the secret `STUDIO_ACCESS_CODE`.
 4. Wait a few minutes after the first deploy while Cloudflare prepares the container.
