@@ -26,6 +26,8 @@ python3 -m realestate_studio review  --property sample/neeladri-1204.json --out 
 python3 -m realestate_studio approve --property sample/neeladri-1204.json --out work/neeladri --by "Your name"
 python3 -m realestate_studio publish --property sample/neeladri-1204.json --out work/neeladri --photos sample/photos
 # files are in work/neeladri/publish/
+python3 -m realestate_studio verify  --property sample/neeladri-1204.json --out work/neeladri
+# re-checks the published words against the facts file (exit 1 if a changed fact makes any line wrong)
 ```
 
 On Windows, use `py` in place of `python3` (PowerShell or Command Prompt); the commands are otherwise the same.
@@ -38,7 +40,7 @@ Local studio (the property form, live preview, approve and publish), bound to 12
 python3 -m realestate_studio serve --work work --port 8780     # open http://127.0.0.1:8780/
 ```
 
-Tests: `python3 -m pytest -q -p no:cacheprovider` (90 tests; `node tests/test_worker.mjs` runs the Worker's routing on
+Tests: `python3 -m pytest -q -p no:cacheprovider` (91 tests; `node tests/test_worker.mjs` runs the Worker's routing on
 its own). What they cover, and what skips when a tool is missing, is in `TESTING.md`.
 
 ## Claude-written copy

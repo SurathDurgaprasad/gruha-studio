@@ -126,3 +126,22 @@ def test_brochure_pdf_text_passes_the_guard(tmp_path):
     text = "\n".join(page.extract_text() for page in pypdf.PdfReader(str(pdf)).pages)
     assert "₹1.42 Cr" in text and "Approved by Ravi" in text
     assert check_documents({"brochure.pdf": text}, p, ignore=(approval_stamp(p, rec),)) == []
+
+
+def test_verify_rechecks_a_published_folder(tmp_path):
+    from realestate_studio.cli import main
+    from realestate_studio.pipeline import verify
+    p = Property.load(ROOT / "sample/neeladri-1204.json")
+    draft(p, tmp_path)
+    approve(tmp_path, p, "Ravi")
+    publish(p, ROOT / "sample/photos", tmp_path, with_video=False)
+    assert verify(p, tmp_path) == []
+    p.price_inr, p.carpet_sqft = 13900000, 1300
+    found = verify(p, tmp_path)
+    assert {x["where"] for x in found} >= {"listing/index.html", "whatsapp-message.txt"}
+    assert any("price ₹1.42 Cr is not in the facts" in x["problems"] for x in found)
+    changed = tmp_path / "changed.json"
+    changed.write_text(json.dumps(p.to_dict()))
+    with pytest.raises(SystemExit) as e:
+        main(["verify", "--property", str(changed), "--out", str(tmp_path)])
+    assert "not supported" in str(e.value.code)

@@ -48,6 +48,27 @@ def text_exports(pack: dict) -> dict[str, str]:
     }
 
 
+def finished_texts(pub: Path) -> dict[str, str]:
+    """The words a buyer reads in a published folder: listing page text and caption files."""
+    docs = {}
+    page = pub / "listing" / "index.html"
+    if page.exists():
+        docs["listing/index.html"] = html_visible_text(page.read_text(encoding="utf-8"))
+    for f in sorted(pub.glob("*.txt")):
+        if f.name != "reel-script.txt":
+            docs[f.name] = f.read_text(encoding="utf-8")
+    return docs
+
+
+def verify(p: Property, out: Path) -> list[dict]:
+    """Re-check an already published folder against (possibly changed) facts, like the laptop build's
+    `check` command. Returns the unsupported lines; an empty list means every line still holds."""
+    from .listing import approval_stamp
+    pub = out / "publish"
+    m = json.loads((pub / "manifest.json").read_text(encoding="utf-8"))
+    return check_documents(finished_texts(pub), p, ignore=(approval_stamp(p, m),))
+
+
 def publish(p: Property, photos_dir: Path, out: Path, with_video: bool = True) -> dict:
     from .brochure import build_brochure
     from .listing import approval_stamp, build_listing
@@ -68,8 +89,7 @@ def publish(p: Property, photos_dir: Path, out: Path, with_video: bool = True) -
         (pub / name).write_text(text + "\n", encoding="utf-8")
     # Second facts check, on the finished words: catches anything a page template adds around the
     # checked lines. The reel script is left out because its lines are the pack's, plus shot timings.
-    docs = {"listing/index.html": html_visible_text((pub / "listing" / "index.html").read_text(encoding="utf-8"))}
-    docs.update({n: t for n, t in text_exports(pack).items() if n != "reel-script.txt"})
+    docs = finished_texts(pub)
     found = check_documents(docs, p, ignore=(approval_stamp(p, rec),))
     if found:
         shutil.rmtree(pub)

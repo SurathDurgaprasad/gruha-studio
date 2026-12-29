@@ -1,4 +1,4 @@
-"""Command line: sample, draft, review, approve, publish, serve."""
+"""Command line: check, draft, review, approve, publish, verify, serve."""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .approval import NotApproved, approve
 from .model import Property, check_facts
-from .pipeline import draft, publish, text_exports
+from .pipeline import draft, publish, text_exports, verify
 
 
 def _print_issues(issues):
@@ -35,6 +35,8 @@ def main(argv=None):
             s.add_argument("--photos", required=True, help="folder with the photo files")
             s.add_argument("--no-video", action="store_true")
     s = sub.add_parser("check"); s.add_argument("--property", required=True)
+    s = sub.add_parser("verify", help="re-check a published folder against the facts file; exit 1 if any line no longer holds")
+    s.add_argument("--property", required=True); s.add_argument("--out", required=True)
     s = sub.add_parser("serve"); s.add_argument("--work", default="work"); s.add_argument("--port", type=int, default=8780)
     s.add_argument("--host", default="127.0.0.1", help="0.0.0.0 only inside the hosting container")
     a = ap.parse_args(argv)
@@ -49,6 +51,16 @@ def main(argv=None):
         sys.exit(f"Can't read the property file: {e}")
     if a.cmd == "check":
         _print_issues(check_facts(p)); return
+    if a.cmd == "verify":
+        try:
+            found = verify(p, Path(a.out))
+        except FileNotFoundError:
+            sys.exit(f"Nothing published in {a.out} yet.")
+        for x in found:
+            print(f"  - {x['where']}: {x['text']!r}: {'; '.join(x['problems'])}")
+        if found:
+            sys.exit(f"{len(found)} published line(s) are not supported by these facts. Draft, approve and publish again.")
+        print("Every published line is supported by these facts."); return
     out = Path(a.out)
     if a.cmd == "draft":
         r = draft(p, out, a.writer)

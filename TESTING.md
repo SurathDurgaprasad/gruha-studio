@@ -6,7 +6,7 @@ From the repository folder (Linux, macOS, or Windows with `py` in place of `pyth
 
 ```bash
 python3 -m pip install -r requirements.txt     # reportlab, Pillow, imageio-ffmpeg, pytest
-python3 -m pytest -q -p no:cacheprovider        # 90 tests, about 40 s
+python3 -m pytest -q -p no:cacheprovider        # 91 tests, about 40 s
 node tests/test_worker.mjs                      # the Cloudflare Worker's routing on its own (Node 18 or later)
 ```
 
@@ -32,16 +32,16 @@ Command: `python3 -m pytest -q -rs -p no:cacheprovider --durations=5` and `node 
 (Linux, Python 3.13.18, pytest 9.1.1, Node 22.24.0, ffmpeg 6.1.1, ReportLab 5.1.3, Pillow 13.0.0, pypdf 6.21.4)
 
 ```
-90 passed in 36.43s
+91 passed in 36.27s
 worker router: all checks passed
 ```
 
-**90 passed, 0 failed, 0 skipped.** The slowest are the local studio's two full publishes (about 18 s) and the
+**91 passed, 0 failed, 0 skipped.** The slowest are the local studio's two full publishes (about 18 s) and the
 reel render (about 16 s).
 
 | File | Tests | What it covers |
 |------|------:|----------------|
-| `test_guard.py` | 65 | the facts guard: a known-good text passes; 26 injected wrong facts are each caught with the right reason; equivalent forms accepted; 18 risky or unsupported phrases caught; the agent's own words count; rent, plot and rounding cases; template copy passes for four property variants; the page-text reader; the second check of finished files stops a publish; the brochure PDF's text passes |
+| `test_guard.py` | 66 | the facts guard: a known-good text passes; 26 injected wrong facts are each caught with the right reason; equivalent forms accepted; 18 risky or unsupported phrases caught; the agent's own words count; rent, plot and rounding cases; template copy passes for four property variants; the page-text reader; the second check of finished files stops a publish; `verify` re-checks a published folder after a fact changes; the brochure PDF's text passes |
 | `test_studio.py` | 16 | facts checks (missing, wrong, unknown fields), the RERA gate on approval, approval reset when any fact changes, publish outputs, the Claude writer falling back without the SDK and its output still going through the guard |
 | `test_js_parity.py` | 6 | the browser writer writes exactly what the Python writer writes, its guard reports exactly the same problems for 61 lines on five property variants, and it drops the same lines from a pack; `demo/writer.js` is the same file as `web/writer.js` |
 | `test_webapp.py` | 1 | the local studio: form page, publish, inline publish for the Worker, health check, path tricks and fake images refused, missing RERA refused |
