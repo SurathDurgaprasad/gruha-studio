@@ -441,6 +441,28 @@
     }
     return problems;
   }
-  root.RES = { FIELDS, checkFacts, write, checkLine, factsContext, short, grouped };
+  function guardPack(pack, p) {   // guard.py guard_pack: drop lines the facts don't support, list them
+    const c = factsContext(p), rejected = [];
+    const scrub = (node, path) => {
+      if (node && typeof node === "object" && !Array.isArray(node) && typeof node.text === "string") {
+        const problems = checkLine(node.text, p, c);
+        if (problems.length) { rejected.push({ where: path, text: node.text, problems }); return null; }
+        return node;
+      }
+      if (Array.isArray(node)) return node.map((x, i) => scrub(x, `${path}[${i}]`)).filter(x => x !== null);
+      if (node && typeof node === "object") {
+        const out = {};
+        for (const [k, v] of Object.entries(node)) {
+          if (k === "meta" || k === "timing") { out[k] = v; continue; }
+          const r = scrub(v, path ? `${path}.${k}` : k);
+          if (r !== null) out[k] = r;
+        }
+        return out;
+      }
+      return node;
+    };
+    return { pack: scrub(pack, ""), rejected };
+  }
+  root.RES = { FIELDS, checkFacts, write, checkLine, guardPack, factsContext, short, grouped };
   if (typeof module !== "undefined") module.exports = root.RES;
 })(typeof window !== "undefined" ? window : globalThis);
