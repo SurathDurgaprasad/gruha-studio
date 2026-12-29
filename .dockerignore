@@ -1,5 +1,7 @@
+.git/
+.github/
 work/
 sample-output/
 tests/
-deploy/
+hf-space/
 **/__pycache__/
